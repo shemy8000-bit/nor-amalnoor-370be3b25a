@@ -341,7 +341,7 @@ body{padding-bottom:clamp(160px,38vw,220px)}
 </div></div>
 <footer><div class="wrap">نسخة تجريبية من منهج نور البيان. الصور مؤقتة، والرسوم النهائية لاحقًا. يُحفظ التقدم على هذا الجهاز فقط.</div></footer>
 <script src="ort/ort.wasm.min.js"></script>
-<script src="engine.js?v=1797604668"></script>
+<script src="engine.js?v=1797729226"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -618,7 +618,7 @@ let listening=false,micCb=null,micBtn=null,micTarget='';
 let earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
 /* the speech model (HisnLabs Tajweed v2, in the browser): compares the child's voice with the written text, letter by letter and vowel by vowel */
 let sess=null,W_=null,wId=0;const wWait={};
-function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797604668')}catch(e){return no(e)}
+function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797729226')}catch(e){return no(e)}
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */
@@ -728,7 +728,7 @@ const VN={'َ':'فتحة','ُ':'ضمة','ِ':'كسرة'};
 function toBad(r){const by={};r.bad.forEach(b=>{(by[b.w]=by[b.w]||[]).push(b.c)});let hint='';
  if(r.different){hint=micTarget.includes(' ')?'الكلمة الملوّنة غير ما قرأت، اقرأها كما هي مكتوبة':'هذه ليست الكلمة المكتوبة، اقرأها كما هي'}
  else if(r.bad.length){const b=r.bad[0];const word=micTarget.split(/\s+/)[b.w]||'';const ch=(clusters(word)[b.c]||b.want.l)[0];
-  hint=b.madd?'انتبه للمدّ: مُدَّ الصوت بالألف حركتين':b.letter?`انتبه لحرف «${ch}»`:`انتبه لحركة «${ch}»: هي ${VN[b.want.v]||''}${VN[b.heard.v]?'، وسمعتُها '+VN[b.heard.v]:''}`}
+  hint=b.madd?'انتبه للمدّ: مُدَّ الصوت بالألف حركتين':b.suk?`انتبه لحرف «${ch}»: هو ساكن، فلا تحرّكه${VN[b.heard.v]?' (سمعتُ عليه '+VN[b.heard.v]+')':''}`:b.letter?`انتبه لحرف «${ch}»`:`انتبه لحركة «${ch}»: هي ${VN[b.want.v]||''}${VN[b.heard.v]?'، وسمعتُها '+VN[b.heard.v]:''}`}
  return{ok:r.ok,bad:Object.keys(by).map(w=>({w:+w,l:[...new Set(by[w])]})),hint,raw:r}}
 const tooSlow=(target,dur)=>dur>Math.max(2.5,syl(target)*0.55+1)*2.2;
 /* ---------- reading dock (used by learn tiles and number board) ---------- */
