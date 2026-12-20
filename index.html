@@ -975,7 +975,7 @@ function noteHTML(s){if(!parent)return'';const n=s.note;return `<div class="pnot
 function stationTop(s){return `<div class="top"><button class="back" data-go="#map">→ الخريطة</button>${(()=>{const i=ST.indexOf(s);return (i>0?`<button class="back ghost" data-go="#st-${ST[i-1].id}" title="${funName(ST[i-1])}">→ السابق</button>`:'')+(i<ST.length-1&&unlocked(i+1)?`<button class="back ghost" data-go="#st-${ST[i+1].id}" title="${funName(ST[i+1])}">التالي ←</button>`:'')})()}<span class="tag">${unitOf(s.sec).rank} · ${SECS.find(x=>x.id===s.sec).t}</span><span class="tag">صفحات ${s.pg}</span></div><h1>${funName(s)}</h1><p class="note" style="margin-top:-4px">${s.stage}: ${s.t}</p>${noteHTML(s)}`}
 const okCls=w=>st.ok[w]?' ok':'';
 /* ---------- alif wasl and lunar lam (p42) ---------- */
-const WASL_VIDEO='';/* Amr's YouTube link goes here */
+const WASL_VIDEO='https://www.youtube.com/watch?v=fE35gKfoY4Q';/* Amr's YouTube link goes here */
 const MOONL=['ء','ب','غ','ح','ج','ك','و','خ','ف','ع','ق','ي','م','ه'];
 const lamHL=w=>esc(w).replace(/ٱلْ/g,'ٱ<span class="lq">لْ</span>');
 const afterLam=w=>{const m=w.match(/ٱلْ(.)/);if(!m)return'';const c=m[1];return 'أإؤئ'.includes(c)?'ء':c};
