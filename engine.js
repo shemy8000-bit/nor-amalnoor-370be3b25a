@@ -88,7 +88,10 @@ function unitsOf(text){const U=[];text=text.replace(/ـ([َُِ])ٔ|ـٔ([َُِ
   .replace(/ۥ/g,'و').replace(/ۦ/g,'ي').replace(/ِى/g,'ِي')
   /* an alif after the plural waw is not read (تُوبُواْ، كَانُوا) */
   .replace(/ُوا[ْ۟]?(?=\s|$)/g,'ُو').replace(/وا[ْ۟]/g,'و');text.trim().split(/\s+/).forEach((word,w)=>{clusters(word.replace(/[^ء-ْٰٱ]/g,'')).forEach((cl,c)=>{
-  let b=cl[0];const m=cl.slice(1);if(b==='آ'){U.push({l:'ء',v:'َ',w,c,fixed:false});U.push({l:'ا',v:'',w,c,fixed:true});return}
+  let b=cl[0];const m=cl.slice(1);
+  /* alif wasl (ٱ): said as a hamza only when the reading starts with it (ٱلْقَمَرُ = أَلْقَمَرُ); inside a sentence it is skipped, but a child who stops before the word may say it, so it is optional there */
+  if(b==='ٱ'){const cs=clusters(word.replace(/[^ء-ْٰٱ]/g,''));const sv=cs[1]&&cs[1][0]==='ل'?'َ':(cs[2]&&cs[2].includes('ُ')?'ُ':'ِ');U.push({l:'ء',v:sv,w,c,fixed:true,wasl:w>0});return}
+  if(b==='آ'){U.push({l:'ء',v:'َ',w,c,fixed:false});U.push({l:'ا',v:'',w,c,fixed:true});return}
   /* small alif on ya or waw (ىٰ وٰ) is read as alif only (book p27) */
   if((b==='ى'||b==='و'||b==='ي')&&cl.includes('ٰ')&&!/[َُِ]/.test(m)){U.push({l:'ا',v:'',w,c,fixed:true});return}
   b=b in BASE?BASE[b]:b;if(!b||PH.indexOf(b)<0)return;
@@ -102,11 +105,13 @@ function unitsOf(text){const U=[];text=text.replace(/ـ([َُِ])ٔ|ـٔ([َُِ
  const MV={'ا':'َ','و':'ُ','ي':'ِ'};
  U.forEach((u,i)=>{if('اوي'.includes(u.l)&&!u.v&&i>0&&U[i-1].v&&U[i-1].w===u.w&&(u.l==='ا'||U[i-1].v===MV[u.l]))u.madd=true});
  /* a silah (هُۥ، هِۦ) at the very end is dropped when the reader stops */
+ /* a madd at the end of a word is not read when an alif wasl follows (فِيهَا ٱلْفَسَادَ = فِيهَلْفَسَادَ); a child who stops between the words may still say it */
+ U.forEach((u,i)=>{if(u.madd&&U[i+1]&&U[i+1].wasl&&U[i+1].w!==u.w)u.silah=true});
  const nU=U.length;if(nU>1&&U[nU-1].madd&&U[nU-1].l!=='ا'&&U[nU-2].l==='ه')U[nU-1].silah=true; return U}
 /* a slow reader stretches vowels (رَ… becomes رَاا); a stretched short vowel is not a mistake. STR = optional lengthening tokens */
 const STR={'َ':'ا','ِ':'ۦ','ُ':'ۥ'};const MSYM={'ا':'ا','و':'ۥ','ي':'ۦ'};
 /* madd: 2 counts, up to 4 (before a stop) */
-const joinU=U=>U.map(x=>{if(x.madd){if(!x.l)return'';const m=MSYM[x.l];return x.silah?m+'?'+m+'?':m+m+m+'?'+m+'?'}return x.l+x.v+(x.opt&&x.v?'?':'')+(x.str&&x.v?STR[x.v]+'?'+STR[x.v]+'?':'')}).join('');
+const joinU=U=>U.map(x=>{if(x.madd){if(!x.l)return'';const m=MSYM[x.l];return x.silah?m+'?'+m+'?':m+m+m+'?'+m+'?'}if(x.wasl)return x.l+'?'+x.v+'?';return x.l+x.v+(x.opt&&x.v?'?':'')+(x.str&&x.v?STR[x.v]+'?'+STR[x.v]+'?':'')}).join('');
 function units(w){return unitsOf(w)}
 /* the reader stops on the last word (waqf): its final vowel may be dropped, and a final ة is then heard as ه */
 function sc(L,s){let v=ctc(L,s);const core=s.replace(/([^?]\?)+$/,'');if(core.endsWith('َ'))v=Math.max(v,ctc(L,core+'ا'));

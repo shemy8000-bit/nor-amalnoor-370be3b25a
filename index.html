@@ -108,6 +108,10 @@ p{margin:0}
 .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:92px;transition:transform .15s}
 .tile:hover{transform:translateY(-2px);border-color:var(--pri)}
 .tile .g{font-size:34px;line-height:1.5}
+.lq{color:#d32f6b}.ha{color:#d32f6b}.hb{color:#2f5fd3}.tile.moonw::after{content:'🌙';position:absolute;top:2px;left:6px;font-size:15px}
+.stars14{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#241a4a;border-radius:18px;padding:14px}.mst{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#5d5490;background:#30265e;transition:.4s}.mst.on{color:#3b2a00;background:radial-gradient(#fff6c4,#ffd54a);box-shadow:0 0 14px #ffd54a}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.door-it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;text-align:center}.door-w{font-size:36px;line-height:1.6}.dr{display:inline-block;padding:0 6px;border-radius:10px;transition:.35s}.dr.open{background:#fff1c4;color:#b8860b}.dr.shut{background:#e9e4f5;color:#b3a9cc;text-decoration:line-through}.door-acts{display:flex;gap:8px;justify-content:center;margin-top:6px}.pill.sm{padding:6px 12px;font-size:15px}.pill.ghost{background:#fff;color:var(--pri);border:2px solid var(--pri)}.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
+.wq{font-size:40px;text-align:center;margin:14px 0;line-height:1.7}.wq .wa{color:#d32f6b;background:#fff1c4;border-radius:8px;padding:0 4px}
 .tiles.s .g{font-size:28px}
 .tile .pic{font-size:30px;line-height:1}
 .tile small{color:var(--mute);font-size:13px}
@@ -341,7 +345,7 @@ body{padding-bottom:clamp(160px,38vw,220px)}
 </div></div>
 <footer><div class="wrap">نسخة تجريبية من منهج نور البيان. الصور مؤقتة، والرسوم النهائية لاحقًا. يُحفظ التقدم على هذا الجهاز فقط.</div></footer>
 <script src="ort/ort.wasm.min.js"></script>
-<script src="engine.js?v=1797730731"></script>
+<script src="engine.js?v=1797731415"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -359,7 +363,8 @@ const PICS=[['أ','أَقصى','🕌'],['ب','بَيت','🏠'],['ت','تَمر'
 const PAIRS_W=[['ب','ن'],['ت','ي'],['ث','ش'],['ج','خ'],['ز','ر'],['ذ','د'],['ض','ص'],['ظ','ط'],['غ','ع'],['ش','س'],['ف','ق'],['ل','ك'],['ة','ه'],['أ','ل'],['ن','ذ'],['ف','غ'],['ء','ع']];
 const PAIRS_S=[['ق','ك'],['ز','ذ'],['ث','س'],['ظ','ذ'],['ت','د'],['ض','د'],['س','ص'],['ف','ث'],['ط','ت'],['ل','ر'],['ظ','ز'],['غ','خ'],['ع','ح'],['أ','ه'],['ذ','ث'],['ه','ح']];
 const W={
- s40:sp('شِئْتَ، يَهْبِطُ، نَعْبُدُ، يَغْفِرُ، أُقْسِمُ، تَكْسِبُ، يَشْرَحُ، أَجْدَرُ، أَضْحَكَ، نَلْعَبُ، أَنْعَمَ، يَصْنَعُ، أَسْرَفُ، يُظْهِرُ، فَأَخْرَجَ، أَطْمَعُ، أَتْقَنَ، يَدْخُلِ، يُحْيِۦ، أَلْقَىٰ، مَثْنَىٰ، أَبْصِرْ، أَذْهَبَ، أَرْسَلَ، فَرَغْتَ، كَيْدُ، أَوْهَنَ، يَهْدِى، يَخْطَفُ، خِزْيِ، أَضْغَثُ، تَبْخَلُواْ'),s41:sp('يُزْجِي، يَمْحَقُ، يَتْلُونَ، أُفْرِغْ، يُدْرِيكَ، رِحْلَةَ، إِطْعَامُ، أَتَوْهُ، مِثْلُهَا، يُثْبِتُ، عَسْعَسَ، فَدَمْدَمَ، لَتَأْتُونَ، يَلْمِزُكَ، مُمْسِكَ، يَتْلُواْ، أَشْكُواْ، يَشْرَبُ، خَمْسِينَ، أَهْلَكْنَا، ءَأَسْجُدُ، عَلَيْهِ، يُعْطِيكَ، مَبْعُوثُونَ، رَأَوْهُمْ، قَضَيْتُمْ، يُوَسْوِسُ، أَنُلْزِمُكُمُوهَا، فَتَخْطَفُهُ، وَلْيَضْرِبْنَ، قُوتِلْتُمْ'),ssent:sp('أَحْمَدُ يَلْعَبُ، مَرْيَمُ تَكْتُبُ، أَكَلْتُ خُبْزِي، لَبِسْتُ ثَوْبِي، قَرَأْتُ دَرْسِي، رَكِبْتُ حِصَانِي، غَسَلْتُ يَدِي، قُمْ يَا سَمِيرُ، فَتَحَتْ مَرْيَمُ بَابَهَا، يَشْرَبُ عُمَرُ حَلِيبَهُ، أَطْعَمَ أَحْمَدُ كَلْبَهُ، حَفِظَتْ زَيْنَبُ سُورَتَهَا، سَمِعْتُ صَوْتَ أَبِي، قُلْ لِي نَعَمْ'),stext:sp('خَرَجَ أَحْمَدُ مِنْ بَيْتِهِ، وَرَكِبَ حِصَانَهُ، وَذَهَبَ إِلَى بَيْتِ خَالِهِ، فَأَكَلَ خُبْزَهُ، وَشَرِبَ حَلِيبَهُ، وَلَعِبَ مَعَ كَلْبِهِ، وَرَجَعَ إِلَى أَهْلِهِ'),
+ l42t:sp('ٱلْأَتْ|قَىٰ، ٱلْبُ|رُوجِ، ٱلْغَا|وُونَ، ٱلْحَ|رُورُ، ٱلْجَمْ|عَانِ، ٱلْكَ|بِيرُ، ٱلْوَ|دُودُ، ٱلْخَٰ|لِقُ، ٱلْفُ|ؤَادَ، ٱلْعَا|كِفُ، ٱلْقَا|رِعَةُ، ٱلْمَا|لُ').map(x=>x.replace('|','')),l42split:sp('ٱلْأَتْ|قَىٰ، ٱلْبُ|رُوجِ، ٱلْغَا|وُونَ، ٱلْحَ|رُورُ، ٱلْجَمْ|عَانِ، ٱلْكَ|بِيرُ، ٱلْوَ|دُودُ، ٱلْخَٰ|لِقُ، ٱلْفُ|ؤَادَ، ٱلْعَا|كِفُ، ٱلْقَا|رِعَةُ، ٱلْمَا|لُ'),l42w:sp('ٱلْهَوَىٰ، ٱلْيَهُودُ، ٱلْيَوْمُ، ٱلْخَوْفُ، ٱلْوَاقِعَةُ، ٱلْمَلِكُ، ٱلْجَحِيمُ، ٱلْكَرِيمُ'),l42s:sp('وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ، سَنَسِمُهُۥ عَلَى ٱلْخُرْطُومِ، كَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ، ذَٰلِكَ هُوَ ٱلْفَوْزُ ٱلْعَظِيمُ، فَأَكْثَرُواْ فِيهَا ٱلْفَسَادَ، يُضَٰعَفُ لَهُمُ ٱلْعَذَابُ'),wsent:sp('طَلَعَ ٱلْقَمَرُ، جَاءَ ٱلْمَطَرُ، فَتَحَ ٱلْبَابَ، رَكِبَ ٱلْحِصَانَ، قَرَأَ ٱلْكِتَابَ، نَامَ ٱلْوَلَدُ، خَرَجَ ٱلْوَلَدُ مِنْ بَيْتِهِ، أَكَلَ ٱلْوَلَدُ ٱلْمَوْزَ'),
+s40:sp('شِئْتَ، يَهْبِطُ، نَعْبُدُ، يَغْفِرُ، أُقْسِمُ، تَكْسِبُ، يَشْرَحُ، أَجْدَرُ، أَضْحَكَ، نَلْعَبُ، أَنْعَمَ، يَصْنَعُ، أَسْرَفُ، يُظْهِرُ، فَأَخْرَجَ، أَطْمَعُ، أَتْقَنَ، يَدْخُلِ، يُحْيِۦ، أَلْقَىٰ، مَثْنَىٰ، أَبْصِرْ، أَذْهَبَ، أَرْسَلَ، فَرَغْتَ، كَيْدُ، أَوْهَنَ، يَهْدِى، يَخْطَفُ، خِزْيِ، أَضْغَثُ، تَبْخَلُواْ'),s41:sp('يُزْجِي، يَمْحَقُ، يَتْلُونَ، أُفْرِغْ، يُدْرِيكَ، رِحْلَةَ، إِطْعَامُ، أَتَوْهُ، مِثْلُهَا، يُثْبِتُ، عَسْعَسَ، فَدَمْدَمَ، لَتَأْتُونَ، يَلْمِزُكَ، مُمْسِكَ، يَتْلُواْ، أَشْكُواْ، يَشْرَبُ، خَمْسِينَ، أَهْلَكْنَا، ءَأَسْجُدُ، عَلَيْهِ، يُعْطِيكَ، مَبْعُوثُونَ، رَأَوْهُمْ، قَضَيْتُمْ، يُوَسْوِسُ، أَنُلْزِمُكُمُوهَا، فَتَخْطَفُهُ، وَلْيَضْرِبْنَ، قُوتِلْتُمْ'),ssent:sp('أَحْمَدُ يَلْعَبُ، مَرْيَمُ تَكْتُبُ، أَكَلْتُ خُبْزِي، لَبِسْتُ ثَوْبِي، قَرَأْتُ دَرْسِي، رَكِبْتُ حِصَانِي، غَسَلْتُ يَدِي، قُمْ يَا سَمِيرُ، فَتَحَتْ مَرْيَمُ بَابَهَا، يَشْرَبُ عُمَرُ حَلِيبَهُ، أَطْعَمَ أَحْمَدُ كَلْبَهُ، حَفِظَتْ زَيْنَبُ سُورَتَهَا، سَمِعْتُ صَوْتَ أَبِي، قُلْ لِي نَعَمْ'),stext:sp('خَرَجَ أَحْمَدُ مِنْ بَيْتِهِ، وَرَكِبَ حِصَانَهُ، وَذَهَبَ إِلَى بَيْتِ خَالِهِ، فَأَكَلَ خُبْزَهُ، وَشَرِبَ حَلِيبَهُ، وَلَعِبَ مَعَ كَلْبِهِ، وَرَجَعَ إِلَى أَهْلِهِ'),
 s39r:sp('بَ بِ بُ←أَبْ، تَا تِي تُو←أَتْ، ثَ ثِ ثُ←أَثْ، جَا جِي جُو←أَجْ، حَ حِ حُ←بَحْ، خَا خِي خُو←أَخْ، عَ عِ عُ←أَعْ، لَا لِي لُو←أَلْ'),
  s39w:sp('أَنْ، هَبْ، قَطْ، بَسْ، صَهْ، صِلْ، سِرْ، إِذْ، عِظْ، هِمْ، ذُقْ، شُدْ، رُجْ، فُزْ، كُلْ، رِكْ، عِشْ، صُغْ، كَيْ، لَوْ'),
  a24p:sp('ءَ←ءَا، بَ←بَا، تَ←تَا، ثَ←ثَا، جَ←جَا، حَ←حَا، خَ←خَا، دَ←دَا، ذَ←ذَا، رَ←رَا'),
@@ -413,6 +418,8 @@ const tri=LET.slice(10).map(([c])=>[c+F,c+K,c+D]);
 const COMP={
 suk:{w:[['كَلْبُ','🐕'],['شَمْسُ','☀️'],['بَحْرُ','🌊'],['قَلْبُ','❤️'],['نَجْمُ','⭐'],['وَرْدُ','🌹'],['قِرْدُ','🐒'],['خُبْزُ','🍞'],['فَأْرُ','🐭'],['بَيْتُ','🏠'],['مَوْزُ','🍌'],['ثَوْبُ','👕']],
  s:[['أَحْمَدُ يَلْعَبُ','⚽'],['مَرْيَمُ تَكْتُبُ','✍️'],['أَكَلْتُ خُبْزِي','🍞'],['غَسَلْتُ يَدِي','🧼'],['أَطْعَمَ أَحْمَدُ كَلْبَهُ','🐕'],['رَكِبْتُ حِصَانِي','🐴']]},
+wasl:{w:[['ٱلْقَمَرُ','🌙'],['ٱلْبَيْتُ','🏠'],['ٱلْكَلْبُ','🐕'],['ٱلْبَحْرُ','🌊'],['ٱلْوَرْدُ','🌹'],['ٱلْمَوْزُ','🍌'],['ٱلْحِصَانُ','🐴'],['ٱلْكِتَابُ','📘'],['ٱلْجَمَلُ','🐪'],['ٱلْعَيْنُ','👁️'],['ٱلْقَلَمُ','✏️'],['ٱلْفِيلُ','🐘']],
+ s:[['طَلَعَ ٱلْقَمَرُ','🌙'],['جَاءَ ٱلْمَطَرُ','🌧️'],['فَتَحَ ٱلْبَابَ','🚪'],['رَكِبَ ٱلْحِصَانَ','🐴'],['قَرَأَ ٱلْكِتَابَ','📖'],['نَامَ ٱلْوَلَدُ','😴']]},
 alif:{w:[['نَارُ','🔥'],['بَابُ','🚪'],['تَاجُ','👑'],['كِتَابُ','📘'],['حِصَانُ','🐴'],['قِطَارُ','🚆'],['جَامِعُ','🕌'],['سَاعَةُ','⌚'],['غَزَالُ','🦌'],['جِبَالُ','🏔️']],
  s:[['قَرَأَ كِتَابَهُ','📖'],['رَكِبَ حِصَانَهُ','🐴'],['فَتَحَ بَابَهُ','🚪'],['أَكَلَ طَعَامَهُ','🍽️'],['رَكِبَ قِطَارَهُ','🚆'],['نَامَ عُمَرُ','😴']]},
 fat:{w:[['قَلَم','✏️'],['جَمَل','🐪'],['وَلَد','👦'],['قَمَر','🌙'],['شَجَر','🌳'],['سَمَك','🐟'],['أَسَد','🦁'],['جَبَل','⛰️'],['مَطَر','🌧️'],['بَقَر','🐄'],['عَلَم','🚩'],['لَبَن','🥛']],
@@ -430,12 +437,12 @@ COMP.waw={w:[['حُوتُ','🐋'],['صُورَةُ','🖼️'],['سُورُ','�
 COMP.mrev={w:[...COMP.alif.w.slice(0,4),...COMP.ya.w.slice(0,4),...COMP.waw.w.slice(0,4)],s:[...COMP.alif.s.slice(0,2),...COMP.ya.s.slice(0,2),...COMP.waw.s.slice(0,2)]};
 COMP.rev=COMP.dam;
 /* sections and stations */
-const SECS=[{id:'huruf',t:'حروف الهجاء',ex:'أ ب',h:null},{id:'fat',t:'حركة الفتح',ex:'بَ',h:F},{id:'kas',t:'حركة الكسر',ex:'بِ',h:K},{id:'dam',t:'حركة الضم',ex:'بُ',h:D},{id:'rev',t:'مراجعة الحركات',ex:'بَ بِ بُ',h:null},{id:'alif',t:'المد بالألف',ex:'بَا',h:F},{id:'ya',t:'المد بالياء',ex:'بِي',h:K},{id:'waw',t:'المد بالواو',ex:'بُو',h:D},{id:'mrev',t:'مراجعة المدود',ex:'بَا بِي بُو',h:null},{id:'suk',t:'السكون',ex:'أَبْ',h:null}];
+const SECS=[{id:'huruf',t:'حروف الهجاء',ex:'أ ب',h:null},{id:'fat',t:'حركة الفتح',ex:'بَ',h:F},{id:'kas',t:'حركة الكسر',ex:'بِ',h:K},{id:'dam',t:'حركة الضم',ex:'بُ',h:D},{id:'rev',t:'مراجعة الحركات',ex:'بَ بِ بُ',h:null},{id:'alif',t:'المد بالألف',ex:'بَا',h:F},{id:'ya',t:'المد بالياء',ex:'بِي',h:K},{id:'waw',t:'المد بالواو',ex:'بُو',h:D},{id:'mrev',t:'مراجعة المدود',ex:'بَا بِي بُو',h:null},{id:'suk',t:'السكون',ex:'أَبْ',h:null},{id:'wasl',t:'ألف الوصل واللام القمرية',ex:'ٱلْ',h:null}];
 /* units = reader ranks (Amr 12-16); flight stage is the small subtitle */
 const UNITS=[{id:'u0',rank:'القارئ الصغير',fly:'في العش',skill:'الحروف',sub:'التمهيدي',icon:'🥚',secs:['huruf']},
  {id:'u1',rank:'القارئ الناشئ',fly:'أول رفرفة',skill:'الحركات',sub:'المبتدئ الأول',icon:'🐣',secs:['fat','kas','dam','rev']},
  {id:'u2',rank:'القارئ الواثق',fly:'يطير وحده',skill:'المدود',sub:'المبتدئ الثاني',icon:'🕊️',secs:['alif','ya','waw','mrev']},
- {id:'u3',rank:'القارئ الماهر',fly:'يحلّق عاليًا',skill:'السكون',sub:'نقطة الانطلاق',icon:'🦅',secs:['suk']},
+ {id:'u3',rank:'القارئ الماهر',fly:'يحلّق عاليًا',skill:'السكون',sub:'نقطة الانطلاق',icon:'🦅',secs:['suk','wasl']},
  {id:'u4',rank:'القارئ المتمكن',fly:'فوق الغيوم',skill:'التنوين',sub:'',icon:'☁️',secs:[]},
  {id:'u5',rank:'القارئ البطل',fly:'على القمة',skill:'الشدة',sub:'',icon:'🏔️',secs:[]}];
 const unitOf=sec=>UNITS.find(u=>u.secs.includes(sec));
@@ -446,6 +453,7 @@ function funName(s){const v=VNAME[s.sec];if(v){return({'تعرّف':'الريش�
  if(s.sec==='ya'||s.sec==='waw'){const v=s.sec==='ya'?'الياء':'الواو',k=+s.id.slice(1);return['','الريشة الأولى','الجناح القوي','الطيران','الرحلة الطويلة','الريشة الصغيرة','التحليق','نجمة '+v,'حكاية '+v][k]||s.t}
  if(s.sec==='mrev')return({m1:'رحلة الأمثلة',m2:'الرحلة الكبرى',m3:'سباق الأجنحة',m4:'حكايات الرحلة',m5:'تحدّي الرتبة'})[s.id]||s.t;
  if(s.sec==='suk')return({s1:'الريشة الأولى',s2:'الجناح القوي',s3:'الطيران',s4:'الرحلة الطويلة',s5:'التحليق',s6:'نجمة السكون',s7:'حكاية السكون'})[s.id]||s.t;
+ if(s.sec==='wasl')return({l1:'الريشة الأولى',l2:'الطيران',l3:'التحليق',l4:'نجمة القمر',l5:'حكاية القمر'})[s.id]||s.t;
  if(s.sec==='alif')return({a1:'الريشة الأولى',a2:'الجناح القوي',a3:'الطيران',a4:'الرحلة الطويلة',a5:'الريشة الصغيرة',a6:'التحليق',a7:'نجمة الألف',a8:'حكاية الألف'})[s.id]||s.t;return s.t}
 /* Bayan's unit lines: PLACEHOLDERS until Amr picks the final texts and records them */
 const UNIT_HI={u0:{first:()=>'أنا بيان، وهذا عشّي، هنا نتعرّف على الحروف معًا.'},
@@ -539,13 +547,18 @@ const ST=[
 {id:'s4',sec:'suk',stage:'اقرأ',t:'السكون: أمثلة قرآنية 2',pg:'41',blocks:[{k:'words',src:'s41',h:'الدرس الثالث: تدريب 2، أمثلة قرآنية (ص41)'},{k:'sent',src:'ssent',h:'جمل قصيرة'}],note:{b:'اقرأ قاعدة السكون ص39 يوميًا.',d:'الألف التي عليها صفر مستدير لا تُنطق: يَتْلُواْ تُقرأ يَتْلُو.',a:'أعد الكلمات الملوّنة بالبنفسجي حتى يتجاوزها.'}},
 {id:'s5',sec:'suk',stage:'تدرّب',t:'أنشطة السكون',pg:'39 إلى 41',kind:'practice',note:{b:'اختر مع الطفل ثلاثة أنشطة على الأقل.',d:'في ميزان السكون يميّز الطفل بين الحرف الساكن والمتحرك (أَنْ أم أَنَ).',a:'راجع في قسم ولي الأمر الكلمات التي أخطأ فيها.'}},
 {id:'s6',sec:'suk',stage:'راجع',t:'مراجعة واختبار السكون',pg:'39 إلى 41',kind:'review',note:{b:'ابدأ بتحدي القاعدة اليومي.',d:'الاختبار من 10 أسئلة، والنجاح من 80%.',a:'إن لم ينجح فأعد مرحلة "اقرأ" ثم الاختبار في يوم آخر.'}},
-{id:'s7',sec:'suk',stage:'النص',t:'ختام السكون: النص الكامل',pg:'39 إلى 41',kind:'text',texts:['suk'],note:{b:'اقرأ النص مع الطفل مرة قبل أن يبدأ.',d:'يقرأ الطفل السطر كاملًا، فتظهر كل كلمة قرأها صحيحة. لا تصحّح له قبل المحاولة الثالثة.',a:'أتمّ النص لتُفتح الدروس التالية.'}},
+{id:'s7',sec:'suk',stage:'النص',t:'ختام السكون: النص الكامل',pg:'39 إلى 41',kind:'text',texts:['suk'],note:{b:'اقرأ النص مع الطفل مرة قبل أن يبدأ.',d:'يقرأ الطفل السطر كاملًا، فتظهر كل كلمة قرأها صحيحة. لا تصحّح له قبل المحاولة الثالثة.',a:'أتمّ النص لتُفتح الدروس التالية.'}},{id:'l1',sec:'wasl',stage:'تعرّف',t:'ألف الوصل واللام القمرية: اقرأ ولاحظ',pg:'42',blocks:[{k:'video'},{k:'door'},{k:'moon'},{k:'words',src:'l42t',split:'l42split',h:'الدرس الرابع: تدريب 3، أمثلة قرآنية (ص42)'}],note:{b:'همزة الوصل يؤتى بها للتوصيل إلى النطق بالحرف الساكن. تُنطق إذا بدأنا بها (أَلْ)، وتسقط إذا وصلناها بما قبلها.',d:'اللام القمرية تُكتب وتُنطق وعليها سكون، وتأتي بعدها الحروف المجموعة في قولك: «أَبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ». طريقة الهجاء: ألف وصل نبدأ بها (أَ)، لام قمرية (أَلْ).',a:'لا نمدّ حرف المد في الوصل إذا جاء بعده ساكن: نَجْزِى ٱلْمُحْسِنِينَ تُقرأ نَجْزِلْمُحْسِنِينَ، وعَلَى ٱلْخُرْطُومِ تُقرأ عَلَلْخُرْطُومِ.'}},
+{id:'l2',sec:'wasl',stage:'اقرأ',t:'ألف الوصل واللام القمرية: كلمات وجمل',pg:'42',blocks:[{k:'moon'},{k:'words',src:'l42w',h:'كلمات (ص42)'},{k:'sent',src:'l42s',h:'جمل قرآنية (ص42): لا تمدّ قبل الساكن'},{k:'sent',src:'wsent',h:'جمل قصيرة'}],note:{b:'همزة الوصل يؤتى بها للتوصيل إلى النطق بالحرف الساكن. تُنطق إذا بدأنا بها (أَلْ)، وتسقط إذا وصلناها بما قبلها.',d:'اللام القمرية تُكتب وتُنطق وعليها سكون، وتأتي بعدها الحروف المجموعة في قولك: «أَبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ». طريقة الهجاء: ألف وصل نبدأ بها (أَ)، لام قمرية (أَلْ).',a:'لا نمدّ حرف المد في الوصل إذا جاء بعده ساكن: نَجْزِى ٱلْمُحْسِنِينَ تُقرأ نَجْزِلْمُحْسِنِينَ، وعَلَى ٱلْخُرْطُومِ تُقرأ عَلَلْخُرْطُومِ.'}},
+{id:'l3',sec:'wasl',stage:'تدرّب',t:'أنشطة ألف الوصل',pg:'42',kind:'practice',note:{b:'اختر مع الطفل ثلاثة أنشطة على الأقل، ومنها «أنطقها أم لا؟».',d:'في «أنطقها أم لا؟» يقرّر الطفل: هل تُنطق همزة الوصل هنا أم تسقط؟',a:'راجع في قسم ولي الأمر الكلمات التي أخطأ فيها.'}},
+{id:'l4',sec:'wasl',stage:'راجع',t:'مراجعة واختبار ألف الوصل',pg:'42',kind:'review',note:{b:'ابدأ بتحدي القاعدة اليومي.',d:'الاختبار من 10 أسئلة، والنجاح من 80%.',a:'إن لم ينجح فأعد مرحلة "اقرأ" ثم الاختبار في يوم آخر.'}},
+{id:'l5',sec:'wasl',stage:'النص',t:'ختام ألف الوصل: النص الكامل',pg:'42',kind:'text',texts:['wasl'],note:{b:'اقرأ النص مع الطفل مرة قبل أن يبدأ.',d:'يقرأ الطفل السطر كاملًا، فتظهر كل كلمة قرأها صحيحة. لا تصحّح له قبل المحاولة الثالثة.',a:'أتمّ النص لتُفتح الدروس التالية.'}},
 ];
 const SEC_POOL={fat:{w:[...W.p8,...W.p9,...W.p10,...W.p11],s:W.p12,h:[F]},kas:{w:[...W.p14,...W.p15,...W.p16],s:W.p17,h:[F,K]},dam:{w:[...W.p19,...W.p20,...W.p21],s:W.p22.slice(0,12),h:[F,K,D]},rev:{w:[...W.p11,...W.p16,...W.p21],s:[...W.p22,...W.umar,...W.karam],h:[F,K,D]},
  alif:{w:[...W.a24t.map(x=>x.split('←').slice(1)).flat(),...W.a25,...W.a26w.filter(w=>/[َُِ]$/.test(w))],s:[...W.a26s,...W.a27s],h:[F,K,D],madd:true},
  ya:{w:[...W.y28t.map(x=>x.split('←').slice(1)).flat(),...W.y29,...W.y30w,...W.y31w],s:[...W.y30s,...W.y31s],h:[F,K,D],madd:'ِ'},
  waw:{w:[...W.w33t.map(x=>x.split('←').slice(1)).flat(),...W.w33,...W.w34],s:[...W.w35w,...W.w35s],h:[F,K,D],madd:'ُ'},
  suk:{w:[...W.s39w,...W.s40,...W.s41],s:W.ssent,h:[F,K,D],suk:true},
+ wasl:{w:[...W.l42t,...W.l42w],s:[...W.l42s,...W.wsent],h:[F,K,D],suk:true},
  mrev:{w:[...W.a25,...W.y29,...W.w33,...W.w34],s:[...W.m36,...W.m37,...W.sami,...W.aisha],h:[F,K,D],madd:'all'}};
 /* ---------- storage ---------- */
 let st={};try{st=JSON.parse(localStorage.getItem('noor2')||'{}')}catch(e){}
@@ -625,7 +638,7 @@ let listening=false,micCb=null,micBtn=null,micTarget='';
 let earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
 /* the speech model (HisnLabs Tajweed v2, in the browser): compares the child's voice with the written text, letter by letter and vowel by vowel */
 let sess=null,W_=null,wId=0;const wWait={};
-function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797730731')}catch(e){return no(e)}
+function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797731415')}catch(e){return no(e)}
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */
@@ -961,6 +974,17 @@ function helloView(){const k=st.kid||{g:'',name:''};
 function noteHTML(s){if(!parent)return'';const n=s.note;return `<div class="pnote"><h3>لولي الأمر: كيف تدرّس هذه المرحلة</h3><dl><dt>قبل</dt><dd>${n.b}</dd><dt>أثناء</dt><dd>${n.d}</dd><dt>بعد</dt><dd>${n.a}</dd></dl></div>`}
 function stationTop(s){return `<div class="top"><button class="back" data-go="#map">→ الخريطة</button>${(()=>{const i=ST.indexOf(s);return (i>0?`<button class="back ghost" data-go="#st-${ST[i-1].id}" title="${funName(ST[i-1])}">→ السابق</button>`:'')+(i<ST.length-1&&unlocked(i+1)?`<button class="back ghost" data-go="#st-${ST[i+1].id}" title="${funName(ST[i+1])}">التالي ←</button>`:'')})()}<span class="tag">${unitOf(s.sec).rank} · ${SECS.find(x=>x.id===s.sec).t}</span><span class="tag">صفحات ${s.pg}</span></div><h1>${funName(s)}</h1><p class="note" style="margin-top:-4px">${s.stage}: ${s.t}</p>${noteHTML(s)}`}
 const okCls=w=>st.ok[w]?' ok':'';
+/* ---------- alif wasl and lunar lam (p42) ---------- */
+const WASL_VIDEO='';/* Amr's YouTube link goes here */
+const MOONL=['ء','ب','غ','ح','ج','ك','و','خ','ف','ع','ق','ي','م','ه'];
+const lamHL=w=>esc(w).replace(/ٱلْ/g,'ٱ<span class="lq">لْ</span>');
+const afterLam=w=>{const m=w.match(/ٱلْ(.)/);if(!m)return'';const c=m[1];return 'أإؤئ'.includes(c)?'ء':c};
+function moonLit(){const lit=new Set();Object.keys(st.ok||{}).forEach(w=>{if(st.ok[w]){const c=afterLam(w);if(c)lit.add(c)}});return lit}
+function moonBlock(){const lit=moonLit();return `<div class="blk moonsky"><h2>🌙 سماء الحروف القمرية <small>${AR(lit.size)} من ١٤: اقرأ كلمة فيها «ٱلْ» ليضيء الحرف الذي بعد اللام</small></h2><div class="stars14">${MOONL.map(c=>`<span class="mst${lit.has(c)?' on':''}">${c}</span>`).join('')}</div><p class="note">تجمعها جملة «أَبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ». إذا جاء بعد اللام حرف منها، نطقنا اللام ساكنة: أَلْقَمَرُ.</p></div>`}
+const ytId=u=>{const m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
+function videoBlock(){const id=ytId(WASL_VIDEO);return `<div class="blk"><h2>🎬 شاهد الشرح <small>دقيقة قبل أن تبدأ</small></h2>${id?`<div class="vid" id="vidBox"><button class="pill" data-vid="${id}">▶ شاهد الشرح</button></div>`:`<p class="note">سيُضاف هنا فيديو قصير يشرح ألف الوصل.</p>`}</div>`}
+const DOOR=[['ٱلْقَمَرُ','وَٱلْقَمَرُ'],['ٱلْكَرِيمُ','وَٱلْكَرِيمُ'],['ٱلْمَلِكُ','وَٱلْمَلِكُ'],['ٱلْيَوْمُ','هُوَ ٱلْيَوْمُ'],['ٱلْخَوْفُ','وَٱلْخَوْفُ'],['ٱلْجَحِيمُ','وَٱلْجَحِيمُ']];
+function doorBlock(){return `<div class="blk doorblk"><h2>🚪 لعبة الباب <small>همزة الوصل باب</small></h2><p class="lead" style="margin:4px 0 10px">إذا <b>بدأنا</b> بالكلمة فتحنا الباب ونطقنا «أَ». وإذا <b>وصلناها</b> بكلمة قبلها أغلقنا الباب وعبرنا، فلا ننطقها.</p><div class="doors">${DOOR.map(([a,b2],k)=>`<div class="door-it" data-door="${k}"><div class="door-w"><span class="dr open">أَ</span>${lamHL(a.slice(1))}</div><div class="door-acts"><button class="pill sm" data-dstart="${k}">ابدأ بها 🚪</button><button class="pill sm ghost" data-dlink="${k}">صِلها 🔗</button></div></div>`).join('')}</div></div>`}
 function blockHTML(b,s,bi){
  if(b.k==='letters')return `<div class="blk"><h2>حروف الهجاء <small>للتعرف فقط (ص2)</small></h2><div class="tiles">${LET.map(([c,n])=>`<button class="tile" data-say="${n}"><span class="g">${c}</span><small>${n}</small></button>`).join('')}</div></div>`;
  if(b.k==='pics')return `<div class="blk"><h2>الحرف وصورته <small>اضغط لتسمع التهجي الكامل (ص3 إلى 5)</small></h2><div class="tiles w">${PICS.map(([c,w,p])=>`<button class="tile${okCls(c+F)}" data-read="${c+F}" data-full="1" data-also="${w}"><span class="pic">${p}</span><span class="g">${c+F}</span><small class="ar" style="font-size:18px">${w}</small></button>`).join('')}</div></div>`;
@@ -970,8 +994,11 @@ function blockHTML(b,s,bi){
  if(b.k==='tri')return `<div class="blk"><h2>${b.h}</h2><div class="tiles w">${tri.map(t=>`<button class="tile" data-say="${t.join(' ')}"><span class="g">${t.join(' ')}</span></button>`).join('')}</div></div>`;
  const list=Array.isArray(b.src)?[...new Set(b.src.flatMap(x=>W[x]))]:W[b.src];const chk=w=>!!(b.chunk||b.chunkFrom&&W[b.chunkFrom].includes(w));
  if(b.k==='spell')return `<div class="blk"><h2>${b.h} <small>اضغط على الكلمة لتسمع التهجي السريع</small></h2><div class="tiles w">${list.map(w=>`<button class="tile${okCls(w)}" data-spell="${w}" data-chunk="${chk(w)?1:''}"><span class="boxes">${(chk(w)?[clusters(w).slice(0,2).join(''),...clusters(w).slice(2)]:clusters(w)).map(c=>`<span>${c}</span>`).join('')}</span></button>`).join('')}</div></div>`;
+ if(b.k==='video')return videoBlock();
+ if(b.k==='door')return doorBlock();
+ if(b.k==='moon')return moonBlock();
  if(b.k==='madd')return `<div class="blk"><h2>${b.h} <small>اضغط، ثم اقرأ الحرفين أو الكلمتين معًا</small></h2><div class="tiles w">${list.map(w=>{const r=w.split('←').join(' ');return `<button class="tile${okCls(r)}" data-read="${r}"><span class="g">${w.split('←').join(' ← ')}</span></button>`}).join('')}</div></div>`;
- if(b.k==='words')return `<div class="blk"><h2>${b.h} <small>اقرأ الكلمة كاملة</small></h2><div class="tiles w">${list.map(w=>`<button class="tile${okCls(w)}" data-read="${w}"><span class="g">${w}</span></button>`).join('')}</div></div>`;
+ if(b.k==='words'){const sp=b.split?W[b.split]:null;return `<div class="blk"><h2>${b.h} <small>${sp?'اقرأ المقطع الأحمر ثم الأزرق، ثم الكلمة كاملة':'اقرأ الكلمة كاملة'}</small></h2><div class="tiles w">${list.map((w,k)=>`<button class="tile${okCls(w)}${/ٱلْ/.test(w)?' moonw':''}" data-read="${w}"><span class="g">${sp?sp[k].split('|').map((x,j)=>`<span class="${j?'hb':'ha'}">${x}</span>`).join(''):lamHL(w)}</span></button>`).join('')}</div></div>`}
  return `<div class="blk"><h2>${b.h}</h2><div class="tiles s">${list.map(w=>`<button class="tile${okCls(w)}" data-read="${w}"><span class="g">${w}</span></button>`).join('')}</div></div>`}
 function stationView(id){const i=ST.findIndex(s=>s.id===id);const s=ST[i];if(!s)return mapView();
  if(!unlocked(i)){app.innerHTML=`<div class="top"><button class="back" data-go="#map">→ الخريطة</button></div><div class="card" style="margin-top:20px"><h2>هذه المحطة مقفلة</h2><p>أكمل المحطة التي قبلها أولًا.</p></div>`+(i>0&&st.done[ST[i-1].id]?hardBox(ST[i-1].id):'');return}
@@ -997,9 +1024,10 @@ function textStationView(s){st.text=st.text||{};
   return `<button class="act" data-go="#text-${id}"><b>📖 ${X.t}</b><span>${X.pg} · ${AR(X.lines.length)} سطرًا</span>${r.done?`<span class="stars">✓ أتممته · ★ ${AR(got)} من ${AR(3*X.lines.length)}</span>`:r.line?`<small class="note">وصلت إلى السطر ${AR(r.line+1)}</small>`:'<small class="note">لم تبدأه بعد</small>'}</button>`}).join('')}</div>`}
 function textDoneCheck(){ST.forEach(s=>{if(s.kind!=='text')return;const all=s.texts.every(id=>st.text[id]&&st.text[id].done);if(all&&!st.done[s.id]){st.done[s.id]=1;
   let got=0,tot=0;s.texts.forEach(id=>{const X=TEXTS.find(x=>x.id===id);tot+=3*X.lines.length;got+=Object.values(st.text[id].ls||{}).reduce((a,b)=>a+b,0)});st.stars[s.id]=Math.max(1,Math.round(3*got/Math.max(1,tot)))}});save()}
+const WASL_ACT={id:'wasl',t:'أنطقها أم لا؟',d:'انظر إلى همزة الوصل: هل تنطقها هنا أم تسقط؟'};
 function practiceView(s){const a=st.acts[s.id]||{};const n=Object.keys(a).length;
  app.innerHTML=stationTop(s)+hardBox(s.id)+textCard(s.sec)+`<p class="lead">أنهِ ثلاثة أنشطة على الأقل لتفتح المحطة التالية. أنهيت ${AR(n)} من ${AR(ACTS.length)}.</p>
- <div class="acts-grid">${ACTS.map(x=>`<button class="act" data-game="${x.id}" data-st="${s.id}"><b>${x.t}</b><span>${x.d}</span>${a[x.id]!=null?`<span class="stars">${'★'.repeat(a[x.id])}${'☆'.repeat(3-a[x.id])}</span>`:'<small class="note">لم تلعبه بعد</small>'}</button>`).join('')}</div>`}
+ <div class="acts-grid">${[...(s.sec==='wasl'?[WASL_ACT]:[]),...ACTS].map(x=>`<button class="act" data-game="${x.id}" data-st="${s.id}"><b>${x.t}</b><span>${x.d}</span>${a[x.id]!=null?`<span class="stars">${'★'.repeat(a[x.id])}${'☆'.repeat(3-a[x.id])}</span>`:'<small class="note">لم تلعبه بعد</small>'}</button>`).join('')}</div>`}
 function reviewView(s){const b=st.best[s.id];
  app.innerHTML=stationTop(s)+hardBox(s.id)+textCard(s.sec==='rev'?'umar':s.sec==='mrev'?'sami':s.sec)+`<div class="acts-grid">
  <button class="act" data-go="#daily"><b>تحدي القاعدة اليومي</b><span>عشرة أسئلة سريعة من صفحات القاعدة (6 و7 و13 و18)، ومن الكلمات التي أخطأت فيها.</span><small class="note">أيام متتالية: ${AR(st.streak)}</small></button>
@@ -1041,6 +1069,7 @@ function finishGame(score){/* score 0..1 */if(G.kind==='board'&&G.res&&G.items.e
 /* sentences for "build the sentence" (written for this site, not from the book): only letters with fatha/kasra/damma, no madd, sukun, tanween or shadda.
    Each list may use the vowels of its own section and of the sections before it. */
 const BUILD={
+ wasl:['طَلَعَ ٱلْقَمَرُ','جَاءَ ٱلْمَطَرُ','فَتَحَ ٱلْبَابَ','رَكِبَ ٱلْحِصَانَ','قَرَأَ ٱلْكِتَابَ','نَامَ ٱلْوَلَدُ','لَعِبَ ٱلْوَلَدُ','سَبَحَ ٱلْحُوتُ','خَرَجَ ٱلْوَلَدُ مِنْ بَيْتِهِ','أَكَلَ ٱلْوَلَدُ ٱلْمَوْزَ','نَظَرَ ٱلْوَلَدُ إِلَى ٱلْقَمَرِ','شَرِبَ ٱلْجَمَلُ مَاءَهُ','فَتَحَ أَحْمَدُ ٱلْبَابَ','قَرَأَتْ مَرْيَمُ ٱلْكِتَابَ'],
  suk:['أَحْمَدُ يَلْعَبُ','مَرْيَمُ تَكْتُبُ','أَكَلْتُ خُبْزِي','لَبِسْتُ ثَوْبِي','قَرَأْتُ دَرْسِي','رَكِبْتُ حِصَانِي','غَسَلْتُ يَدِي','شَرِبْتُ حَلِيبِي','قُمْ يَا سَمِيرُ','فَتَحَتْ مَرْيَمُ بَابَهَا','يَشْرَبُ عُمَرُ حَلِيبَهُ','أَطْعَمَ أَحْمَدُ كَلْبَهُ','حَفِظَتْ زَيْنَبُ سُورَتَهَا','سَمِعْتُ صَوْتَ أَبِي','قُلْ لِي نَعَمْ','لَعِبْتُ مَعَ أَخِي'],
  /* alif madd: written by Claude, short vowels + alif madd only (no sukun, tanween, shadda or al-); for Amr's review */
  /* ya and waw madd: written by Claude, short vowels + madd only; for Amr's review */
@@ -1064,10 +1093,12 @@ const BUILD={
 const buildPool=sec=>sec==='mrev'?[...BUILD.ya,...BUILD.waw,...BUILD.alif.slice(0,8)]:BUILD[sec]&&(sec==='alif'||sec==='ya'||sec==='waw')?BUILD[sec]:sec==='fat'?BUILD.fat:sec==='kas'?[...BUILD.kas,...BUILD.fat.slice(6,10)]:[...BUILD.dam,...BUILD.kas.slice(6,18)];
 const pool=sec=>SEC_POOL[sec];
 function startGame(kind,stId){const s=ST.find(x=>x.id===stId);const sec=s?s.sec:'rev';const P=pool(sec);
- G={kind,st:stId,hs:stId,stars:0,fail:[],sec,back:stId?'#st-'+stId:'#map',miss:[],title:(ACTS.find(a=>a.id===kind)||{t:kind==='test'?'اختبار المرحلة':kind==='daily'?'تحدي القاعدة اليومي':'تمرين اليوم'}).t};
+ G={kind,st:stId,hs:stId,stars:0,fail:[],sec,back:stId?'#st-'+stId:'#map',miss:[],title:([...ACTS,WASL_ACT].find(a=>a.id===kind)||{t:kind==='test'?'اختبار المرحلة':kind==='daily'?'تحدي القاعدة اليومي':'تمرين اليوم'}).t};
  if(kind==='board'){G.items=pick(P.w,20);G.res={};return board()}
  if(kind==='order'){G.items=pick(P.w.filter(w=>clusters(w).length<=5),8);G.i=0;G.score=0;return order()}
  if(kind==='hunt'){G.items=pick(P.w.filter(w=>clusters(w).length<=4),8);G.i=0;G.score=0;return hunt()}
+ if(kind==='wasl'){const ws=[...W.l42t,...W.l42w];const CON=['هُوَ ٱلْفَوْزُ','لَهُمُ ٱلْعَذَابُ','عَلَى ٱلْخُرْطُومِ','نَجْزِى ٱلْمُحْسِنِينَ','فِيهَا ٱلْفَسَادَ','هَٰذَا ٱلْبَلَدِ','طَلَعَ ٱلْقَمَرُ','فَتَحَ ٱلْبَابَ'];
+  G.items=Array.from({length:10},(_,k)=>{const start=k%2===0;const q=start?pick(ws,1)[0]:(Math.random()<.5?pick(CON,1)[0]:'وَ'+pick(ws,1)[0]);const pr=['أنطقها: أَلْ','لا أنطقها'];return{q,pr,ans:pr[start?0:1],say:q}});G.items=shuf(G.items);G.i=0;G.score=0;return scale()}
  if(kind==='scale'&&P.suk){G.items=pick(W.s39w,10).map(w=>{const pr=[w,w.replace('ْ',pick(['َ','ِ','ُ'],1)[0])];return{pr,ans:pr[Math.random()*2|0]}});G.title='ميزان السكون: ساكن أم متحرك؟';G.i=0;G.score=0;return scale()}
  if(kind==='scale'&&P.madd){const LG={'َ':'ا','ِ':'ي','ُ':'و'};const cs=LET.slice(1).map(([c])=>c).filter(c=>!'اوي'.includes(c));
   if(P.madd==='all'){G.items=pick(cs,10).map(c=>{const pr=shuf(['َ','ِ','ُ']).slice(0,2).map(v=>c+v+LG[v]);return{pr,ans:pr[Math.random()*2|0]}});G.title='ميزان المد: أيّ مدّ تسمع؟'}
@@ -1101,6 +1132,8 @@ function hunt(){if(G.i>=G.items.length)return finishGame(G.score/G.items.length)
  setTimeout(()=>say(m.said),300)}
 /* similar letters scale */
 function scale(){if(G.i>=G.items.length)return finishGame(G.score/G.items.length);const it=G.items[G.i];G.answered=false;
+ if(it.q){app.innerHTML=gameShell(G.title,`<p class="q">هل تنطق همزة الوصل هنا؟</p><div class="wq">${esc(it.q).replace('ٱ','<span class="wa">ٱ</span>')}</div>
+ <div class="scale">${it.pr.map((x,k)=>`<button class="pan" data-pan="${k}">${x}</button>`).join('')}</div><div class="fb" id="fb"></div>`,100*G.i/G.items.length);return}
  app.innerHTML=gameShell(G.title,`<p class="q">اسمع الحرف، ثم اضغط على الكفة التي فيها</p><button class="big-play" data-hears="${it.ans}" aria-label="استمع">${playIco}</button>
  <div class="scale">${it.pr.map((x,k)=>`<button class="pan" data-pan="${k}">${x}</button>`).join('')}</div><div class="fb" id="fb"></div>`,100*G.i/G.items.length);
  setTimeout(()=>say(it.ans),300)}
@@ -1224,7 +1257,7 @@ function route(){stopSpeech();let h=location.hash.slice(1)||'map';curView=h;$('#
 function go(h){if(location.hash===h)route();else location.hash=h}
 /* ---------- optional connected-reading page ---------- */
 /* to add a passage: {id, t, lines:[...]} ; when a recording is ready, add audio:'audio/text-<id>.mp3' */
-const TEXTS=[{id:'fat',t:'جمل الفتحة',pg:'ص12',lines:W.p12},{id:'kas',t:'جمل الكسرة',pg:'ص17',lines:W.p17},{id:'dam',t:'جمل الضمة',pg:'ص22',lines:W.p22.slice(0,12)},{id:'rev',t:'جمل المراجعة كاملة',pg:'ص22',lines:W.p22},{id:'umar',t:'قصة عُمَر',pg:'ص23',lines:W.umar},{id:'karam',t:'قصة كَرَم',pg:'ص23',lines:W.karam},{id:'alif',t:'جمل المد بالألف',pg:'ص26 و27',lines:[...W.a26s,'هُنَالِكَ دَعَا','كَذَٰلِكَ قَالَ','تَابَ وَءَامَنَ','قَالَ لَا تَخَافَا','إِذَا تَلَىٰهَا','نَامَ عُمَرُ وَقَامَ','قَرَأَ كِتَابَهُ']},{id:'ya',t:'جمل المد بالياء',pg:'ص30 و31',lines:[...W.y30s,'هَٰذِهِۦ نَاقَةُ','خَٰلِدِينَ فِيهَا','كَذَٰلِكَ يُرِيهِمُ','وَكُتُبِهِۦ وَرُسُلِهِۦ']},{id:'waw',t:'جمل المد بالواو',pg:'ص35',lines:W.w35s},{id:'suk',t:'خَرَجَ أَحْمَدُ',pg:'السكون',lines:W.stext},{id:'sami',t:'سَامِي وَيُوسُفُ صَدِيقَانِ',pg:'ص38',lines:W.sami},{id:'aisha',t:'عَائِشَةُ وَخَدِيجَةُ جَارَتَانِ',pg:'ص38',lines:W.aisha}];
+const TEXTS=[{id:'fat',t:'جمل الفتحة',pg:'ص12',lines:W.p12},{id:'kas',t:'جمل الكسرة',pg:'ص17',lines:W.p17},{id:'dam',t:'جمل الضمة',pg:'ص22',lines:W.p22.slice(0,12)},{id:'rev',t:'جمل المراجعة كاملة',pg:'ص22',lines:W.p22},{id:'umar',t:'قصة عُمَر',pg:'ص23',lines:W.umar},{id:'karam',t:'قصة كَرَم',pg:'ص23',lines:W.karam},{id:'alif',t:'جمل المد بالألف',pg:'ص26 و27',lines:[...W.a26s,'هُنَالِكَ دَعَا','كَذَٰلِكَ قَالَ','تَابَ وَءَامَنَ','قَالَ لَا تَخَافَا','إِذَا تَلَىٰهَا','نَامَ عُمَرُ وَقَامَ','قَرَأَ كِتَابَهُ']},{id:'ya',t:'جمل المد بالياء',pg:'ص30 و31',lines:[...W.y30s,'هَٰذِهِۦ نَاقَةُ','خَٰلِدِينَ فِيهَا','كَذَٰلِكَ يُرِيهِمُ','وَكُتُبِهِۦ وَرُسُلِهِۦ']},{id:'waw',t:'جمل المد بالواو',pg:'ص35',lines:W.w35s},{id:'suk',t:'خَرَجَ أَحْمَدُ',pg:'السكون',lines:W.stext},{id:'wasl',t:'طَلَعَ ٱلْقَمَرُ',pg:'ص42',lines:[...W.wsent.slice(0,6),...W.l42s]},{id:'sami',t:'سَامِي وَيُوسُفُ صَدِيقَانِ',pg:'ص38',lines:W.sami},{id:'aisha',t:'عَائِشَةُ وَخَدِيجَةُ جَارَتَانِ',pg:'ص38',lines:W.aisha}];
 let TX=null;
 function textList(){app.innerHTML=`<div class="top"><button class="back" data-go="#map">→ الخريطة</button><span class="tag">اختيارية</span></div><h1>القراءة المتصلة</h1>
  <p class="lead">نص كامل يظهر باهتًا، وكلما قرأت كلمة صحيحة ظهرت واضحة. اقرأ سطرًا سطرًا بالميكروفون.</p>
@@ -1296,6 +1329,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-hl]
  if(d.sfx!=null){st.sfx=st.sfx===false;save();t.textContent=st.sfx===false?'تشغيل الأصوات':'إيقاف الأصوات';return}
  if(t.closest&&t.closest('#buddy')){if(owlDragged)return;if(owlWake())return;owlFlap(700);setTimeout(()=>buddy('joy','poke'),720);return}
  if(t.id==='cPrint'){const n=$('#cName');if(n){st.childName=n.textContent.trim();save()}print();return}
+ if(d.vid){$('#vidBox').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
+ if(d.dstart!=null||d.dlink!=null){const k=+(d.dstart??d.dlink),[a,b2]=DOOR[k],box=t.closest('.door-it'),link=d.dlink!=null;const pre=link?b2.slice(0,b2.indexOf('ٱ')):'';box.querySelector('.door-w').innerHTML=(pre?`<span>${esc(pre)}</span>`:'')+`<span class="dr ${link?'shut':'open'}">${link?'ٱ':'أَ'}</span>${lamHL(a.slice(1))}`;openDock(link?b2:a,{});return}
  if(d.game){startGame(d.game,d.st);return}
  if(d.again){d.again&&(G.kind==='daily'?route():startGame(G.kind,G.st));return}
  /* board */
@@ -1316,8 +1351,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-hl]
  /* scale */
  if(d.hears){say(d.hears);return}
  if(d.pan!=null&&!G.answered&&!t.classList.contains('bad')){const it=G.items[G.i];const ok=it.pr[+d.pan]===it.ans;t.classList.add(ok?'ok':'bad');
-  if(ok){G.answered=true;if(!it.wrong){G.score++;win(3)}else{G.miss.push(it.ans);win(starsFor(it.wrong))}fb(true,praise(),it.wrong?'سمعت '+it.ans+'، والآخر '+it.pr.find(x=>x!==it.ans):'');say(it.ans);return}
-  it.wrong=(it.wrong||0)+1;say(it.ans);return}
+  if(ok){G.answered=true;if(!it.wrong){G.score++;win(3)}else{G.miss.push(it.ans);win(starsFor(it.wrong))}fb(true,praise(),it.q?(it.ans===it.pr[0]?'بدأنا بالكلمة، فنطقنا «أَ».':'جاءت قبلها كلمة، فوصلنا وأسقطنا الهمزة.'):it.wrong?'سمعت '+it.ans+'، والآخر '+it.pr.find(x=>x!==it.ans):'');say(it.say||it.ans);return}
+  it.wrong=(it.wrong||0)+1;if(!it.q)say(it.ans);return}
  /* connected reading */
  if(t.id==='tMic'){const target=TX.X.lines[TX.line];{const l=$('#liveHeard');if(l&&!listening)l.textContent='أستمع إليك… اقرأ السطر.'}startMic(t,(r)=>{const l=$('#liveHeard');if(r==null){l.textContent='لم يعمل الميكروفون.';return}if(!r){l.textContent='لم أسمع شيئًا، حاول مرة أخرى.';return}textResult(r)},target);return}
  if(d.tself){textResult({ok:true,bad:[]});return}
