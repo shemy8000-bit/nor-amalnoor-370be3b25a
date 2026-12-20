@@ -78,7 +78,7 @@ const LETTER_MARGIN=2,LETTER_OK=2,MISMATCH=6;
 const LETTER_OK_WIDE=4;
 const SYL_EXTRA={'ل':'م','م':'ل','خ':'ق','ح':'ه','ه':'ح','ء':'ه'};const SYL_T={'خق':7,'حه':0,'هح':1};const STRICT={'ر':'ل','ل':'ر','س':'شص','ش':'س','ق':'ك','ك':'ق','ص':'س','ض':'د','ط':'ت','ظ':'ذز'};
 /* inside a row of words read together, a madd is often a little shorter: only flag it when the model is clearly sure (Amr 12-17: سَمِعَ سَامِعُ سَمَاعُ was never accepted) */
-const MADD_MARGIN_S=4;const SUK_MARGIN=0.3;const SUK_FINAL=-1.5;
+const MADD_MARGIN_S=4;const SUK_MARGIN=0.3;const SUK_FINAL=-1.5;const SUK_LAMQ=6;
 const MARK=/[ً-ْٰ]/;
 function clusters(w){const o=[];for(const c of w){if(MARK.test(c)&&o.length)o[o.length-1]+=c;else o.push(c)}return o}
 const BASE={'أ':'ء','إ':'ء','ؤ':'ء','ئ':'ء','ء':'ء','ة':'ت','ى':'ا','ٱ':''};
@@ -134,7 +134,7 @@ function judge(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length
  for(const i of free){let cur=S(joinU(heard));const alts=(SIM[U[i].l]||'')+(one?(SYL_EXTRA[U[i].l]||''):'');for(const r of alts){const t=heard.map(x=>({...x}));t[i].l=r;const v=S(joinU(t));const mg=one?(SYL_T[U[i].l+r]??LETTER_MARGIN):LETTER_MARGIN;if(v>cur+mg){cur=v;heard[i].l=r}}}
  /* madd: was the long vowel actually lengthened? */ const maddBad=new Set();U.forEach((u,i)=>{if(!u.madd)return;const t=heard.map(x=>({...x}));t[i].l='';const v=S(joinU(t)),cur=S(joinU(heard));if(v>cur+(lastW>0?MADD_MARGIN_S:LETTER_MARGIN))maddBad.add(i)});
  /* sukun (12-20): the commonest child mistake is to give the silent letter a vowel (هَبَ for هَبْ, نَعَبُدُ for نَعْبُدُ); try each vowel on it */
- const sukBad=new Map();const sukD=[];U.forEach((u,i)=>{if(!u.suk)return;/* at the very end the stop rule lets a final vowel drop, so a final sukun is compared without it */const fin=i===n-1;const F=fin?(x=>ctc(L,x)):S;const cur=F(joinU(heard));let mx=-Infinity,mv='';for(const v of V){const t=heard.map(x=>({...x}));t[i].v=v;const s2=F(joinU(t));if(s2>mx){mx=s2;mv=v}}sukD.push(+(mx-cur).toFixed(2)+(fin?'f':''));if(mx>cur+(fin?(opts.sukF??SUK_FINAL):(opts.sukM??SUK_MARGIN)))sukBad.set(i,mv)});
+ const sukBad=new Map();const sukD=[];U.forEach((u,i)=>{if(!u.suk)return;/* at the very end the stop rule lets a final vowel drop, so a final sukun is compared without it */const fin=i===n-1;const F=fin?(x=>ctc(L,x)):S;const cur=F(joinU(heard));let mx=-Infinity,mv='';for(const v of V){const t=heard.map(x=>({...x}));t[i].v=v;const s2=F(joinU(t));if(s2>mx){mx=s2;mv=v}}sukD.push(+(mx-cur).toFixed(2)+(fin?'f':''));/* the lam of ٱلْ is often heard with a light vowel before و and ي when read slowly; it gets a wider margin */const lq=u.l==='ل'&&i>0&&U[i-1].wa;if(mx>cur+(fin?(opts.sukF??SUK_FINAL):lq?(opts.sukL??SUK_LAMQ):(opts.sukM??SUK_MARGIN)))sukBad.set(i,mv)});
  /* lunar lam (ٱلْقَمَرُ): the lam must be said; try the word without it */
  const lamBad=new Set();U.forEach((u,i)=>{if(u.l==='ل'&&u.suk&&i>0&&U[i-1].wa&&U[i-1].w===u.w){const cur=S(joinU(heard));const t=heard.map(x=>({...x}));t[i].l='';if(S(joinU(t))>cur+LETTER_MARGIN)lamBad.add(i)}});
  const hs=S(joinU(heard)),ts=S(target);
