@@ -643,10 +643,13 @@ function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */
+window.noorRJ=(...a)=>runJudge(...a);
 async function runJudge(x16,text,opts){if(W_){return await new Promise((ok,no)=>{const id=++wId;const tm=setTimeout(()=>{delete wWait[id];no('timeout')},25000);wWait[id]=m=>{clearTimeout(tm);m.err?no(m.err):ok(m.r)};W_.postMessage({type:'judge',id,x:x16,text,opts},[x16.buffer])})}
  const L=await Noor.run(ort,sess,x16);return Noor.judge(L,text,opts)}
 async function loadModel(){const pill=$('#mstat');try{ort.env.wasm.wasmPaths=new URL('ort/',location.href).href;ort.env.wasm.numThreads=1;
- const r=await fetch('model/model-int8.onnx');const len=+r.headers.get('content-length')||25902589;const rd=r.body.getReader();const parts=[];let got=0;
+ /* keep the model on the device after the first visit (Cache API), so it is not downloaded again */
+ const MURL='model/model-int8.onnx';let cache=null,r=null;try{cache=await caches.open('noor-model-v1');r=await cache.match(MURL)}catch(e){}
+ if(!r){r=await fetch(MURL);if(cache&&r.ok){try{await cache.put(MURL,r.clone())}catch(e){}}}const len=+r.headers.get('content-length')||25902589;const rd=r.body.getReader();const parts=[];let got=0;
  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;pill.textContent='المعلّم الصوتي '+AR(Math.min(99,Math.round(100*got/len)))+'٪'}
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
  sess=await makeWorker(buf).catch(async err=>{console.warn('worker failed, main thread',err);W_=null;return await ort.InferenceSession.create(buf,{executionProviders:['wasm']})});dict=true;if(!pill.classList.contains('miciss')){pill.textContent='المعلّم الصوتي جاهز';pill.classList.add('ready')}
@@ -665,6 +668,8 @@ function startMic(btn,cb,target){if(!dict)return;if(listening){finishRec();retur
    if(t<0.3){mfloor=Math.max(mfloor,rms);return}
    if(rms>Math.max(0.02,mfloor*2.5)){if(!speechAt)speechAt=t;lastLoud=t}
    if(speechAt&&t-lastLoud>0.55&&!earlyBusy&&earlyAt!==lastLoud){earlyAt=lastLoud;earlyCheck()}
+   /* 12-20 (parents: slow results): when the early check already heard the whole word with a mistake (not an unfinished word), answer sooner */
+   const er=earlyRes,quick=fast?pause:(long?1.8:1.2);if(speechAt&&er&&er.at===lastLoud&&!er.r.ok&&!er.r.different&&t-lastLoud>quick){finishRec();return}
    if((speechAt&&t-lastLoud>pause)||t>maxT||(!speechAt&&t>wait0))finishRec()};
   src.connect(mproc);mproc.connect(actx.destination);listening=true;btn.classList.add('on')})()}
 /* Amr 12-16: tell the parent clearly when the mic is blocked, missing or silent, so it is not taken for a site fault */
