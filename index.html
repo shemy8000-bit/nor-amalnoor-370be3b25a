@@ -109,7 +109,7 @@ p{margin:0}
 .tile:hover{transform:translateY(-2px);border-color:var(--pri)}
 .tile .g{font-size:34px;line-height:1.5}
 .lq{color:#d32f6b}.ha{color:#d32f6b}.hb{color:#2f5fd3}.tile.moonw::after{content:'🌙';position:absolute;top:2px;left:6px;font-size:15px}
-.stars14{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#241a4a;border-radius:18px;padding:14px}.mst{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#5d5490;background:#30265e;transition:.4s}.mst.on{color:#3b2a00;background:radial-gradient(#fff6c4,#ffd54a);box-shadow:0 0 14px #ffd54a}
+.stars14{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#241a4a;border-radius:18px;padding:14px}.mst{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#5d5490;background:#30265e;transition:.4s}.mst{border:0;cursor:pointer;font-family:inherit}.mst.pop{animation:mpop 1.2s}@keyframes mpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}.mst.on{color:#3b2a00;background:radial-gradient(#fff6c4,#ffd54a);box-shadow:0 0 14px #ffd54a}
 .doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.door-it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;text-align:center}.door-w{font-size:36px;line-height:1.6}.dr{display:inline-block;padding:0 6px;border-radius:10px;transition:.35s}.dr.open{background:#fff1c4;color:#b8860b}.dr.shut{background:#e9e4f5;color:#b3a9cc;text-decoration:line-through}.door-acts{display:flex;gap:8px;justify-content:center;margin-top:6px}.pill.sm{padding:6px 12px;font-size:15px}.pill.ghost{background:#fff;color:var(--pri);border:2px solid var(--pri)}.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
 .wq{font-size:40px;text-align:center;margin:14px 0;line-height:1.7}.wq .wa{color:#d32f6b;background:#fff1c4;border-radius:8px;padding:0 4px}
 .tiles.s .g{font-size:28px}
@@ -345,7 +345,7 @@ body{padding-bottom:clamp(160px,38vw,220px)}
 </div></div>
 <footer><div class="wrap">نسخة تجريبية من منهج نور البيان. الصور مؤقتة، والرسوم النهائية لاحقًا. يُحفظ التقدم على هذا الجهاز فقط.</div></footer>
 <script src="ort/ort.wasm.min.js"></script>
-<script src="engine.js?v=1797731415"></script>
+<script src="engine.js?v=1797736147"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -567,7 +567,7 @@ const save=()=>{try{localStorage.setItem('noor2',JSON.stringify(st))}catch(e){}}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let parent=false;try{parent=sessionStorage.getItem('noorP')==='1'}catch(e){}
 const logErr=w=>{st.err[w]=(st.err[w]||0)+1;save()};
-const logOk=w=>{st.ok[w]=1;save()};
+const logOk=w=>{const was=moonLit().size;st.ok[w]=1;save();const c=afterLam(w);const sky=document.querySelector('.moonsky');if(c&&sky){const lit=moonLit();sky.outerHTML=moonBlock();if(lit.size>was){const el=[...document.querySelectorAll('.mst')].find(e=>e.dataset.m===c);if(el){el.classList.add('pop');setTimeout(()=>sayLine('أضاء حرف «'+c+'» في سماء القمر!','party'),400)}}}};
 const hardOf=id=>(st.hard[id]||[]);
 const curSt=()=>{const h=location.hash.slice(1);return h.startsWith('st-')?h.slice(3):null};
 /* TEST PERIOD (Amr 12-16): every station open for everyone. Set to false at final release to lock again as before. */
@@ -627,7 +627,8 @@ function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}try{recAudio&&recAu
 function say(text,cb){const lines=Array.isArray(text)?text:[text];lineCb=cb||null;
  if(lines.length===1&&REC[lines[0]]){try{recAudio&&recAudio.pause();recAudio=new Audio(REC[lines[0]]);cb&&cb(0);recAudio.play().catch(()=>sayTTS(lines,cb));return}catch(e){}}
  sayTTS(lines,cb)}
-function sayTTS(lines,cb){
+const ttsN=t=>t.replace(/َٰ/g,'َا').replace(/ٱ/g,'ا').replace(/([ء-ي])ٰ/g,'$1ا').replace(/ٰ/g,'').replace(/ۥ/g,'و').replace(/ۦ/g,'ي').replace(/ۡ/g,'ْ').replace(/[۟]/g,'');
+function sayTTS(lines,cb){lines=lines.map(ttsN);
  if(tts){tts.speak(lines.map(t=>({text:t,language:'ar'})),{rate:.9}).catch(()=>{});if(!cb)return;return}
  webSay(lines,cb)}
 function spellOut(w,boxes,chunk){const seq=quickSeq(w,chunk);
@@ -638,7 +639,7 @@ let listening=false,micCb=null,micBtn=null,micTarget='';
 let earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
 /* the speech model (HisnLabs Tajweed v2, in the browser): compares the child's voice with the written text, letter by letter and vowel by vowel */
 let sess=null,W_=null,wId=0;const wWait={};
-function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797731415')}catch(e){return no(e)}
+function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797736147')}catch(e){return no(e)}
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */
@@ -976,11 +977,12 @@ function stationTop(s){return `<div class="top"><button class="back" data-go="#m
 const okCls=w=>st.ok[w]?' ok':'';
 /* ---------- alif wasl and lunar lam (p42) ---------- */
 const WASL_VIDEO='https://www.youtube.com/watch?v=fE35gKfoY4Q';/* Amr's YouTube link goes here */
+const MOONEX={'ء':'ٱلْأَمِينِ','ب':'ٱلْبُرُوجِ','غ':'ٱلْغَاوُونَ','ح':'ٱلْحَرُورُ','ج':'ٱلْجَحِيمُ','ك':'ٱلْكَرِيمُ','و':'ٱلْوَدُودُ','خ':'ٱلْخَوْفُ','ف':'ٱلْفُؤَادَ','ع':'ٱلْعَاكِفُ','ق':'ٱلْقَارِعَةُ','ي':'ٱلْيَوْمُ','م':'ٱلْمَلِكُ','ه':'ٱلْهَوَىٰ'};
 const MOONL=['ء','ب','غ','ح','ج','ك','و','خ','ف','ع','ق','ي','م','ه'];
 const lamHL=w=>esc(w).replace(/ٱلْ/g,'ٱ<span class="lq">لْ</span>');
 const afterLam=w=>{const m=w.match(/ٱلْ(.)/);if(!m)return'';const c=m[1];return 'أإؤئ'.includes(c)?'ء':c};
 function moonLit(){const lit=new Set();Object.keys(st.ok||{}).forEach(w=>{if(st.ok[w]){const c=afterLam(w);if(c)lit.add(c)}});return lit}
-function moonBlock(){const lit=moonLit();return `<div class="blk moonsky"><h2>🌙 سماء الحروف القمرية <small>${AR(lit.size)} من ١٤: اقرأ كلمة فيها «ٱلْ» ليضيء الحرف الذي بعد اللام</small></h2><div class="stars14">${MOONL.map(c=>`<span class="mst${lit.has(c)?' on':''}">${c}</span>`).join('')}</div><p class="note">تجمعها جملة «أَبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ». إذا جاء بعد اللام حرف منها، نطقنا اللام ساكنة: أَلْقَمَرُ.</p></div>`}
+function moonBlock(){const lit=moonLit();return `<div class="blk moonsky"><h2>🌙 سماء الحروف القمرية <small>${AR(lit.size)} من ١٤: اقرأ كلمة فيها «ٱلْ» ليضيء الحرف الذي بعد اللام</small></h2><div class="stars14">${MOONL.map(c=>`<button class="mst${lit.has(c)?' on':''}" data-m="${c}" data-say="${MOONEX[c]}" aria-label="${c}">${c}</button>`).join('')}</div><p class="note">اضغط على أي حرف لتسمع كلمة فيه. تجمعها جملة «أَبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ». إذا جاء بعد اللام حرف منها، نطقنا اللام ساكنة: أَلْقَمَرُ.</p></div>`}
 const ytId=u=>{const m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
 function videoBlock(){const id=ytId(WASL_VIDEO);return `<div class="blk"><h2>🎬 شاهد الشرح <small>دقيقة قبل أن تبدأ</small></h2>${id?`<div class="vid" id="vidBox"><button class="pill" data-vid="${id}">▶ شاهد الشرح</button></div>`:`<p class="note">سيُضاف هنا فيديو قصير يشرح ألف الوصل.</p>`}</div>`}
 const DOOR=[['ٱلْقَمَرُ','وَٱلْقَمَرُ'],['ٱلْكَرِيمُ','وَٱلْكَرِيمُ'],['ٱلْمَلِكُ','وَٱلْمَلِكُ'],['ٱلْيَوْمُ','هُوَ ٱلْيَوْمُ'],['ٱلْخَوْفُ','وَٱلْخَوْفُ'],['ٱلْجَحِيمُ','وَٱلْجَحِيمُ']];

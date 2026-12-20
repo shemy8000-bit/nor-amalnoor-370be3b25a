@@ -90,7 +90,7 @@ function unitsOf(text){const U=[];text=text.replace(/ـ([َُِ])ٔ|ـٔ([َُِ
   .replace(/ُوا[ْ۟]?(?=\s|$)/g,'ُو').replace(/وا[ْ۟]/g,'و');text.trim().split(/\s+/).forEach((word,w)=>{clusters(word.replace(/[^ء-ْٰٱ]/g,'')).forEach((cl,c)=>{
   let b=cl[0];const m=cl.slice(1);
   /* alif wasl (ٱ): said as a hamza only when the reading starts with it (ٱلْقَمَرُ = أَلْقَمَرُ); inside a sentence it is skipped, but a child who stops before the word may say it, so it is optional there */
-  if(b==='ٱ'){const cs=clusters(word.replace(/[^ء-ْٰٱ]/g,''));const sv=cs[1]&&cs[1][0]==='ل'?'َ':(cs[2]&&cs[2].includes('ُ')?'ُ':'ِ');U.push({l:'ء',v:sv,w,c,fixed:true,wasl:w>0});return}
+  if(b==='ٱ'){const cs=clusters(word.replace(/[^ء-ْٰٱ]/g,''));const sv=cs[1]&&cs[1][0]==='ل'?'َ':(cs[2]&&cs[2].includes('ُ')?'ُ':'ِ');U.push({l:'ء',v:sv,w,c,fixed:true,wasl:w>0,wa:true});return}
   if(b==='آ'){U.push({l:'ء',v:'َ',w,c,fixed:false});U.push({l:'ا',v:'',w,c,fixed:true});return}
   /* small alif on ya or waw (ىٰ وٰ) is read as alif only (book p27) */
   if((b==='ى'||b==='و'||b==='ي')&&cl.includes('ٰ')&&!/[َُِ]/.test(m)){U.push({l:'ا',v:'',w,c,fixed:true});return}
@@ -135,11 +135,14 @@ function judge(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length
  /* madd: was the long vowel actually lengthened? */ const maddBad=new Set();U.forEach((u,i)=>{if(!u.madd)return;const t=heard.map(x=>({...x}));t[i].l='';const v=S(joinU(t)),cur=S(joinU(heard));if(v>cur+(lastW>0?MADD_MARGIN_S:LETTER_MARGIN))maddBad.add(i)});
  /* sukun (12-20): the commonest child mistake is to give the silent letter a vowel (هَبَ for هَبْ, نَعَبُدُ for نَعْبُدُ); try each vowel on it */
  const sukBad=new Map();const sukD=[];U.forEach((u,i)=>{if(!u.suk)return;/* at the very end the stop rule lets a final vowel drop, so a final sukun is compared without it */const fin=i===n-1;const F=fin?(x=>ctc(L,x)):S;const cur=F(joinU(heard));let mx=-Infinity,mv='';for(const v of V){const t=heard.map(x=>({...x}));t[i].v=v;const s2=F(joinU(t));if(s2>mx){mx=s2;mv=v}}sukD.push(+(mx-cur).toFixed(2)+(fin?'f':''));if(mx>cur+(fin?(opts.sukF??SUK_FINAL):(opts.sukM??SUK_MARGIN)))sukBad.set(i,mv)});
+ /* lunar lam (ٱلْقَمَرُ): the lam must be said; try the word without it */
+ const lamBad=new Set();U.forEach((u,i)=>{if(u.l==='ل'&&u.suk&&i>0&&U[i-1].wa&&U[i-1].w===u.w){const cur=S(joinU(heard));const t=heard.map(x=>({...x}));t[i].l='';if(S(joinU(t))>cur+LETTER_MARGIN)lamBad.add(i)}});
  const hs=S(joinU(heard)),ts=S(target);
  /* is this the same word at all? compare with the best the model can explain freely */
  let bp=0;for(let t=0;t<L.T;t++){let m=-Infinity;for(let c=0;c<L.C;c++){const v=L.lp[t*L.C+c];if(v>m)m=v}bp+=m}
- const gap=(bp-hs)/Math.max(1,n);
- const bad=[];U.forEach((u,i)=>{const h=heard[i];const lOk=h.l===u.l||(FORGIVE[u.l]||'').includes(h.l);const vOk=h.v===u.v;if(!lOk||!vOk)bad.push({i,w:u.w,c:u.c,letter:!lOk,vowel:!vOk,want:u,heard:h});else if(sukBad.has(i))bad.push({i,w:u.w,c:u.c,letter:false,vowel:true,suk:true,want:u,heard:{...h,v:sukBad.get(i)}});else if(maddBad.has(i))bad.push({i,w:u.w,c:u.c,letter:false,vowel:true,madd:true,want:u,heard:h})});
+ /* the start hamza and the lam of ٱلْ fit almost any audio, so they do not count when judging if it is the same word */
+ const easy=U.filter((u,i)=>u.wa||(u.l==='ل'&&i>0&&U[i-1].wa)).length;const gap=(bp-hs)/Math.max(1,n-easy);
+ const bad=[];U.forEach((u,i)=>{const h=heard[i];const lOk=h.l===u.l||(FORGIVE[u.l]||'').includes(h.l);const vOk=h.v===u.v;if(!lOk||!vOk)bad.push({i,w:u.w,c:u.c,letter:!lOk,vowel:!vOk,want:u,heard:h});else if(lamBad.has(i))bad.push({i,w:u.w,c:u.c,letter:true,vowel:false,want:u,heard:{...h,l:''}});else if(sukBad.has(i))bad.push({i,w:u.w,c:u.c,letter:false,vowel:true,suk:true,want:u,heard:{...h,v:sukBad.get(i)}});else if(maddBad.has(i))bad.push({i,w:u.w,c:u.c,letter:false,vowel:true,madd:true,want:u,heard:h})});
  /* harakat are judged strictly; a letter is only called wrong when the model is very sure */
  const vowelBad=bad.some(x=>x.vowel);
  /* per word: does the heard audio fit this word at all? */
@@ -152,7 +155,7 @@ function judge(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length
  if(gap>MISMATCH){const all=U.map((u,i)=>({i,w:u.w,c:u.c,letter:true,vowel:false,want:u,heard:u}));return{ok:false,bad:all,heard:'',target,margin:hs-ts,gap,different:true,greedy:greedy(L)}}
  const strictL=bad.some(b=>b.letter&&(STRICT[b.want.l]||'').includes(b.heard.l));
  const letterBad=bad.some(b=>b.letter);
- const ok=!maddBad.size&&!sukBad.size&&(!bad.length||(one?!letterBad&&ts>=hs-2:(ts>=hs-2||(!vowelBad&&ts>=hs-(strictL?LETTER_OK:LETTER_OK_WIDE)))));
+ const ok=!maddBad.size&&!sukBad.size&&!lamBad.size&&(!bad.length||(one?!letterBad&&ts>=hs-2:(ts>=hs-2||(!vowelBad&&ts>=hs-(strictL?LETTER_OK:LETTER_OK_WIDE)))));
  return{ok,bad:ok?[]:bad,heard:joinU(heard),target,margin:hs-ts,gap,sukD,greedy:greedy(L)}}
 const api={logMel,run,ctc,greedy,judge,units,unitsOf,clusters,PH};
 if(typeof module!=='undefined')module.exports=api;else root.Noor=api;
