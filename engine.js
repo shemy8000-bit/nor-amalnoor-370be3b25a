@@ -98,7 +98,7 @@ function unitsOf(text){const U=[];text=text.replace(/ـ([َُِ])ٔ|ـٔ([َُِ
   let v='';if(m.includes('َ')||m.includes('ً'))v='َ';else if(m.includes('ُ')||m.includes('ٌ'))v='ُ';else if(m.includes('ِ')||m.includes('ٍ'))v='ِ';
   if(m.includes('ّ'))U.push({l:b,v:'',w,c,fixed:true});
   U.push({l:b,v,w,c,fixed:!v,suk:!v&&/[ْۡ]/.test(m)});
-  if(/[ًٌٍ]/.test(m))U.push({l:'ن',v:'',w,c,fixed:true});
+  if(/[ًٌٍ]/.test(m))U.push({l:'ن',v:'',w,c,fixed:true,tan:true});
   if(m.includes('ٰ'))U.push({l:'ا',v:'',w,c,fixed:true})})});
  /* a long alif/waw/ya with no vowel after a vowelled letter is a madd: keep it as written */
  /* the model writes a natural madd as its long symbol twice (قَاالَ، فِۦۦهَا، يَقُۥۥلُ), so a waw or ya madd must follow its own vowel (ُو، ِي) */
@@ -107,11 +107,13 @@ function unitsOf(text){const U=[];text=text.replace(/ـ([َُِ])ٔ|ـٔ([َُِ
  /* a silah (هُۥ، هِۦ) at the very end is dropped when the reader stops */
  /* a madd at the end of a word is not read when an alif wasl follows (فِيهَا ٱلْفَسَادَ = فِيهَلْفَسَادَ); a child who stops between the words may still say it */
  U.forEach((u,i)=>{if(u.madd&&U[i+1]&&U[i+1].wasl&&U[i+1].w!==u.w)u.silah=true});
+ /* tanween: its nun merges into ي ر م ل و ن of the next word (غَفُورٌ رَّحِيمٌ), and at the stop the nun (and a damma or kasra before it) is not said */
+ U.forEach((u,i)=>{if(!u.tan)return;const nx=U[i+1];if(nx&&nx.w!==u.w&&'يرملون'.includes(nx.l))u.nopt=true;if(i===U.length-1){u.nopt=true;if(U[i-1]&&U[i-1].v!=='َ')U[i-1].vopt=true}});
  const nU=U.length;if(nU>1&&U[nU-1].madd&&U[nU-1].l!=='ا'&&U[nU-2].l==='ه')U[nU-1].silah=true; return U}
 /* a slow reader stretches vowels (رَ… becomes رَاا); a stretched short vowel is not a mistake. STR = optional lengthening tokens */
 const STR={'َ':'ا','ِ':'ۦ','ُ':'ۥ'};const MSYM={'ا':'ا','و':'ۥ','ي':'ۦ'};
 /* madd: 2 counts, up to 4 (before a stop) */
-const joinU=U=>U.map(x=>{if(x.madd){if(!x.l)return'';const m=MSYM[x.l];return x.silah?m+'?'+m+'?':m+m+m+'?'+m+'?'}if(x.wasl)return x.l+'?'+x.v+'?';return x.l+x.v+(x.opt&&x.v?'?':'')+(x.str&&x.v?STR[x.v]+'?'+STR[x.v]+'?':'')}).join('');
+const joinU=U=>U.map(x=>{if(x.madd){if(!x.l)return'';const m=MSYM[x.l];return x.silah?m+'?'+m+'?':m+m+m+'?'+m+'?'}if(x.wasl)return x.l+'?'+x.v+'?';if(x.nopt)return x.l+'?';if(x.vopt&&x.v)return x.l+x.v+'?';return x.l+x.v+(x.opt&&x.v?'?':'')+(x.str&&x.v?STR[x.v]+'?'+STR[x.v]+'?':'')}).join('');
 function units(w){return unitsOf(w)}
 /* the reader stops on the last word (waqf): its final vowel may be dropped, and a final ة is then heard as ه */
 function sc(L,s){let v=ctc(L,s);const core=s.replace(/([^?]\?)+$/,'');if(core.endsWith('َ'))v=Math.max(v,ctc(L,core+'ا'));
