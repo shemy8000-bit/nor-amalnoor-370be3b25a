@@ -78,7 +78,7 @@ const LETTER_MARGIN=2,LETTER_OK=2,MISMATCH=6;
 const LETTER_OK_WIDE=4;
 const SYL_EXTRA={'ل':'م','م':'ل','خ':'ق','ح':'ه','ه':'ح','ء':'ه'};const SYL_T={'خق':7,'حه':0,'هح':1};const STRICT={'ر':'ل','ل':'ر','س':'شص','ش':'س','ق':'ك','ك':'ق','ص':'س','ض':'د','ط':'ت','ظ':'ذز'};
 /* inside a row of words read together, a madd is often a little shorter: only flag it when the model is clearly sure (Amr 12-17: سَمِعَ سَامِعُ سَمَاعُ was never accepted) */
-const MADD_MARGIN_S=4;const SUK_MARGIN=0.3;const SUK_FINAL=-1.5;const SUK_LAMQ=6;
+const MADD_MARGIN_S=4;const SUK_MARGIN=0.3;const SUK_FINAL=-1.5;const SUK_LAMQ=6;const ALT_MARGIN=+(typeof process!=='undefined'&&process.env&&process.env.ALTM||2);
 const MARK=/[ً-ْٰ]/;
 function clusters(w){const o=[];for(const c of w){if(MARK.test(c)&&o.length)o[o.length-1]+=c;else o.push(c)}return o}
 const BASE={'أ':'ء','إ':'ء','ؤ':'ء','ئ':'ء','ء':'ء','ة':'ت','ى':'ا','ٱ':''};
@@ -134,6 +134,8 @@ function judge(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length
  /* a single syllable (letters lessons, أَ بَ …) has no word around it to help, so the letters Amr found accepted wrongly (12-18: م for ل، ق for خ، ه for ح) are also tried; each pair has its own margin, measured on his recordings (the model leans to ق on a correct خ) */
  const one=U.length===1;
  for(const i of free){let cur=S(joinU(heard));const alts=(SIM[U[i].l]||'')+(one?(SYL_EXTRA[U[i].l]||''):'');for(const r of alts){const t=heard.map(x=>({...x}));t[i].l=r;const v=S(joinU(t));const mg=one?(SYL_T[U[i].l+r]??LETTER_MARGIN):LETTER_MARGIN;if(v>cur+mg){cur=v;heard[i].l=r}}}
+ /* 12-21 (Amr: ت and ي swapped, other letters changed, all accepted): in a single word, also try every other letter, not only the similar ones; a clear win means a wrong letter (judged strictly) */
+ if(U[n-1].w===0&&n<=10){const AL='ءبتثجحخدذرزسشصضطظعغفقكلمنهوي';const am=opts.altM??ALT_MARGIN;for(let i=0;i<n;i++){const u=U[i];if(u.madd||u.wa||u.silah||!AL.includes(u.l)||heard[i].l!==u.l)continue;let cur=S(joinU(heard)),best=null;for(const r of AL){if(r===u.l||(SIM[u.l]||'').includes(r)||(FORGIVE[u.l]||'').includes(r))continue;const t=heard.map(x=>({...x}));t[i].l=r;const v=S(joinU(t));if(v>cur+am){cur=v;best=r}}if(best){heard[i].l=best;heard[i].alt=true}}}
  /* madd: was the long vowel actually lengthened? */ const maddBad=new Set();U.forEach((u,i)=>{if(!u.madd)return;const t=heard.map(x=>({...x}));t[i].l='';const v=S(joinU(t)),cur=S(joinU(heard));if(v>cur+(lastW>0?MADD_MARGIN_S:LETTER_MARGIN))maddBad.add(i)});
  /* sukun (12-20): the commonest child mistake is to give the silent letter a vowel (هَبَ for هَبْ, نَعَبُدُ for نَعْبُدُ); try each vowel on it */
  const sukBad=new Map();const sukD=[];U.forEach((u,i)=>{if(!u.suk)return;/* at the very end the stop rule lets a final vowel drop, so a final sukun is compared without it */const fin=i===n-1;const F=fin?(x=>ctc(L,x)):S;const cur=F(joinU(heard));let mx=-Infinity,mv='';for(const v of V){const t=heard.map(x=>({...x}));t[i].v=v;const s2=F(joinU(t));if(s2>mx){mx=s2;mv=v}}sukD.push(+(mx-cur).toFixed(2)+(fin?'f':''));/* the lam of ٱلْ is often heard with a light vowel before و and ي when read slowly; it gets a wider margin */const lq=u.l==='ل'&&i>0&&U[i-1].wa;if(mx>cur+(fin?(opts.sukF??SUK_FINAL):lq?(opts.sukL??SUK_LAMQ):(opts.sukM??SUK_MARGIN)))sukBad.set(i,mv)});
@@ -157,7 +159,7 @@ function judge(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length
     const nu=U.filter(u=>u.w===w).length;if((bs-ps)/Math.max(1,nu)>MISMATCH)diffW.add(w)}}}
  if(diffW.size&&diffW.size<(U[n-1].w+1)){const badD=U.map((u,i)=>({i,w:u.w,c:u.c,letter:true,vowel:false,want:u,heard:u})).filter(b=>diffW.has(b.w));return{ok:false,bad:badD,heard:joinU(heard),target,margin:hs-ts,gap,different:true,diffWords:[...diffW],greedy:greedy(L)}}
  if(gap>MISMATCH){const all=U.map((u,i)=>({i,w:u.w,c:u.c,letter:true,vowel:false,want:u,heard:u}));return{ok:false,bad:all,heard:'',target,margin:hs-ts,gap,different:true,greedy:greedy(L)}}
- const strictL=bad.some(b=>b.letter&&(STRICT[b.want.l]||'').includes(b.heard.l));
+ const strictL=bad.some(b=>b.letter&&((STRICT[b.want.l]||'').includes(b.heard.l)||b.heard.alt));
  const letterBad=bad.some(b=>b.letter);
  const ok=!maddBad.size&&!sukBad.size&&!lamBad.size&&(!bad.length||(one?!letterBad&&ts>=hs-2:(ts>=hs-2||(!vowelBad&&ts>=hs-(strictL?LETTER_OK:LETTER_OK_WIDE)))));
  return{ok,bad:ok?[]:bad,heard:joinU(heard),target,margin:hs-ts,gap,sukD,greedy:greedy(L)}}
