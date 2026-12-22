@@ -344,8 +344,13 @@ body{padding-bottom:clamp(160px,38vw,220px)}
 <div class="row"><button class="pill" id="gateOk">دخول</button><button class="pill ghost" id="gateNo">إلغاء</button></div>
 </div></div>
 <footer><div class="wrap">نسخة تجريبية من منهج نور البيان. الصور مؤقتة، والرسوم النهائية لاحقًا. يُحفظ التقدم على هذا الجهاز فقط.</div></footer>
+<script>/* cross-origin isolation through sw.js, so the model can run on several cores; reload once when it first takes over */
+(()=>{if(window.crossOriginIsolated||!window.isSecureContext||!('serviceWorker' in navigator))return;
+ navigator.serviceWorker.register('sw.js').then(reg=>{if(sessionStorage.coiTried)return;const go=()=>{sessionStorage.coiTried=1;location.reload()};
+  if(navigator.serviceWorker.controller)go();else{const w=reg.installing||reg.waiting||reg.active;if(w&&w.state==='activated')go();else w&&w.addEventListener('statechange',()=>{if(w.state==='activated')go()})}}).catch(()=>{})})();
+</script>
 <script src="ort/ort.wasm.min.js"></script>
-<script src="engine.js?v=1797886760"></script>
+<script src="engine.js?v=1797933748"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -636,10 +641,10 @@ function spellOut(w,boxes,chunk){const seq=quickSeq(w,chunk);
 const fullSpell=g=>{const c=clusters(g)[0];const n=NAME[base(c)]||'';const h=[...c].find(x=>HN[x]);return n+(h?' '+HN[h]+' ':' ')+g};
 /* ---------- mic ---------- */
 let listening=false,micCb=null,micBtn=null,micTarget='';
-let earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
+let spk=0,lastTry=0,earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
 /* the speech model (HisnLabs Tajweed v2, in the browser): compares the child's voice with the written text, letter by letter and vowel by vowel */
 let sess=null,W_=null,wId=0;const wWait={};
-function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797886760')}catch(e){return no(e)}
+function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797933748')}catch(e){return no(e)}
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */
@@ -661,13 +666,16 @@ function startMic(btn,cb,target){if(!dict)return;if(listening){finishRec();retur
  (async()=>{try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NoAPI'};mstream=mstream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){micHelp(e&&e.name);cb(null);return}
   if(mstream.getAudioTracks().every(t=>t.readyState==='ended'||t.muted)){mstream=null;micHelp('Muted');cb(null);return}
   actx=actx||new (window.AudioContext||window.webkitAudioContext)();await actx.resume();
-  const src=actx.createMediaStreamSource(mstream);mproc=actx.createScriptProcessor(4096,1,1);mchunks=[];speechAt=0;lastLoud=0;mStart=actx.currentTime;mfloor=0.01;mPeak=0;
+  const src=actx.createMediaStreamSource(mstream);mproc=actx.createScriptProcessor(4096,1,1);mchunks=[];speechAt=0;lastLoud=0;mStart=actx.currentTime;mfloor=0.01;mPeak=0;spk=0;lastTry=0;
   /* Amr 12-16 (tested with children): slow, spelling readers need time; only the speed race keeps the short window */
   const fast=btn&&btn.id==='raceMic';const long=micTarget.includes(' ');const maxT=fast?Math.min(30,4+syl(micTarget)*0.9):Math.min(60,8+syl(micTarget)*2);const pause=fast?(long?1.3:0.8):(long?3.0:2.2);earlyAt=-1;earlyBusy=false;earlyRes=null;const wait0=fast?6:12;
   mproc.onaudioprocess=e=>{if(!listening)return;const d=new Float32Array(e.inputBuffer.getChannelData(0));mchunks.push(d);let s=0;for(const v of d)s+=v*v;const rms=Math.sqrt(s/d.length);if(rms>mPeak)mPeak=rms;const t=actx.currentTime-mStart;
    if(t<0.3){mfloor=Math.max(mfloor,rms);return}
-   if(rms>Math.max(0.02,mfloor*2.5)){if(!speechAt)speechAt=t;lastLoud=t}
-   if(speechAt&&t-lastLoud>0.55&&!earlyBusy&&earlyAt!==lastLoud){earlyAt=lastLoud;earlyCheck()}
+   /* 12-22 (Android, noisy rooms): quiet = well below the child's own voice, so background noise no longer keeps the mic waiting */
+   if(rms>Math.max(0.02,mfloor*2.5,spk*0.22)){if(!speechAt)speechAt=t;lastLoud=t;if(t-speechAt>0.15)spk=Math.max(spk,rms*0.9)}
+   if(speechAt&&t-lastLoud>0.35&&!earlyBusy&&earlyAt!==lastLoud){earlyAt=lastLoud;lastTry=t;earlyCheck()}
+   /* still loud (noise or a long sentence): try the words heard so far every 1.5 s; a right reading ends at once */
+   else if(speechAt&&!fast&&!earlyBusy&&t-speechAt>0.8&&t-lastTry>1.5){lastTry=t;earlyAt=lastLoud;earlyCheck()}
    /* 12-20 (parents: slow results): when the early check already heard the whole word with a mistake (not an unfinished word), answer sooner */
    const er=earlyRes,quick=fast?pause:(long?1.8:1.2);if(speechAt&&er&&er.at===lastLoud&&!er.r.ok&&!er.r.different&&t-lastLoud>quick){finishRec();return}
    if((speechAt&&t-lastLoud>pause)||t>maxT||(!speechAt&&t>wait0))finishRec()};
@@ -736,7 +744,7 @@ async function earlyCheck0(){if(!listening||!sess)return;earlyBusy=true;const at
  try{const sr=actx.sampleRate;let n=0;mchunks.forEach(c=>n+=c.length);const x=new Float32Array(n);let o=0;mchunks.forEach(c=>{x.set(c,o);o+=c.length});
   const a=Math.max(0,Math.floor((sp-0.45)*sr)),b=Math.min(n,Math.floor((at+0.35)*sr));
   const tg=micTarget;const r=await runJudge(recTap(downTo16k(x.subarray(a,b),sr)),tg,{stretch:micStretch()});earlyRes={at,sp,tg,r};
-  if(listening&&r.ok&&lastLoud===at){listening=false;micBtn&&micBtn.classList.remove('on');try{mproc.disconnect()}catch(e){}silentRuns=0;
+  if(listening&&r.ok){listening=false;micBtn&&micBtn.classList.remove('on');try{mproc.disconnect()}catch(e){}silentRuns=0;
    keepRec(r);if(parent){$('#mstat').textContent='سمع النموذج: '+r.greedy;$('#mstat').classList.remove('ready')}micCb(toBad(r),at-sp)}}catch(e){console.error(e)}
  earlyBusy=false}
 async function finishRec(){if(!listening)return;listening=false;micBtn&&micBtn.classList.remove('on');try{mproc.disconnect()}catch(e){}
@@ -1336,7 +1344,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-hl]
  if(d.sfx!=null){st.sfx=st.sfx===false;save();t.textContent=st.sfx===false?'تشغيل الأصوات':'إيقاف الأصوات';return}
  if(t.closest&&t.closest('#buddy')){if(owlDragged)return;if(owlWake())return;owlFlap(700);setTimeout(()=>buddy('joy','poke'),720);return}
  if(t.id==='cPrint'){const n=$('#cName');if(n){st.childName=n.textContent.trim();save()}print();return}
- if(d.vid){$('#vidBox').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
+ if(d.vid){$('#vidBox').innerHTML=`<iframe credentialless src="https://www.youtube-nocookie.com/embed/${d.vid}?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
  if(d.dstart!=null||d.dlink!=null){const k=+(d.dstart??d.dlink),[a,b2]=DOOR[k],box=t.closest('.door-it'),link=d.dlink!=null;const pre=link?b2.slice(0,b2.indexOf('ٱ')):'';box.querySelector('.door-w').innerHTML=(pre?`<span>${esc(pre)}</span>`:'')+`<span class="dr ${link?'shut':'open'}">${link?'ٱ':'أَ'}</span>${lamHL(a.slice(1))}`;openDock(link?b2:a,{});return}
  if(d.game){startGame(d.game,d.st);return}
  if(d.again){d.again&&(G.kind==='daily'?route():startGame(G.kind,G.st));return}
