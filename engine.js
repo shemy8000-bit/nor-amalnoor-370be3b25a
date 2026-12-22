@@ -163,7 +163,10 @@ function judge(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length
  const strictL=bad.some(b=>b.letter&&((STRICT[b.want.l]||'').includes(b.heard.l)||b.heard.alt));
  const letterBad=bad.some(b=>b.letter);
  const ok=!maddBad.size&&!sukBad.size&&!lamBad.size&&(!bad.length||(one?!letterBad&&ts>=hs-2:(ts>=hs-2||(!vowelBad&&ts>=hs-(strictL?LETTER_OK:LETTER_OK_WIDE)))));
- return{ok,bad:ok?[]:bad,heard:joinU(heard),target,margin:hs-ts,gap,sukD,greedy:greedy(L)}}
+ /* 12-22 (Amr): letters the model often mishears in two-letter words; the site accepts such a word after three tries */
+ const WEAK={'ه':'حء','ك':'ق','ع':'ء','ف':'ق'};
+ const weakL=!ok&&U[n-1].w===0&&U.filter(u=>!u.madd&&!u.wa&&!u.silah).length<=2&&!maddBad.size&&!sukBad.size&&!lamBad.size&&bad.length>0&&bad.every(b=>b.letter&&!b.vowel&&(WEAK[b.want.l]||'').includes(b.heard.l));
+ return{ok,weakL,bad:ok?[]:bad,heard:joinU(heard),target,margin:hs-ts,gap,sukD,greedy:greedy(L)}}
 const api={logMel,run,ctc,greedy,judge,units,unitsOf,clusters,PH};
 if(typeof module!=='undefined')module.exports=api;else root.Noor=api;
 })(this);

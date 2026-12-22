@@ -350,7 +350,7 @@ body{padding-bottom:clamp(160px,38vw,220px)}
   if(navigator.serviceWorker.controller)go();else{const w=reg.installing||reg.waiting||reg.active;if(w&&w.state==='activated')go();else w&&w.addEventListener('statechange',()=>{if(w.state==='activated')go()})}}).catch(()=>{})})();
 </script>
 <script src="ort/ort.wasm.min.js"></script>
-<script src="engine.js?v=1797935235"></script>
+<script src="engine.js?v=1797935762"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -644,7 +644,7 @@ let listening=false,micCb=null,micBtn=null,micTarget='';
 let spk=0,lastTry=0,earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
 /* the speech model (HisnLabs Tajweed v2, in the browser): compares the child's voice with the written text, letter by letter and vowel by vowel */
 let sess=null,W_=null,wId=0;const wWait={};
-function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797935235')}catch(e){return no(e)}
+function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797935762')}catch(e){return no(e)}
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */
@@ -790,6 +790,9 @@ function dockResult(txt,dur){const it=D_.item,msg=$('#dMsg');
  if(!txt){msg.textContent='لم أسمع شيئًا. اقترب من الميكروفون وحاول مرة أخرى.';return}
  const r=txt;
  if(r.ok){renderDock();buddy('joy','ok');msg.innerHTML='<b style="color:var(--ok)">أحسنت! قراءة صحيحة.</b>'+(tooSlow(it,dur)?' <span>جرّب أن تقرأها أسرع قليلًا.</span>':'');logOk(it);D_.onDone&&D_.onDone(starsFor(D_.tries));const me=D_;dockCloseT=setTimeout(()=>{if(D_===me)closeDock()},1700);return}
+ /* 12-22 (Amr): a short word refused three times only for a letter the model often mishears is most likely the site's fault: accept it, say it once, note it for the parent */
+ if(r.raw&&r.raw.weakL)D_.weak=(D_.weak||0)+1;
+ if(D_.tries===2&&D_.weak===3){D_.tries=3;renderDock();buddy('joy','ok');msg.innerHTML='<b style="color:var(--ok)">أحسنت، قبلتُها منك.</b> <span>اسمع نطقها مرة.</span>';st.weak=st.weak||{};st.weak[it]=(st.weak[it]||0)+1;save();logOk(it);hear(it);D_.onDone&&D_.onDone(1);const me=D_;dockCloseT=setTimeout(()=>{if(D_===me)closeDock()},2600);return}
  D_.tries++;renderDock(r.bad);buddy(D_.tries<3?'wink':'think',D_.tries<3?'try':'help');
  if(D_.tries<3){msg.innerHTML='<b style="color:var(--bad)">حاول مرة أخرى.</b> <span>انظر إلى الجزء الملوّن.</span>'+(D_.tries===2?' <small class="note" style="display:block">بقيت محاولة واحدة قبل أن أساعدك.</small>':'')}
  else if(D_.tries===3){logErr(it);msg.innerHTML='<b style="color:var(--bad)">'+esc(r.hint||'انظر إلى الحرف الملوّن')+'.</b> <span>اسمعها مقطعًا مقطعًا، ثم أعدها.</span>';quickHelp(it,r.bad)}
@@ -1235,7 +1238,7 @@ function fb(ok,title,sub,next=true){if(!ok)buddy('wink','try');const f=$('#fb');
 const praise=()=>['أحسنت!','ممتاز!','رائع!'][Math.random()*3|0];
 /* ---------- parent ---------- */
 function parentView(){if(!parent){openGate();return mapView()}
- const errs=Object.entries(st.err).sort((a,b)=>b[1]-a[1]).slice(0,25);
+ const errs=Object.entries(st.err).sort((a,b)=>b[1]-a[1]).slice(0,25);const weakW=Object.keys(st.weak||{});
  app.innerHTML=`<div class="top"><button class="back" data-go="#map">→ الخريطة</button><span class="tag">ولي الأمر</span></div><h1>متابعة الطفل</h1>
  <div class="card" style="margin:14px 0"><div class="row" style="justify-content:space-between"><div><b>ملاحظات الدروس ظاهرة الآن</b><p class="note">تظهر بطاقة "قبل وأثناء وبعد" أعلى كل محطة ما دام وضع ولي الأمر مفتوحًا.</p></div>
  <label class="row"><input type="checkbox" id="unlockAll" style="width:22px;min-height:22px" ${st.unlockAll?'checked':''}> فتح كل المحطات للمعاينة</label></div></div>
@@ -1243,6 +1246,7 @@ function parentView(){if(!parent){openGate();return mapView()}
   <p class="note">إذا شغّلت هذا الخيار يحفظ الموقع قراءات طفلك على هذا الجهاز فقط، مع الكلمة المطلوبة وحكم الموقع عليها. ثم ترسلها كلها بضغطة واحدة، فنضبط التصحيح على أصوات الأطفال. لا يُرسل شيء إلا حين تضغط «أرسل».</p>
   <label class="row" style="gap:10px;margin:8px 0"><input type="checkbox" id="recOn" style="width:26px;min-height:26px" ${st.recOn?'checked':''}> <b>احفظ قراءات طفلي</b></label>
   <div class="row" style="gap:10px;flex-wrap:wrap"><button class="pill" id="recSend">أرسل التسجيلات (<span id="recN">…</span>)</button><button class="pill ghost sm" id="recDel">احذف التسجيلات</button></div><p class="note" id="recMsg"></p></div>
+${weakW.length?`<div class="card" style="margin:14px 0"><b>كلمات قبلها الموقع بعد ثلاث محاولات</b><p class="note">لم يتأكد الموقع من سماعها، فقبلها بعد أن أعادها الطفل ثلاث مرات. استمع إلى طفلك وهو يقرؤها.</p><p style="font-size:26px;font-family:var(--ar,inherit)">${weakW.map(esc).join('، ')}</p></div>`:''}
  <div class="card row" style="justify-content:space-between;margin:14px 0"><div><b>اسم الطفل</b><p class="note">${st.kid?esc(st.kid.name||'بلا اسم')+' · '+(st.kid.g==='g'?'بنت':'ولد'):'لم يُختر بعد'}</p></div><button class="pill ghost sm" data-go="#hello">تغيير الاسم</button></div>
  <div class="card row" style="justify-content:space-between;margin:14px 0"><div><b>أصوات بيان</b><p class="note">رفرفة ونغمات قصيرة، ولا تعمل أثناء قراءة الطفل.</p></div><button class="pill ghost sm" data-sfx>${st.sfx===false?'تشغيل الأصوات':'إيقاف الأصوات'}</button></div>
  <h2>التقدم</h2><div class="card scroll"><table><thead><tr><th>المحطة</th><th>المرحلة</th><th>الحالة</th></tr></thead><tbody>${ST.map(s=>`<tr><td>${s.t}</td><td>${s.stage}</td><td>${st.done[s.id]?'أُنجزت '+(st.stars[s.id]!=null?'★'.repeat(st.stars[s.id]):''):'لم تُنجز'}</td></tr>`).join('')}</tbody></table></div>
