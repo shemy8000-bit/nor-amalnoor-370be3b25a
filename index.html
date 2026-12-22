@@ -42,7 +42,7 @@ p{margin:0}
 .today b{display:block;font-size:18px;margin-bottom:4px}
 .sec{margin:26px 0 8px;display:flex;align-items:center;gap:12px}
 .tree{display:grid;gap:14px;margin-top:22px}
-.unit{background:#fff;border-radius:24px;box-shadow:0 6px 22px rgba(60,30,110,.08);overflow:hidden}
+.unit{background:var(--card);border-radius:24px;box-shadow:0 6px 22px rgba(60,30,110,.08);overflow:hidden}
 .unit>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer}
 .unit>summary::-webkit-details-marker,.vsec>summary::-webkit-details-marker{display:none}
 .unit>summary::after,.vsec>summary::after{content:"‹";margin-inline-start:auto;font-size:22px;color:var(--mute);transition:transform .2s;transform:rotate(-90deg)}
@@ -52,7 +52,7 @@ p{margin:0}
 .uprog{font-size:13px;font-weight:700;color:var(--pri);background:#f1eafb;border-radius:99px;padding:4px 10px;white-space:nowrap}
 .unit.udone .uprog{background:#fff4d6;color:#8a5a00}
 .unit.soon{opacity:.6}.unit.soon .uic{filter:grayscale(.6)}
-.vsec{margin:0 12px 12px;border-radius:18px;background:#faf7ff}
+.vsec{margin:0 12px 12px;border-radius:18px;background:light-dark(#faf7ff,#2f2541)}
 .vsec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer}
 .vsec>summary .big{font-family:"Noto Naskh Arabic",serif;font-size:30px;color:var(--pri);line-height:1}
 .vsec>summary b{font-size:18px}
@@ -231,7 +231,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 110px;col
 .num.hard,.bsum .hard,.hardw{background:#efe4ff;border-color:#8b5cf6;color:#6d28d9}
 .gstar{margin-inline-start:auto;font-weight:800;color:#b07d00;background:#fff4cc;border-radius:999px;padding:4px 12px}
 .gstar.pop{animation:gpop .5s}
-.gstar+.gpts{margin-inline-start:6px}.gpts{background:#efe4ff;color:#5b2a9e}
+.gstar+.gpts{margin-inline-start:6px}.gpts{background:light-dark(#efe4ff,#3a2a55);color:light-dark(#5b2a9e,#e3d3ff)}
 .ptsbar{display:inline-flex;gap:8px;align-items:center;font-weight:800;color:#5b2a9e;background:#efe4ff;border-radius:999px;padding:6px 16px;margin-top:12px}
 .lstar{font-size:.55em;color:#e0a100;margin-inline-start:10px;white-space:nowrap;vertical-align:middle}.lstar.no{color:#d8d0e4}
 @keyframes gpop{50%{transform:scale(1.35)}}
@@ -355,6 +355,37 @@ body.full #app{max-width:none;padding:0;margin:0}
 .hello2 .pick button{flex:1;padding:10px 8px}.hello2 .pick button.on{color:#2a1f3d}
 .hello2 input{font:inherit;font-size:20px;padding:12px 18px;border-radius:999px;border:2px solid var(--line);width:min(420px,100%);box-sizing:border-box;text-align:center;background:var(--card);color:var(--ink)}
 .wel{overflow-y:auto}
+
+/* option B home + tabs */
+.hm-hero{background:#3d1a6e;color:#fff;border-radius:0 0 36px 36px;margin:-8px -16px 0;padding:14px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.hm-say{display:flex;align-items:flex-end;gap:4px}
+.hm-say img{width:clamp(120px,36vw,170px);flex:none;margin-bottom:-8px;animation:bbob 2.6s ease-in-out infinite}
+.hm-bub{flex:1;margin:0 0 30px;background:#fff;color:#2a1f3d;border-radius:22px 22px 22px 6px;padding:12px 16px;font-size:clamp(16px,4.4vw,19px);line-height:1.55}
+.hm-bub b{color:#5b2a9e}
+.hm-go{display:flex;align-items:center;gap:14px;width:100%;border:0;text-align:start;background:#e9a92c;color:#2a1f3d;border-radius:24px;padding:12px 16px;font:inherit;box-shadow:0 6px 0 #b77d10;cursor:pointer}
+.hm-go:active{transform:translateY(4px);box-shadow:0 2px 0 #b77d10}
+.hm-play{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.hm-play svg{width:26px;height:26px;fill:#5b2a9e}
+.hm-gt{display:flex;flex-direction:column;min-width:0}.hm-gt b{font-size:clamp(18px,5.4vw,22px);line-height:1.35}.hm-gt small{font-size:14px}
+.hm-chips{display:flex;gap:8px;flex-wrap:wrap}
+.hm-chip{border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px;min-height:40px}
+.hm-chip.sun{background:#fff4dc;color:#7a5200}
+.hm-h{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}.hm-h h2{margin:0;font-size:20px}
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.hm-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;font:inherit;color:var(--ink);background:var(--soft);border:3px solid transparent;border-radius:22px;padding:12px 14px;min-height:128px;cursor:pointer}
+.hm-tile b{font-size:17px;line-height:1.3}.hm-tile small{font-size:13px;color:var(--mute)}
+.hm-tile .hm-ic{font-size:28px;line-height:1}.hm-st{font-size:12px;font-weight:700;color:var(--pri)}
+.hm-tile.done{background:var(--okbg)}.hm-tile.done .hm-st{color:var(--ok)}
+.hm-tile.cur{background:var(--card);border-color:#e9a92c}.hm-tile.cur .hm-st{color:#a36a00}
+.hm-tile.soon{opacity:.55;cursor:default}
+.hm-bar{display:block;width:100%;height:7px;border-radius:7px;background:var(--line);margin-top:auto}.hm-bar i{display:block;height:100%;border-radius:7px;background:#e9a92c}
+.tree>.vsec{margin:0 0 12px}.un-head{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.un-head .hm-ic{font-size:44px}.un-head h1{margin:0}.un-head p{margin:0}
+.tabs{display:none}
+body.hastabs .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(42,31,61,.08)}
+.tabs button{border:0;background:none;font:inherit;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;min-height:58px;cursor:pointer}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tabs button.on{color:var(--pri);font-weight:700}
+body.hastabs footer{padding-bottom:90px}
+@media(min-width:761px){.hm-hero{margin:10px 0 0;border-radius:36px}}
 </style>
 </head>
 <body>
@@ -364,6 +395,7 @@ body.full #app{max-width:none;padding:0;margin:0}
 <button class="pill ghost sm" id="parentBtn" aria-label="ولي الأمر"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="plbl">ولي الأمر</span></button>
 <span id="mstat" class="mstat">المعلّم الصوتي…</span></nav></header>
 <main id="app" class="wrap"></main>
+<nav class="tabs" id="tabs" aria-label="الأقسام"><button data-go="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>رحلتي</button><button data-go="#text" data-tab="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>القصص</button><button data-go="#stars" data-tab="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 6.9L12 17.5 5.7 21l1.5-6.9L2 9.3l7-.8z"/></svg>نجومي</button></nav>
 <div id="buddy"><div class="face"></div><div class="bub"></div></div>
 <div class="dock" id="dock"><div class="in">
 <div class="show" id="dShow"></div>
@@ -890,20 +922,27 @@ function dockResult(txt,dur){const it=D_.item,msg=$('#dMsg');
 const app=$('#app');let curView='';
 const playIco='<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg>';
 function stationStars(id){const s=st.stars[id];return s==null?'':'<span class="stars">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</span>'}
-function mapView(){
- const cur=ST.findIndex((s,i)=>!st.done[s.id]&&unlocked(i));const hi=ST.findIndex(s=>hardOf(s.id).length);const nextI=cur>=0?cur:hi>=0?hi:ST.length-1;
- const daily=st.lastDay!==today();
- app.innerHTML=`<section class="hero"><div><span class="tag">رتبتك الآن: ${unitOf(ST[nextI].sec).rank} · ${unitOf(ST[nextI].sec).fly}</span><h1>${unitOf(ST[nextI].sec).skill}${unitOf(ST[nextI].sec).sub?' <small class="note">'+unitOf(ST[nextI].sec).sub+'</small>':''}</h1>
- <p class="lead">اصعد مع بيان رتبةً رتبة. افتح كل رتبة لترى حركاتها ودروسها، وكل درس يُفتح بعد إتمام الذي قبله. ومع كل رتبة تكملها تنال وسامها.</p>
- <div class="row" style="margin-top:16px"><button class="pill" data-go="#st-${ST[nextI].id}">${Object.keys(st.done).length?'تابع':'ابدأ'}: ${funName(ST[nextI])}</button><button class="pill ghost" data-go="#text">📖 القراءة المتصلة</button><span class="ptsbar gpts">🏆 ${AR(unitPts())}</span><small class="note" style="align-self:center">نقاط الوحدة الأولى (النجمة بـ ٢٠ نقطة)</small></div></div>
- <div class="today">${daily?`<b>تمرين بداية اليوم</b><p>ثلاثة أسئلة قصيرة في فهم الكلمات، ثم تحدي القاعدة اليومي.</p><div class="row" style="margin-top:10px"><button class="pill" data-go="#warmup">ابدأ تمرين اليوم</button></div>`:`<b>أحسنت، أنهيت تمرين اليوم</b><p>أيام متتالية: ${AR(st.streak)}. عُد غدًا لتمرين جديد.</p>`}</div></section>
- ${progressStrip()}
- <div class="tree">${UNITS.map(u=>{const live=u.secs.length>0;const sts=ST.map((x,i)=>[x,i]).filter(([x])=>u.secs.includes(x.sec));const nd=sts.filter(([x])=>st.done[x.id]).length;const hasCur=sts.some(([,i])=>i===nextI);const done=uDone(u);
-  return `<details class="unit ${live?'':'soon'} ${done?'udone':''}" ${hasCur?'open':''}><summary><span class="uic">${u.icon}</span><span class="uinfo"><b>${u.rank}</b><small>${u.fly} · ${u.skill}${u.sub?' ('+u.sub+')':''}</small></span><span class="uprog">${live?(done?'🏅 وسام '+u.rank:AR(nd)+' / '+AR(sts.length)):'قريبًا'}</span></summary>
-  ${live?u.secs.map(sid=>{const sec=SECS.find(x=>x.id===sid);const ss=sts.filter(([x])=>x.sec===sid);const sd=ss.every(([x])=>st.done[x.id]);const sc=ss.some(([,i])=>i===nextI);
-   return `<details class="vsec" ${sc?'open':''}><summary><span class="big">${sec.ex}</span><b>${sec.t}</b><small class="note">${sd?'✓ اكتملت':AR(ss.filter(([x])=>st.done[x.id]).length)+' / '+AR(ss.length)}</small></summary><div class="path">${ss.map(([x,i])=>`<button class="st ${st.done[x.id]?'done':unlocked(i)?'open':'lock'}" ${unlocked(i)?`data-go="#st-${x.id}"`:'aria-disabled="true"'}>
-   <span class="dot">${st.done[x.id]?'✓<br>':''}${x.stage}</span><span class="info"><b>${funName(x)}</b><small>${x.t} · صفحات ${x.pg}${unlocked(i)?'':' · مقفلة'}</small>${stationStars(x.id)}${hardOf(x.id).length?`<span class="hardtag">${AR(hardOf(x.id).length)} تحتاج إعادة</span>`:''}</span></button>`).join('')}</div></details>`}).join('')+(u.id==='u1'?chestCard():''):`<p class="note" style="padding:4px 14px 12px">تُفتح بعد إتمام الرتبة التي قبلها.</p>`}</details>`}).join('')}</div>
- <div class="sec"><span class="big">📖</span><h2>القراءة المتصلة <small class="note">اختيارية</small></h2></div><div class="path"><button class="st open" data-go="#text"><span class="dot">نص</span><span class="info"><b>نصوص كاملة تظهر كلما قرأتها</b><small>قصتا عُمَر وكَرَم، ونصوص أخرى لاحقًا</small></span></button></div>`}
+/* Amr 12-22 option B: home = Bayan greets + giant continue + rank tiles; each rank opens its own page */
+function nextIdx(){const cur=ST.findIndex((s,i)=>!st.done[s.id]&&unlocked(i));const hi=ST.findIndex(s=>hardOf(s.id).length);return cur>=0?cur:hi>=0?hi:ST.length-1}
+const PLAY_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L6 12z"/></svg>';
+function mapView(){const nextI=nextIdx();const S=ST[nextI],U=unitOf(S.sec),started=Object.keys(st.done).length;const daily=st.lastDay!==today();const k=KID();
+ const hi=(k.name?'أهلًا يا <b>'+esc(k.name)+'</b>! ':'أهلًا! ')+(started?'نكمل رحلتنا من حيث توقفنا.':'هيا نبدأ أول درس معًا.');
+ const ud=UNITS.filter(uDone).length;
+ app.innerHTML=`<section class="hm-hero"><div class="hm-say"><img src="owl2/party.webp" alt="بيان فرحان"><p class="hm-bub">${hi}</p></div>
+ <button class="hm-go" data-go="#st-${S.id}"><span class="hm-play">${PLAY_SVG}</span><span class="hm-gt"><b>${started?'تابِع':'ابدأ'}: ${funName(S)}</b><small>${U.rank} · ${SECS.find(x=>x.id===S.sec).t}</small></span></button>
+ <div class="hm-chips"><button class="hm-chip" data-go="#stars">🏆 ${AR(unitPts())} نقطة</button>${daily?`<button class="hm-chip sun" data-go="#warmup">☀️ تمرين اليوم</button>`:`<span class="hm-chip">🔥 ${AR(st.streak||0)} أيام</span>`}</div></section>
+ <div class="hm-h"><h2>رحلة بيان</h2><span class="note">${AR(ud)} من ${AR(UNITS.length)} رتب</span></div>
+ <div class="hm-grid">${UNITS.map(u=>{const live=u.secs.length>0;const sts=ST.filter(x=>u.secs.includes(x.sec));const nd=sts.filter(x=>st.done[x.id]).length;const done=uDone(u);const cur=u===U;
+  const cls=done?'done':cur?'cur':live?'':'soon';
+  return `<button class="hm-tile ${cls}" ${live?`data-go="#u-${u.id}"`:'aria-disabled="true"'}><span class="hm-ic">${u.icon}</span><span class="hm-st">${done?'✓ أتممتها':cur?'أنت هنا':live?AR(nd)+' / '+AR(sts.length):'قريبًا'}</span><b>${u.rank}</b><small>${u.fly} · ${u.skill}</small>${live&&!done?`<span class="hm-bar"><i style="width:${sts.length?Math.round(100*nd/sts.length):0}%"></i></span>`:''}</button>`}).join('')}</div>`}
+function unitView(id){const u=UNITS.find(x=>x.id===id);if(!u||!u.secs.length)return go('#map');const nextI=nextIdx();
+ const sts=ST.map((x,i)=>[x,i]).filter(([x])=>u.secs.includes(x.sec));const nd=sts.filter(([x])=>st.done[x.id]).length;
+ app.innerHTML=`<div class="top"><button class="back" data-go="#map">→ الرئيسية</button></div>
+ <div class="un-head"><span class="hm-ic">${u.icon}</span><div><h1>${u.rank}</h1><p class="note">${u.fly} · ${u.skill}${u.sub?' ('+u.sub+')':''} · ${uDone(u)?'🏅 نلت وسامها':AR(nd)+' من '+AR(sts.length)+' دروس'}</p></div></div>
+ <div class="tree">${u.secs.map(sid=>{const sec=SECS.find(x=>x.id===sid);const ss=sts.filter(([x])=>x.sec===sid);const sd=ss.every(([x])=>st.done[x.id]);const sc=ss.some(([,i])=>i===nextI);
+   return `<details class="vsec" ${sc||u.secs.length===1?'open':''}><summary><span class="big">${sec.ex}</span><b>${sec.t}</b><small class="note">${sd?'✓ اكتملت':AR(ss.filter(([x])=>st.done[x.id]).length)+' / '+AR(ss.length)}</small></summary><div class="path">${ss.map(([x,i])=>`<button class="st ${st.done[x.id]?'done':unlocked(i)?'open':'lock'}" ${unlocked(i)?`data-go="#st-${x.id}"`:'aria-disabled="true"'}>
+   <span class="dot">${st.done[x.id]?'✓<br>':''}${x.stage}</span><span class="info"><b>${funName(x)}</b><small>${x.t} · صفحات ${x.pg}${unlocked(i)?'':' · مقفلة'}</small>${stationStars(x.id)}${hardOf(x.id).length?`<span class="hardtag">${AR(hardOf(x.id).length)} تحتاج إعادة</span>`:''}</span></button>`).join('')}</div></details>`}).join('')}${u.id==='u1'?chestCard():''}</div>`}
+function starsView(){app.innerHTML=`<div class="top"><button class="back" data-go="#map">→ الرئيسية</button></div><h1>نجومي</h1>${progressStrip()}${chestCard()}`}
 
 /* ---------- mountain map ---------- */
 const weekKey=()=>{const d=new Date();const j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
@@ -1069,7 +1108,7 @@ function buddy(mood,key){const b=$('#buddy');if(!BUDDY_ON||!b)return;owlFrame(ke
  if(mood==='joy'){b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump')}
  if(key==='ok')sfx('ok');else if(key==='try'||key==='help')sfx('try');else if(key==='done')sfx('done');else if(key==='poke')sfx('hoot');
  const bub=b.querySelector('.bub');if(key&&SAY[key]){const L=SAY[key]();bub.textContent=L[Math.random()*L.length|0];bub.classList.add('on');owlTalk(Math.min(2600,600+bub.textContent.length*70));clearTimeout(buddyT);buddyT=setTimeout(()=>{bub.classList.remove('on');owlFrame('stand')},3200)}}
-function buddyPos(){const b=$('#buddy');if(!b)return;b.style.display=BUDDY_ON&&curView!=='hello'&&curView!=='cert'&&curView!=='welcome'&&!document.getElementById('uwel')?'flex':'none';if(st.owlPos){owlPlace(st.owlPos.x,st.owlPos.y);return}const d=$('#dock');b.style.bottom=(d&&d.classList.contains('open')?d.offsetHeight+8:8)+'px'}
+function buddyPos(){const b=$('#buddy');if(!b)return;b.style.display=BUDDY_ON&&curView!=='hello'&&curView!=='cert'&&curView!=='welcome'&&!document.getElementById('uwel')&&!document.body.classList.contains('hastabs')?'flex':'none';if(st.owlPos){owlPlace(st.owlPos.x,st.owlPos.y);return}const d=$('#dock');const tb=document.body.classList.contains('hastabs')?($('#tabs').offsetHeight||0):0;b.style.bottom=(d&&d.classList.contains('open')?d.offsetHeight+8:8+tb)+'px'}
 setInterval(buddyPos,300);
 /* Amr 12-22 (option B): first open = Bayan's welcome, then name */
 function welcomeView(){app.innerHTML=`<div class="wel"><div class="wel-sky" aria-hidden="true"><i style="top:9%;right:14%"></i><i style="top:15%;left:16%" class="g"></i><i style="top:27%;right:32%"></i><i style="top:7%;left:46%"></i><i style="top:33%;left:8%" class="g"></i><b style="top:19%;right:-8%"></b><b style="top:37%;left:-10%;width:150px"></b></div>
@@ -1085,7 +1124,7 @@ function helloView(){const k=st.kid||{g:'',name:''};
  <button class="wel-go" id="kidGo">ابدأ الرحلة</button>
  <p class="note" id="kidMsg" style="margin:0"></p></div></div>`}
 function noteHTML(s){if(!parent)return'';const n=s.note;return `<div class="pnote"><h3>لولي الأمر: كيف تدرّس هذه المرحلة</h3><dl><dt>قبل</dt><dd>${n.b}</dd><dt>أثناء</dt><dd>${n.d}</dd><dt>بعد</dt><dd>${n.a}</dd></dl></div>`}
-function stationTop(s){return `<div class="top"><button class="back" data-go="#map">→ الخريطة</button>${(()=>{const i=ST.indexOf(s);return (i>0?`<button class="back ghost" data-go="#st-${ST[i-1].id}" title="${funName(ST[i-1])}">→ السابق</button>`:'')+(i<ST.length-1&&unlocked(i+1)?`<button class="back ghost" data-go="#st-${ST[i+1].id}" title="${funName(ST[i+1])}">التالي ←</button>`:'')})()}<span class="tag">${unitOf(s.sec).rank} · ${SECS.find(x=>x.id===s.sec).t}</span><span class="tag">صفحات ${s.pg}</span></div><h1>${funName(s)}</h1><p class="note" style="margin-top:-4px">${s.stage}: ${s.t}</p>${noteHTML(s)}`}
+function stationTop(s){return `<div class="top"><button class="back" data-go="#u-${unitOf(s.sec).id}">→ الخريطة</button>${(()=>{const i=ST.indexOf(s);return (i>0?`<button class="back ghost" data-go="#st-${ST[i-1].id}" title="${funName(ST[i-1])}">→ السابق</button>`:'')+(i<ST.length-1&&unlocked(i+1)?`<button class="back ghost" data-go="#st-${ST[i+1].id}" title="${funName(ST[i+1])}">التالي ←</button>`:'')})()}<span class="tag">${unitOf(s.sec).rank} · ${SECS.find(x=>x.id===s.sec).t}</span><span class="tag">صفحات ${s.pg}</span></div><h1>${funName(s)}</h1><p class="note" style="margin-top:-4px">${s.stage}: ${s.t}</p>${noteHTML(s)}`}
 const okCls=w=>st.ok[w]?' ok':'';
 /* ---------- alif wasl and lunar lam (p42) ---------- */
 const WASL_VIDEO='https://www.youtube.com/watch?v=fE35gKfoY4Q';/* Amr's YouTube link goes here */
@@ -1368,14 +1407,17 @@ function route(){stopSpeech();let h=location.hash.slice(1)||(!st.kid&&!st.welcom
  else if(h==='parent')parentView();
  else if(h==='cert')certView();
  else if(h==='hello')helloView();
+ else if(h.startsWith('u-'))unitView(h.slice(2));
+ else if(h==='stars')starsView();
  else if(h==='welcome')welcomeView();
  else if(h==='text')textList();
  else if(h.startsWith('text-'))textView(h.slice(5));
  else if(h==='warmup'){startGame('warm',null);G.back='#map';G.title='تمرين بداية اليوم';G.warm=1;const s=ST.filter((x,i)=>unlocked(i)).pop();G.sec=s?s.sec:'fat';if(G.sec==='rev')G.sec='dam';const C=COMP[G.sec]||COMP.dam;G.mw=pick(C.w,3);G.pics=null;G.ss=pick(C.s,1);G.tot=4;comp()}
  else if(h==='daily'){const s=ST.filter((x,i)=>unlocked(i)).pop();startGame('daily',null);G.sec=s?s.sec:'fat';G.items=buildQuiz(G.sec,'daily');G.back=s?'#st-'+s.id:'#map';quiz()}
  else mapView();scrollTo(0,0);
- if(h==='map')setTimeout(mapFocus,60);
- buddyPos();if(unitWelcome(h)){}else if(h==='map'&&!window._owlIn){window._owlIn=1}else if(!window._owlIn){window._owlIn=1;owlFlap(900);setTimeout(()=>Object.keys(st.done).length?sayLine(backLine()):buddy('happy','hello'),950)}else if(h==='map')buddy('happy','hello');else if(h.startsWith('st-'))buddy('happy','lesson');else buddy('happy');window._owlIn=1;owlIdle()}
+ if(h.startsWith('u-'))setTimeout(mapFocus,60);
+ const tabs=h==='map'||h==='text'||h==='stars'||h.startsWith('u-');document.body.classList.toggle('hastabs',tabs);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(h.startsWith('u-')?'map':h)));
+ buddyPos();if(unitWelcome(h)){}else if(h==='map'&&!window._owlIn){window._owlIn=1}else if(!window._owlIn){window._owlIn=1;owlFlap(900);setTimeout(()=>Object.keys(st.done).length?sayLine(backLine()):buddy('happy','hello'),950)}else if(h==='map')buddy('happy');else if(h.startsWith('st-'))buddy('happy','lesson');else buddy('happy');window._owlIn=1;owlIdle()}
 function go(h){if(location.hash===h)route();else location.hash=h}
 /* ---------- optional connected-reading page ---------- */
 /* to add a passage: {id, t, lines:[...]} ; when a recording is ready, add audio:'audio/text-<id>.mp3' */
