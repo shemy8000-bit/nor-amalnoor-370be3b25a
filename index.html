@@ -184,7 +184,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .tpage{line-height:2.3}.tline{font-family:'Noto Naskh Arabic',serif;font-size:clamp(26px,5.5vw,36px);margin:0 0 10px;padding:4px 10px;border-radius:14px;border:2px solid transparent}
 .tline.cur{border-color:var(--pri);background:#faf7ff}.tw{opacity:.5;transition:opacity .4s,background .3s;border-radius:8px}.tw.on{opacity:1}.tw.bad{opacity:1}.tw.hl{opacity:1;background:var(--sunbg)}
 .tw .bad{color:var(--bad);background:var(--badbg);border-radius:6px}
-.tbar{position:sticky;bottom:10px;margin-top:14px;background:var(--card);border-radius:999px;box-shadow:0 8px 30px #0002;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 16px;flex-wrap:wrap}.tbar #liveHeard{flex-basis:100%;text-align:center;margin:0}
+.tbar{position:sticky;bottom:10px;margin-top:14px;background:var(--card);border-radius:999px;box-shadow:0 8px 30px #0002;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 16px;flex-wrap:wrap}.tb-owl{display:none}.tbar #liveHeard{flex-basis:100%;text-align:center;margin:0}
 .opt.hint{outline:4px solid var(--sun);outline-offset:2px}
 .bsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}.bsum span{border-radius:14px;padding:6px;font-family:'Noto Naskh Arabic',serif;font-size:22px;border:2px solid var(--line)}.bsum .ok{background:var(--okbg);border-color:var(--ok)}.bsum .mid{background:#ffe9d6;border-color:#e8833a}.bsum .no{background:var(--badbg);border-color:var(--bad)}
 .num.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
@@ -386,6 +386,44 @@ body.hastabs .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fix
 .tabs button.on{color:var(--pri);font-weight:700}
 body.hastabs footer{padding-bottom:90px}
 @media(min-width:761px){.hm-hero{margin:10px 0 0;border-radius:36px}}
+
+/* one-card reading */
+.flowbar{margin:6px 0 16px;display:flex;flex-direction:column;gap:12px}
+.fb-row{display:flex;align-items:center;gap:10px}.fb-row b{white-space:nowrap;color:var(--ok);font-size:15px}
+.fb-bar{flex:1;height:10px;border-radius:10px;background:var(--line)}.fb-bar i{display:block;height:100%;border-radius:10px;background:var(--ok);transition:width .4s}
+.fb-go{max-width:520px}
+.flowtop{display:none}
+body.flow #dock{inset:0;padding:0;background:var(--bg);display:block}
+body.flow #dock .in{max-width:none;height:100%;box-sizing:border-box;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 16px max(28px,env(safe-area-inset-bottom));animation:none}
+body.flow #dock .flowtop{display:block;text-align:center}
+body.flow #flowN{display:inline-block;background:var(--sunbg);color:light-dark(#8a5a00,#ffd77a);font-weight:700;font-size:15px;border-radius:999px;padding:4px 14px}
+body.flow #dock .show{flex:1;display:grid;place-items:center;background:var(--card);border-radius:36px;box-shadow:0 10px 0 var(--line);margin:0 4px 14px}
+body.flow #dock .wordrow{font-size:clamp(64px,22vw,140px)}
+body.flow #dock .msg{min-height:3em;text-align:center}
+body.flow #buddy{bottom:auto!important;top:8px}
+body.flow #buddy .face{width:64px}
+body.flow #buddy .bub{margin-bottom:0}
+
+body.flow #buddy .bub{display:none}
+body.flow #dock .flowtop{text-align:start}
+.sbook{color:#2a1f3d}
+@media(max-width:560px){
+ .sbook{padding:14px 12px}
+ .sb-pic{width:100%;height:clamp(150px,28vh,260px);font-size:clamp(64px,20vw,110px);border-radius:28px}
+ .sb-text{font-size:clamp(28px,7.6vw,36px);line-height:2.5;text-align:center}
+ body.story #buddy{display:none!important}
+ .tb-owl{display:block;width:52px;height:52px;margin-inline-end:auto}
+ body.story .tbar{border-radius:32px;padding:8px 12px;gap:8px}
+}
+
+/* Amr 12-22: faded text was unreadable (dark mode gave it light ink on the cream page). Words stay fully clear; unread words are grey-purple, read words dark */
+.sbook,.sbook .sb-text{color:#2a1f3d}
+.tw{opacity:1;color:#5f566f}
+.tl.later .tw{opacity:1;color:#6f6680}
+.tw.on{color:#2a1f3d}
+.tl.cur .tw:not(.on){color:#5b2a9e}
+.tl.cur{background:#f2eafc}
+.tline{color:#2a1f3d}.tline.cur{background:#faf7ff}
 </style>
 </head>
 <body>
@@ -398,7 +436,7 @@ body.hastabs footer{padding-bottom:90px}
 <nav class="tabs" id="tabs" aria-label="الأقسام"><button data-go="#map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>رحلتي</button><button data-go="#text" data-tab="text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>القصص</button><button data-go="#stars" data-tab="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 6.9L12 17.5 5.7 21l1.5-6.9L2 9.3l7-.8z"/></svg>نجومي</button></nav>
 <div id="buddy"><div class="face"></div><div class="bub"></div></div>
 <div class="dock" id="dock"><div class="in">
-<div class="show" id="dShow"></div>
+<div class="flowtop"><span id="flowN"></span></div><div class="show" id="dShow"></div>
 <div class="msg" id="dMsg"></div>
 <div class="acts">
 <label class="dbtn"><button class="ico" id="dHelp" aria-label="استمع"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><span>استمع</span></label>
@@ -895,7 +933,7 @@ function abortMic(){if(!listening)return;listening=false;micBtn&&micBtn.classLis
 let dockCloseT=0;
 function closeDock(){clearTimeout(dockCloseT);const d=$('#dock');if(!d.classList.contains('open'))return;abortMic();stopSpeech();d.classList.add('closing');setTimeout(()=>{d.classList.remove('open','closing');buddyPos()},240)}
 document.addEventListener('pointerdown',e=>{const d=$('#dock');if(!d.classList.contains('open'))return;if(e.target.closest('#dock,#buddy,#micHelp,#uwel,.starpop'))return;closeDock()},true);
-function openDock(item,opt){clearTimeout(dockCloseT);abortMic();$('#dock').classList.remove('closing');D_={item,tries:0,...opt};if(opt.onDone){const f=opt.onDone,me=D_;D_.onDone=sc=>{if(me.fin)return;me.fin=1;f(sc)}}$('#dock').classList.add('open');renderDock();if(opt.autoplay===true)hear();else if(micOK(item)&&opt.mic!==false)setTimeout(()=>{if(D_&&D_.item===item&&$('#dock').classList.contains('open')&&!D_.tries)$('#dMic').click()},350)}
+function openDock(item,opt){clearTimeout(dockCloseT);abortMic();$('#dock').classList.remove('closing');D_={item,tries:0,...opt};if(opt.onDone){const f=opt.onDone,me=D_;D_.onDone=sc=>{if(me.fin)return;me.fin=1;f(sc);flowBar();if(FLOW)setTimeout(()=>{if(FLOW&&D_===me)flowNext()},sc>0?1300:2600)}}$('#dock').classList.add('open');renderDock();if(opt.autoplay===true)hear();else if(micOK(item)&&opt.mic!==false)setTimeout(()=>{if(D_&&D_.item===item&&$('#dock').classList.contains('open')&&!D_.tries)$('#dMic').click()},350)}
 const micOK=it=>!!dict&&normW(it).length>=1;
 function renderDock(bad){const it=D_.item;$('#dShow').innerHTML='<div class="wordrow">'+wordHTML(it,bad)+'</div>';
  const m=micOK(it);$('#dMic').style.display=m?'':'none';$('#dSelf').style.display=m&&D_.tries<3?'none':'';
@@ -1158,9 +1196,19 @@ function stationView(id){const i=ST.findIndex(s=>s.id===id);const s=ST[i];if(!s)
  if(s.kind==='practice')return practiceView(s);
  if(s.kind==='text')return textStationView(s);
  if(s.kind==='review')return reviewView(s);
- app.innerHTML=stationTop(s)+`<p class="lead">${s.spell==='full'?'اضغط على أي حرف لتسمع تهجيه الكامل مثل "باءٌ فتحة بَ"، ثم اقرأه بصوتك.':s.stage==='تهجّ'?'اضغط على الكلمة لتسمع تهجيها السريع، وتضيء كل خانة وهي تُنطق. ثم اقرأها أنت كاملة.':'اقرأ الكلمة كاملة بلا تهجٍّ. اضغط عليها ثم على الميكروفون.'}</p>`+
+ app.innerHTML=stationTop(s)+`<p class="lead">${s.spell==='full'?'اضغط على أي حرف لتسمع تهجيه الكامل مثل "باءٌ فتحة بَ"، ثم اقرأه بصوتك.':s.stage==='تهجّ'?'اضغط على الكلمة لتسمع تهجيها السريع، وتضيء كل خانة وهي تُنطق. ثم اقرأها أنت كاملة.':'اقرأ الكلمة كاملة بلا تهجٍّ. اضغط عليها ثم على الميكروفون.'}</p><div class="flowbar" id="flowBar"></div>`+
  hardBox(s.id)+s.blocks.map((b,bi)=>blockHTML(b,s,bi)).join('')+''+`<div id="hardSlot"></div><div class="card row" style="justify-content:space-between;margin:26px 0"><p>عندما تنتهي من القراءة انتقل إلى المحطة التالية.</p><button class="pill" data-finish="${s.id}">أنهيت هذه المرحلة</button></div>`;
- }
+ flowBar()}
+/* Amr 12-22 option B: one big card at a time. The child reads, the next word comes by itself; the grid stays for free choice */
+let FLOW=null;
+const flowTiles=()=>[...app.querySelectorAll('.tile[data-read],[data-spell]')];
+function flowBar(){const b=$('#flowBar');if(!b)return;const T=flowTiles();if(!T.length){b.remove();return}const n=T.filter(t=>t.classList.contains('ok')).length;
+ b.innerHTML=`<div class="fb-row"><div class="fb-bar"><i style="width:${Math.round(100*n/T.length)}%"></i></div><b>قرأت ${AR(n)} من ${AR(T.length)}</b></div>${n<T.length?`<button class="hm-go fb-go" id="flowGo"><span class="hm-play">${PLAY_SVG}</span><span class="hm-gt"><b>${n?'تابِع القراءة':'اقرأ واحدة واحدة'}</b><small>كلمة كبيرة، والتالية تأتي وحدها</small></span></button>`:''}`}
+function flowStart(){const T=flowTiles();const i=T.findIndex(t=>!t.classList.contains('ok'));if(i<0)return;FLOW={T,i};document.body.classList.add('flow');flowOpen()}
+function flowOpen(){const t=FLOW&&FLOW.T[FLOW.i];if(!t)return flowEnd();t.scrollIntoView({block:'center'});t.click();setTimeout(flowCount,30)}
+function flowCount(){const c=$('#flowN');if(c&&FLOW)c.textContent=AR(FLOW.i+1)+' من '+AR(FLOW.T.length)}
+function flowNext(){if(!FLOW)return;flowBar();let i=FLOW.i+1;while(i<FLOW.T.length&&FLOW.T[i].classList.contains('ok'))i++;if(i>=FLOW.T.length){flowEnd();closeDock();buddy('joy','done');return}FLOW.i=i;flowOpen()}
+function flowEnd(){FLOW=null;document.body.classList.remove('flow');flowBar()}
 /* ---------- practice ---------- */
 const ACTS=[
 {id:'board',t:'لوحة الأرقام',d:'اختر رقمًا، فتظهر كلمة أو جملة، ثم اقرأها بصوتك.'},
@@ -1402,7 +1450,7 @@ function mapFocus(){const cur=ST.findIndex((s,i)=>!st.done[s.id]&&unlocked(i)&&!
  btn.scrollIntoView({behavior:first?'smooth':'auto',block:'center'});btn.classList.add('here');setTimeout(()=>btn.classList.remove('here'),first?6000:2500);
  if(first){const s=ST.find(x=>x.id===id);setTimeout(()=>{owlFlap(800);setTimeout(()=>sayLine((Object.keys(st.done).length?'نكمل من هنا: ':'نبدأ من هنا: ')+funName(s)+'. اضغط عليها!'),820)},700)}}
 /* ---------- router ---------- */
-function route(){stopSpeech();let h=location.hash.slice(1)||(!st.kid&&!st.welcomed&&!Object.keys(st.done||{}).length?'welcome':'map');curView=h;document.body.classList.toggle('full',h==='welcome'||h==='hello');$('#dock').classList.remove('open');
+function route(){stopSpeech();if(FLOW)flowEnd();document.body.classList.remove('flow');let h=location.hash.slice(1)||(!st.kid&&!st.welcomed&&!Object.keys(st.done||{}).length?'welcome':'map');curView=h;document.body.classList.toggle('full',h==='welcome'||h==='hello');document.body.classList.toggle('story',h.startsWith('text-'));$('#dock').classList.remove('open');
  if(h.startsWith('st-')){st.lastSt=h.slice(3);save();stationView(h.slice(3))}
  else if(h==='parent')parentView();
  else if(h==='cert')certView();
@@ -1435,7 +1483,7 @@ function textSave(done){const was=st.text[TX.X.id]&&st.text[TX.X.id].done;st.tex
 function textRender(bad){const X=TX.X;
  app.innerHTML=`<div class="top"><button class="back" data-go="${(()=>{const S=ST.find(x=>x.kind==='text'&&x.texts.includes(X.id));return S?'#st-'+S.id:'#text'})()}">→ رجوع</button><span class="tag">${X.t} · ${X.pg}</span></div>
  ${storyHTML(X,bad)}
- <div class="tbar">${TX.line<X.lines.length?`<button class="ico" id="tListen" aria-label="استمع إلى السطر">${playIco}</button>${dict?`<button class="mic" id="tMic" aria-label="اقرأ السطر">${$('#dMic').innerHTML}</button>`:`<button class="pill" data-tself="1">قرأت السطر</button>`}<button class="pill ghost sm" id="tSkip">السطر التالي</button>`:`<b style="color:var(--ok)">أحسنت! أتممت النص.</b><button class="pill ghost sm" id="tAgain">من البداية</button>${(()=>{const S=ST.find(x=>x.kind==='text'&&x.texts.includes(X.id));return S?`<button class="pill sm" data-go="#st-${S.id}">رجوع إلى المحطة</button>`:''})()}<button class="pill sm" data-go="#map">الخريطة</button>`}
+ <div class="tbar"><img class="tb-owl" src="owl2/talk.webp" alt="بيان يستمع">${TX.line<X.lines.length?`<button class="ico" id="tListen" aria-label="استمع إلى السطر">${playIco}</button>${dict?`<button class="mic" id="tMic" aria-label="اقرأ السطر">${$('#dMic').innerHTML}</button>`:`<button class="pill" data-tself="1">قرأت السطر</button>`}<button class="pill ghost sm" id="tSkip">السطر التالي</button>`:`<b style="color:var(--ok)">أحسنت! أتممت النص.</b><button class="pill ghost sm" id="tAgain">من البداية</button>${(()=>{const S=ST.find(x=>x.kind==='text'&&x.texts.includes(X.id));return S?`<button class="pill sm" data-go="#st-${S.id}">رجوع إلى المحطة</button>`:''})()}<button class="pill sm" data-go="#map">الخريطة</button>`}
  <p class="note" id="liveHeard"></p></div>`;
  const c=$('.tl.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
 /* Amr 12-17: connected texts as an illustrated story book. Pages of up to 4 sentences, a picture per sentence
@@ -1485,7 +1533,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-hl]
  if(d.spell){const boxes=[...t.querySelectorAll('.boxes span')];const w=d.spell;
   const chunk=!!d.chunk;const sid=curSt();setTimeout(()=>openDock(w,{boxes,chunk,onDone:sc=>{if(sc>0){t.classList.add('ok');t.classList.remove('hardw');clearHard(sid,w);popStars(sc)}else{t.classList.add('hardw');addHard(sid,w);popStars(1,true)}}}),300);return}
  if(t.id==='dHelp'){hear();return}
- if(t.id==='dX'){closeDock();return}
+ if(t.id==='dX'){if(FLOW)flowEnd();closeDock();return}
+ if(t.id==='flowGo'){flowStart();return}
  if(t.id==='dMic'){buddy('think','listen');$('#dMsg').innerHTML='<span id="liveHeard">أستمع إليك… اقرأ الآن.</span>';startMic(t,dockResult,D_.item);return}
  if(d.self){if(d.self==='1'){logOk(D_.item);$('#dMsg').innerHTML='<b style="color:var(--ok)">أحسنت!</b>';D_.onDone&&D_.onDone(starsFor(D_.tries))}else{logErr(D_.item);D_.tries++;quickHelp(D_.item);$('#dMsg').textContent='اسمع التهجي السريع ثم أعد المحاولة.';if(D_.tries>=2)D_.onDone&&D_.onDone(0)}return}
  if(d.hard){const w=d.hard,id=d.hst,btn=t;openDock(w,{onDone:sc=>{if(sc>0){clearHard(id,w);if(G&&G.fail)G.fail=G.fail.filter(x=>x!==w);btn.classList.remove('hardw');btn.classList.add('ok');btn.disabled=true;popStars(sc)}}});return}
