@@ -350,7 +350,7 @@ body{padding-bottom:clamp(160px,38vw,220px)}
   if(navigator.serviceWorker.controller)go();else{const w=reg.installing||reg.waiting||reg.active;if(w&&w.state==='activated')go();else w&&w.addEventListener('statechange',()=>{if(w.state==='activated')go()})}}).catch(()=>{})})();
 </script>
 <script src="ort/ort.wasm.min.js"></script>
-<script src="engine.js?v=1797967580"></script>
+<script src="engine.js?v=1797971455"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -694,7 +694,7 @@ let listening=false,micCb=null,micBtn=null,micTarget='';
 let spk=0,lastTry=0,earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
 /* the speech model (HisnLabs Tajweed v2, in the browser): compares the child's voice with the written text, letter by letter and vowel by vowel */
 let sess=null,W_=null,wId=0;const wWait={};
-function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797967580')}catch(e){return no(e)}
+function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1797971455')}catch(e){return no(e)}
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */

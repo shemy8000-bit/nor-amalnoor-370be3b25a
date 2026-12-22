@@ -89,8 +89,10 @@ function unitsOf(text){const U=[];text=text.replace(/ـ([َُِ])ٔ|ـٔ([َُِ
   /* an alif after the plural waw is not read (تُوبُواْ، كَانُوا) */
   .replace(/ُوا[ْ۟]?(?=\s|$)/g,'ُو').replace(/وا[ْ۟]/g,'و')
   /* ordinary (imla'i) spelling writes alif wasl as a bare ا (الْقَمَرُ، النَّاسُ، اللَّهُ، وَابْعَثْهُ): treat it as ٱ */
-  .replace(/(^|\s)([وفبك][َُِ])?ا(?=[ء-ي]ْ|ل[ء-ي][ًٌٍَُِ]?ّ)/g,'$1$2ٱ');text.trim().split(/\s+/).forEach((word,w)=>{clusters(word.replace(/[^ء-ْٰٱ]/g,'')).forEach((cl,c)=>{
+  .replace(/(^|\s)([وفبك][َُِ])?ا(?=[ء-ي]ْ|ل[ء-ي][ًٌٍَُِ]?ّ)/g,'$1$2ٱ');text.trim().split(/\s+/).forEach((word,w)=>{clusters(word.replace(/[^ء-ْٰٱ]/g,'')).forEach((cl,c,A)=>{
   let b=cl[0];const m=cl.slice(1);
+  /* solar lam (ٱلشَّمْسُ، النَّاسُ، اللَّهُ): written but never said; the next letter is doubled instead (Amr 12-22) */
+  if(b==='ل'&&!/[ًٌٍَُِّْۡ]/.test(m)&&c>0&&(A[c-1][0]==='ٱ'||c===1&&A[0][0]==='ل')&&A[c+1]&&A[c+1].includes('ّ'))return;
   /* alif wasl (ٱ): said as a hamza only when the reading starts with it (ٱلْقَمَرُ = أَلْقَمَرُ); inside a sentence it is skipped, but a child who stops before the word may say it, so it is optional there */
   if(b==='ٱ'){/* after a joined letter (وَٱلْ، فَٱلْ، بِٱلْ) it is never said */if(c>0)return;const cs=clusters(word.replace(/[^ء-ْٰٱ]/g,''));const sv=cs[1]&&cs[1][0]==='ل'?'َ':(cs[2]&&cs[2].includes('ُ')?'ُ':'ِ');U.push({l:'ء',v:sv,w,c,fixed:true,wasl:w>0,wa:true});return}
   if(b==='آ'){U.push({l:'ء',v:'َ',w,c,fixed:false});U.push({l:'ا',v:'',w,c,fixed:true});return}
