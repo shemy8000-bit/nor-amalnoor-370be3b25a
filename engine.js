@@ -122,7 +122,11 @@ function units(w){return unitsOf(w)}
 /* the reader stops on the last word (waqf): its final vowel may be dropped, and a final ة is then heard as ه */
 function sc(L,s){let v=ctc(L,s);const core=s.replace(/([^?]\?)+$/,'');if(core.endsWith('َ'))v=Math.max(v,ctc(L,core+'ا'));
  const last=core.slice(-1);if(V.includes(last)){const b=core.slice(0,-1);v=Math.max(v,ctc(L,b)-1.5);if(b.endsWith('ت'))v=Math.max(v,ctc(L,b.slice(0,-1)+'ه')-1.5)}return v}
-function judge(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length;
+/* 12-23 (Amr): a child may read the start of a long word, stop, then read the whole word from the beginning (كَتَـ… كَتَبَتْ). That is not a letter mistake: when a word of 4 letters or more is refused, try "start + whole word" and report it as a restart */
+function judge(L,text,opts){opts=opts||{};const r=judge1(L,text,opts);r.restart=0;if(r.ok||opts.restart===false)return r;const t=text.trim();if(/\s/.test(t))return r;
+ const cs=clusters(t.replace(/[^ء-ْٰٱ]/g,''));if(cs.length<4)return r;
+ for(let k=1;k<cs.length;k++){const r2=judge1(L,cs.slice(0,k).join('')+' '+t,opts);if(r2.ok){r.restart=k;break}}return r}
+function judge1(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.length;
  /* in a sentence, the last vowel of each word (except the last word) may be dropped when the reader pauses; it is not judged */
  const lastW=U.length?U[U.length-1].w:0;U.forEach((u,i)=>{if(u.w<lastW&&(i===n-1||U[i+1].w!==u.w)&&u.v){u.opt=true;u.fixed=true}});
  /* stretch: 'all' = any short vowel may be lengthened (unit 1, no madd taught yet); 'end' = only at the end of a word that is followed by another word (pauses); 'none' = strict (madd pairs) */
