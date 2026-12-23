@@ -192,6 +192,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:14px}
 .opt{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;min-height:84px;font-family:"Noto Naskh Arabic",serif;font-size:34px;line-height:1.4}
 .opt.pic{font-family:inherit;font-size:44px}
+.opts.two{grid-template-columns:repeat(3,1fr)}.opts.two .opt{font-size:clamp(24px,7vw,40px);line-height:1.5;padding:12px 4px;min-height:120px}.wordrow.two-off{opacity:.35}.wordrow.two-on{background:var(--soft);border-radius:14px}
 .opt.txt{font-family:"Readex Pro",sans-serif;font-size:18px}
 .opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .opt.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
@@ -1237,7 +1238,7 @@ function reviewView(s){const b=st.best[s.id];
  app.innerHTML=stationTop(s)+hardBox(s.id)+textCard(s.sec==='rev'?'umar':s.sec==='mrev'?'sami':s.sec)+`<div class="acts-grid">
  <button class="act" data-go="#daily"><b>تحدي القاعدة اليومي</b><span>عشرة أسئلة سريعة من صفحات القاعدة (6 و7 و13 و18)، ومن الكلمات التي أخطأت فيها.</span><small class="note">أيام متتالية: ${AR(st.streak)}</small></button>
  <button class="act" data-game="comp" data-st="${s.id}"><b>افهم ما تقرأ</b><span>وصّل الكلمات بصورها، واختر صورة الجملة.</span></button>
- <button class="act" data-game="test" data-st="${s.id}"><b>اختبار المرحلة</b><span>عشرة أسئلة. النجاح من 80% يفتح المحطة التالية.</span>${b!=null?`<small class="note">أفضل نتيجة: ${AR(b)}%</small>`:''}</button></div>`}
+ <button class="act" data-game="test" data-st="${s.id}"><b>اختبار المرحلة</b><span>${s.sec==='sht'?'سبعة أسئلة قراءة، ثم ثلاثة نصوص قصيرة تفهمها وتختار صورتها.':'عشرة أسئلة.'} النجاح من 80% يفتح المحطة التالية.</span>${b!=null?`<small class="note">أفضل نتيجة: ${AR(b)}%</small>`:''}</button></div>`}
 /* ---------- games ---------- */
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,n)=>shuf(a).slice(0,n);
@@ -1406,6 +1407,27 @@ function comp(){if(G.phase==='m'){const pics=G.pics||(G.pics=shuf(G.mw));
   <div style="display:grid;gap:10px">${pics.map((m,k)=>`<button class="p ${G.done.includes(m[0])?'done':''}" data-mp="${k}" ${G.done.includes(m[0])?'disabled':''} aria-label="صورة">${m[1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`,100*G.done.length/G.tot);return}
  const j=G.done.length-G.mw.length;if(j>=G.ss.length)return finishGame(G.score/G.tot);const s=G.ss[j];const C=COMP[G.sec==='rev'?'dam':G.sec]||COMP.dam;const opts=shuf([s,...pick(C.s.filter(x=>x!==s),2)]);G.cur={s,opts};
  app.innerHTML=gameShell(G.title,`<p class="q">اقرأ الجملة، ثم اختر الصورة التي تدل عليها</p><div class="card"><div class="wordrow">${s[0]}</div></div><div class="opts">${opts.map((o,k)=>`<button class="opt pic" data-cs="${k}" aria-label="صورة">${o[1]}</button>`).join('')}</div><div class="fb" id="fb"></div>`,100*G.done.length/G.tot)}
+/* reading comprehension for the hero test (Amr 12-23): two linked sentences from outside the book, using only skills taught up to the shadda.
+   pics: the first one fits the meaning of both sentences; the others share only a part of it. Emoji stand in until the real pictures arrive. */
+const TWO=[
+{id:'matar',s:['نَزَلَ الْمَطَرُ الشَّدِيدُ','فَفَتَحَتْ سَلْمَى مِظَلَّتَهَا وَمَشَتْ'],pics:['🌧️👧☂️','☀️👧🌻','🌧️🏠🛏️']},
+{id:'qitta',s:['عَطِشَتِ الْقِطَّةُ الصَّغِيرَةُ','فَقَدَّمَ عُمَرُ لَهَا الْمَاءَ'],pics:['👦💧🐱','👦🐟🐱','👦💧🌱']},
+{id:'tuffah',s:['زَرَعَ جَدِّي شَجَرَةً فِي الْحَدِيقَةِ','فَكَبِرَتْ وَأَكَلْنَا مِنْ تُفَّاحِهَا'],pics:['🌳🍎👨‍👩‍👧','👴🌱','🛒🍎🏪']},
+{id:'nawm',s:['أَطْفَأَتْ أُمِّي الْمِصْبَاحَ','ثُمَّ قَبَّلَتْنِي فَنِمْتُ'],pics:['🌙👩😴','🌙👩📖','☀️👩🍳']},
+{id:'marad',s:['مَرِضَ سَعِيدٌ وَلَمْ يَذْهَبْ إِلَى الْمَدْرَسَةِ','فَزَارَهُ أَصْحَابُهُ وَقَدَّمُوا لَهُ الْهَدَايَا'],pics:['🤒👦🎁','👦🎒🏫','🤒👨‍⚕️💊']},
+{id:'hamama',s:['جَمَعَتِ الْحَمَامَةُ الْقَشَّ','ثُمَّ بَنَتْ عُشًّا وَرَقَدَتْ عَلَى بَيْضِهَا'],pics:['🌳🕊️🥚','🕊️🌾','🕊️☁️']},
+{id:'bahr',s:['رَكِبْنَا السَّيَّارَةَ فِي الصَّبَاحِ','وَلَمَّا وَصَلْنَا سَبَحْنَا وَلَعِبْنَا بِالرَّمْلِ'],pics:['🚗🏖️🌊','🚗🏫🎒','🚗⛰️⛺']},
+{id:'khubz',s:['نَسِيَ حَسَّانُ طَعَامَهُ فِي الْبَيْتِ','فَأَعْطَاهُ صَدِيقُهُ نِصْفَ خُبْزِهِ'],pics:['👦🍞👦','👦🍽️🏠','👦⚽👦']},
+{id:'adhan2',s:['سَمِعَ عُمَرُ الْأَذَانَ','فَتَوَضَّأَ وَذَهَبَ مَعَ أَبِيهِ'],pics:['👨👦🕌','👨👦🛒','👦🛏️😴']}];
+/* k: 0 and 1 = the sentence being read, 2 = choosing the picture */
+function twoView(q){const reading=q.k<2;q.w=q.s[Math.min(q.k,1)];G.tries=0;
+ const line=(x,i)=>i===q.k?`<div class="wordrow two-on" id="qw">${esc(x)}</div>`:`<div class="wordrow${i>q.k?' two-off':''}">${esc(x)}</div>`;
+ app.innerHTML=gameShell(G.title,`<p class="q">${q.k===0?'اقرأ الجملة الأولى بصوتك':q.k===1?'اقرأ الجملة الثانية بصوتك':'ما أقرب صورة إلى معنى ما قرأت؟'}</p><div class="card">${q.s.map(line).join('')}</div>${reading?`<div class="acts" style="margin-top:14px">${micOK(q.w)?`<button class="mic" id="qMic" aria-label="اقرأ">${$('#dMic').innerHTML}</button>`:`<button class="pill" data-qself="1">قرأتها صحيحة</button><button class="pill ghost" data-qself="0">أخطأت</button>`}</div><p class="note" id="liveHeard" style="text-align:center;margin-top:8px"></p>`:`<div class="opts two">${q.opts.map((o,k)=>`<button class="opt pic" data-qp="${k}" aria-label="صورة ${AR(k+1)}">${o}</button>`).join('')}</div>`}<div class="fb" id="fb"></div>`,100*G.i/G.items.length)}
+function twoStep(){const q=G.items[G.i];q.k++;G.answered=false;twoView(q)}
+function twoPick(t,k){const q=G.items[G.i];if(G.answered||t.classList.contains('bad'))return;const ok=q.opts[k]===q.pics[0];t.classList.add(ok?'ok':'bad');
+ if(ok){G.answered=true;if(!G.tries&&!q.failed)G.score++;else G.miss.push(q.s.join(' '));win(starsFor(G.tries));fb(true,praise(),'');return}
+ G.tries++;if(G.tries<2){fb(false,'اقرأ الجملتين مرة أخرى، ثم اختر.','',false);return}
+ G.answered=true;G.miss.push(q.s.join(' '));$$('[data-qp]')[q.opts.indexOf(q.pics[0])].classList.add('ok');fb(false,'هذه هي الصورة الأقرب','')}
 /* quiz for test / daily */
 function buildQuiz(sec,kind){const P=pool(sec),qs=[];const hs=P.h;
  const sylls=LET.slice(1).flatMap(([c])=>hs.map(h=>c+h));
@@ -1414,6 +1436,8 @@ function buildQuiz(sec,kind){const P=pool(sec),qs=[];const hs=P.h;
   pick([...PAIRS_S],3).forEach(([a,b])=>{const h=hs[Math.random()*hs.length|0];const o=[a+h,b+h];qs.push({t:'listen',ans:o[Math.random()*2|0],opts:o})});
   while(qs.length<10){const g=sylls[Math.random()*sylls.length|0];qs.push({t:'listen',ans:g,opts:shuf([g,...pick(sylls.filter(x=>x!==g&&x[0]===g[0]||x!==g),2)]).slice(0,3)})}
   return shuf(qs).slice(0,10)}
+ if(sec==='sht'){/* hero test: 7 to read (5 words, 2 sentences), then 3 short texts to understand */
+  return[...shuf([...pick(P.w,5),...pick(P.s,2)]).map(w=>({t:'read',w})),...pick(TWO,3).map(x=>({t:'two',...x,k:0,opts:shuf(x.pics)}))]}
  pick(P.w,4).forEach(w=>qs.push({t:'listen',ans:w,opts:shuf([w,...pick(P.w.filter(x=>x!==w),2)])}));
  if(P.tan)pick(LET.slice(1).map(([c])=>c).filter(c=>!'اويء'.includes(c)),3).forEach(c=>{const o=[c+'ًا',c+'ٍ',c+'ٌ'];qs.push({t:'listen',ans:o[Math.random()*3|0],opts:o})});
  else if(P.shad)pick(W.h62t,3).forEach(x=>{const o=x.split('←');qs.push({t:'listen',ans:o[Math.random()*2|0],opts:o})});
@@ -1423,7 +1447,7 @@ function buildQuiz(sec,kind){const P=pool(sec),qs=[];const hs=P.h;
  while(qs.length<10){const w=pick(P.w,1)[0];qs.push({t:'listen',ans:w,opts:shuf([w,...pick(P.w.filter(x=>x!==w),2)])})}
  return shuf(qs).slice(0,10)}
 function quiz(){if(G.i>=G.items.length){if(G.kind==='daily'){if(st.lastDaily!==today()){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();st.streak=st.lastDaily===ys?st.streak+1:1;st.lastDaily=today()}save()}return finishGame(G.score/G.items.length)}
- const q=G.items[G.i];G.answered=false;G.tries=0;
+ const q=G.items[G.i];G.answered=false;G.tries=0;if(q.t==='two')return twoView(q);
  if(q.t==='listen')app.innerHTML=gameShell(G.title,`<p class="q">اسمع واختر ما سمعت</p><button class="big-play" data-hears="${q.ans}" aria-label="استمع">${playIco}</button><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-qo="${k}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`,100*G.i/G.items.length);
  else app.innerHTML=gameShell(G.title,`<p class="q">اقرأ بصوتك</p><div class="card"><div class="wordrow" id="qw">${esc(q.w)}</div></div><div class="acts" style="margin-top:14px">${micOK(q.w)?`<button class="mic" id="qMic" aria-label="اقرأ">${$('#dMic').innerHTML}</button>`:`<button class="pill" data-qself="1">قرأتها صحيحة</button><button class="pill ghost" data-qself="0">أخطأت</button>`}<button class="ico" data-say="${q.w}" aria-label="استمع">${playIco}</button></div><p class="note" id="liveHeard" style="text-align:center;margin-top:8px"></p><div class="fb" id="fb"></div>`,100*G.i/G.items.length);
  if(q.t==='listen')setTimeout(()=>say(q.ans),300)}
@@ -1606,11 +1630,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-hl]
   G.tries++;const left=$$('[data-qo]').filter(x=>!x.classList.contains('bad')).length;
   if(G.tries>=3||left<=1){G.answered=true;G.miss.push(q.ans);if(G.tries>=3)hard(q.ans);logErr(q.ans);$$('[data-qo]')[q.opts.indexOf(q.ans)].classList.add('ok');say(q.ans);fb(false,'الصحيح هو '+q.ans,'')}else{say(q.ans)}return}
  if(t.id==='qMic'){const q=G.items[G.i];startMic(t,(txt,dur)=>{const l=$('#liveHeard');if(txt==null){l.textContent='لم يعمل الميكروفون.';return}if(!txt){l.textContent='لم أسمع شيئًا، حاول مرة أخرى.';return}const r=txt;
+  if(r.ok&&q.t==='two'){win(starsFor(G.tries));logOk(q.w);twoStep();return}
   if(r.ok){if(!G.tries)G.score++;win(starsFor(G.tries));logOk(q.w);$('#qw').innerHTML=esc(q.w);fb(true,praise(),tooSlow(q.w,dur)?'جرّب أن تقرأ أسرع قليلًا.':'');}
-  else{G.tries++;if(G.tries>=3)logErr(q.w);$('#qw').innerHTML=wordHTML(q.w,r.bad);if(G.tries>=3){G.miss.push(q.w);hard(q.w);quickHelp(q.w,r.bad);fb(false,r.hint||'انظر إلى الحرف الملوّن','اسمعها مقطعًا مقطعًا، ثم تابع.');$('#fb').insertAdjacentHTML('beforeend','<button class="pill ghost sm" data-qok="1">ولي الأمر: قرأها صحيحة</button>')}else l.textContent='حاول مرة أخرى، وانظر إلى الجزء الملوّن.'}},q.w);return}
- if(d.qok){G.score++;const qw=G.items[G.i].w;G.fail=G.fail.filter(x=>x!==qw);clearHard(G.hs,qw);G.miss=G.miss.filter(x=>x!==G.items[G.i].w);logOk(G.items[G.i].w);t.remove();return}
- if(d.qself!=null&&!G.answered){G.answered=true;const q=G.items[G.i];if(d.qself==='1'){G.score++;win(3);logOk(q.w);fb(true,praise(),'')}else{G.miss.push(q.w);hard(q.w);logErr(q.w);quickHelp(q.w);fb(false,'لا بأس','اسمع التهجي السريع ثم أعدها.')}return}
- if(d.next){stopSpeech();if(G.kind==='build'){G.i++;buildStart();return}if(G.kind==='order'||G.kind==='hunt'||G.kind==='scale'){G.i++;({order,hunt,scale})[G.kind]()}else if(G.kind==='comp'||G.kind==='warm'){comp()}else{G.i++;quiz()}return}
+  else{G.tries++;if(G.tries>=3)logErr(q.w);$('#qw').innerHTML=wordHTML(q.w,r.bad);if(G.tries>=3){if(q.t==='two')q.failed=true;G.miss.push(q.w);hard(q.w);quickHelp(q.w,r.bad);fb(false,r.hint||'انظر إلى الحرف الملوّن','اسمعها مقطعًا مقطعًا، ثم تابع.');$('#fb').insertAdjacentHTML('beforeend','<button class="pill ghost sm" data-qok="1">ولي الأمر: قرأها صحيحة</button>')}else l.textContent='حاول مرة أخرى، وانظر إلى الجزء الملوّن.'}},q.w);return}
+ if(d.qp!=null)return twoPick(t,+d.qp);
+ if(d.qok){if(G.items[G.i].t==='two')G.items[G.i].failed=false;else G.score++;const qw=G.items[G.i].w;G.fail=G.fail.filter(x=>x!==qw);clearHard(G.hs,qw);G.miss=G.miss.filter(x=>x!==G.items[G.i].w);logOk(G.items[G.i].w);t.remove();return}
+ if(d.qself!=null&&!G.answered){G.answered=true;const q=G.items[G.i];if(q.t==='two'){if(d.qself==='1'){win(3);logOk(q.w);twoStep();return}q.failed=true}if(d.qself==='1'){G.score++;win(3);logOk(q.w);fb(true,praise(),'')}else{G.miss.push(q.w);hard(q.w);logErr(q.w);quickHelp(q.w);fb(false,'لا بأس','اسمع التهجي السريع ثم أعدها.')}return}
+ if(d.next){stopSpeech();if(G.kind==='build'){G.i++;buildStart();return}if(G.kind==='order'||G.kind==='hunt'||G.kind==='scale'){G.i++;({order,hunt,scale})[G.kind]()}else if(G.kind==='comp'||G.kind==='warm'){comp()}else if(G.items[G.i].t==='two'&&G.items[G.i].k<2)twoStep();else{G.i++;quiz()}return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#dock').classList.remove('open');$('#gate').classList.remove('open')}if(e.key==='Enter'&&e.target.id==='gateIn')$('#gateOk').click();
  if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.hl!=null){e.preventDefault();e.target.click()}});
