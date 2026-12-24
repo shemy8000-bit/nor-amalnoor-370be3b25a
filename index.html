@@ -911,7 +911,7 @@ let _clip=null;const REC_MAX=150;
 function recTap(x){_clip=st.recOn?{a:x.slice(),target:micTarget,stid:(typeof curSt==='function'&&curSt())||(typeof G!=='undefined'&&G&&G.st)||''}:null;return x.slice()}
 function recDB(){return new Promise((ok,no)=>{const q=indexedDB.open('noorRec',1);q.onupgradeneeded=()=>q.result.createObjectStore('clips',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
 async function keepRec(r){const c=_clip;_clip=null;if(!c||!st.recOn)return;try{const db=await recDB();const i16=new Int16Array(c.a.length);for(let i=0;i<c.a.length;i++)i16[i]=Math.max(-1,Math.min(1,c.a[i]))*32767;
- const tx=db.transaction('clips','readwrite'),os=tx.objectStore('clips');os.add({t:new Date().toISOString(),target:c.target,ok:!!r.ok,heard:r.greedy||'',stid:c.stid,pcm:i16.buffer});
+ const tx=db.transaction('clips','readwrite'),os=tx.objectStore('clips');os.add({t:new Date().toISOString(),target:c.target,ok:!!r.ok,rs:r.restart||0,heard:r.greedy||'',stid:c.stid,pcm:i16.buffer});
  const cq=os.count();cq.onsuccess=()=>{if(cq.result>REC_MAX){const k=os.openCursor();let drop=cq.result-REC_MAX;k.onsuccess=()=>{const cu=k.result;if(cu&&drop-->0){cu.delete();cu.continue()}}}};
  tx.oncomplete=()=>{const e=$('#recN');if(e)recCount().then(n=>e.textContent=AR(n))}}catch(e){console.warn('rec',e)}}
 async function recAll(){const db=await recDB();return new Promise(ok=>{const q=db.transaction('clips').objectStore('clips').getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}
@@ -930,7 +930,7 @@ function zipFiles(files){const enc=new TextEncoder();const parts=[],cen=[];let o
  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'})}
 async function recSend(){const m=$('#recMsg');const all=await recAll();if(!all.length){m.textContent='لا توجد تسجيلات بعد.';return}m.textContent='أجهّز الملف…';
  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=['file,target,site_verdict,model_heard,station,time'];const files=[];
- all.forEach((c,i)=>{const nm=String(i+1).padStart(3,'0')+'.wav';files.push({name:nm,data:wavBytes(c.pcm)});rows.push([nm,q(c.target),c.ok?'accepted':'rejected',q(c.heard),c.stid,c.t].join(','))});
+ all.forEach((c,i)=>{const nm=String(i+1).padStart(3,'0')+'.wav';files.push({name:nm,data:wavBytes(c.pcm)});rows.push([nm,q(c.target),c.ok?'accepted':c.rs?'restart':'rejected',q(c.heard),c.stid,c.t].join(','))});
  files.push({name:'readings.csv',data:new TextEncoder().encode('\ufeff'+rows.join('\n'))});
  const kid=(st.kid&&st.kid.name||'child').replace(/[^\w\u0600-\u06FF]+/g,'_');const day=new Date().toISOString().slice(0,10);
  const f=new File([zipFiles(files)],`noor-readings-${day}.zip`,{type:'application/zip'});
