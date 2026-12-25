@@ -135,6 +135,7 @@ p{margin:0}
 .wordrow span{border-radius:10px;padding:0 3px}
 .wordrow span.bad{background:var(--badbg);color:var(--bad);border-bottom:3px solid var(--bad);border-radius:6px}
 .wordrow b.bad{color:inherit;font-weight:inherit}
+.wordrow span.yel{background:#fff4c2;color:#8a6200;border-bottom:3px solid #e0a800;border-radius:6px}.yeltip{display:block;font-size:.92em;color:#8a6200;margin-top:4px}
 /* reader panel */
 .dock{position:fixed;inset:auto 0 0 0;z-index:8;display:none;padding:0 10px 10px}
 .dock.open{display:block}
@@ -468,7 +469,7 @@ body.flow #dock .flowtop{text-align:start}
   if(navigator.serviceWorker.controller)go();else{const w=reg.installing||reg.waiting||reg.active;if(w&&w.state==='activated')go();else w&&w.addEventListener('statechange',()=>{if(w.state==='activated')go()})}}).catch(()=>{})})();
 </script>
 <script src="ort/ort.wasm.min.js"></script>
-<script src="engine.js?v=1798020390"></script>
+<script src="engine.js?v=1798173708"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -840,7 +841,7 @@ let listening=false,micCb=null,micBtn=null,micTarget='';
 let spk=0,lastTry=0,earlyRes=null,earlyP=null,earlyAt=-1,earlyBusy=false,mPeak=0,silentRuns=0,actx=null,mstream=null,mproc=null,mchunks=[],mStart=0,speechAt=0,lastLoud=0,mfloor=0.01;
 /* the speech model (HisnLabs Tajweed v2, in the browser): compares the child's voice with the written text, letter by letter and vowel by vowel */
 let sess=null,W_=null,wId=0;const wWait={};
-function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1798020390')}catch(e){return no(e)}
+function makeWorker(buf){return new Promise((ok,no)=>{try{W_=new Worker('worker.js?v=1798173708')}catch(e){return no(e)}
  W_.onmessage=e=>{const m=e.data;if(m.type==='ready')ok(true);else if(m.type==='fail')no(m.err);else if(m.type==='res'){const f=wWait[m.id];delete wWait[m.id];f&&f(m)}};W_.onerror=e=>no(e.message||'worker error');
  const base=new URL('./',location.href).href;const v=(document.querySelector('script[src^="engine.js"]').getAttribute('src').split('v=')[1]||'1');const copy=buf.slice().buffer;W_.postMessage({type:'init',base,v,buf:copy},[copy])})}
 /* model + judge, in the worker when there is one */
@@ -983,6 +984,7 @@ function hear(){stopSpeech();const it=D_.item;if(D_.boxes)return spellOut(it,D_.
  say(D_.full&&!REC[it]?fullSpell(it):it)}
 function quickHelp(it,bad){/* repeated error: quick spelling of wrong word only (unit 1) */
  const words=it.split(' ');const w=bad&&bad.length?words[bad[0].w]:it;const seq=quickSeq(w,false).map(s=>s.t);say([...seq,it])}
+const YEL_TIP={"طت": "الطاء مفخّمة: ترتفع مؤخرة اللسان وينطبق على سقف الفم.", "صس": "الصاد مفخّمة: صفير مع إطباق اللسان على سقف الفم.", "ضد": "الضاد مفخّمة: تلتصق حافة اللسان بالأضراس العليا.", "ظذ": "الظاء مفخّمة: يخرج طرف اللسان قليلًا ويُطبق.", "قك": "القاف أعمق من الكاف: من أقصى اللسان مع سقف الحلق.", "حه": "الحاء من وسط الحلق، يُسمع معها هواء واضح.", "عء": "العين من وسط الحلق، مع ضغط لطيف فيه.", "خغ": "الخاء همس: لا يهتز معها الصوت.", "ثس": "الثاء: يخرج طرف اللسان بين الأسنان.", "ذز": "الذال: يخرج طرف اللسان بين الأسنان، بلا صفير.", "ظز": "الظاء: يخرج طرف اللسان مع تفخيم، بلا صفير.", "دت": "الدال قوية ويهتز معها الصوت.", "زس": "الزاي يهتز معها الصوت، والسين هواء فقط.", "جش": "الجيم مجتمعة قوية، لا ينتشر معها الهواء كالشين.", "رل": "الراء: يرتعش طرف اللسان برفق."};
 function dockResult(txt,dur){const it=D_.item,msg=$('#dMsg');
  if(txt==null){msg.textContent='لم يعمل الميكروفون. اسمح للموقع باستخدامه ثم حاول مرة أخرى.';return}
  if(!txt){msg.textContent='لم أسمع شيئًا. اقترب من الميكروفون وحاول مرة أخرى.';return}
@@ -991,6 +993,9 @@ function dockResult(txt,dur){const it=D_.item,msg=$('#dMsg');
  /* 12-23 (Amr): the child read the start of a long word, then the whole word again. Not a mistake: no red, no wrong try; ask to read it in one go. The third time it is accepted with one star and listed for the parent */
  if(r.raw&&r.raw.restart){D_.rs=(D_.rs||0)+1;if(D_.rs<3){renderDock();buddy('think','join');msg.innerHTML='<b style="color:var(--ok)">حروفك صحيحة!</b> <span>اقرأها الآن مرة واحدة دون تقطيع.</span>';return}
   renderDock();buddy('joy','ok');msg.innerHTML='<b style="color:var(--ok)">أحسنت، قبلتُها منك.</b> <span>تدرّب على وصلها في المرة القادمة.</span>';st.join=st.join||{};st.join[it]=(st.join[it]||0)+1;save();logOk(it);D_.onDone&&D_.onDone(1);const me=D_;dockCloseT=setTimeout(()=>{if(D_===me)closeDock()},2600);return}
+ /* 12-25 (Amr, close-letters guide): yellow = the only problem is a close letter that sounded a little like its neighbour. Not an error: the letter turns yellow with a short tip, the word is accepted (at most 2 stars) and listed for the parent */
+ if(r.raw&&r.raw.yellow){renderDock(r.bad);document.querySelectorAll('#dShow .wordrow span.bad').forEach(e=>{e.classList.remove('bad');e.classList.add('yel')});buddy('joy','ok');const tp=[...new Set(r.raw.bad.map(b=>YEL_TIP[b.want.l+(b.heard.l||'')]).filter(Boolean))].slice(0,1).join(' ');
+  msg.innerHTML='<b style="color:var(--ok)">أحسنت، قراءة مقبولة.</b> <span class="yeltip">'+esc(tp)+'</span>';st.yel=st.yel||{};st.yel[it]=(st.yel[it]||0)+1;save();logOk(it);D_.onDone&&D_.onDone(Math.min(2,starsFor(D_.tries)));const me=D_;dockCloseT=setTimeout(()=>{if(D_===me)closeDock()},3400);return}
  /* 12-22 (Amr): a short word refused three times only for a letter the model often mishears is most likely the site's fault: accept it, say it once, note it for the parent */
  if(r.raw&&r.raw.weakL)D_.weak=(D_.weak||0)+1;
  if(D_.tries===2&&D_.weak===3){D_.tries=3;renderDock();buddy('joy','ok');msg.innerHTML='<b style="color:var(--ok)">أحسنت، قبلتُها منك.</b> <span>اسمع نطقها مرة.</span>';st.weak=st.weak||{};st.weak[it]=(st.weak[it]||0)+1;save();logOk(it);hear(it);D_.onDone&&D_.onDone(1);const me=D_;dockCloseT=setTimeout(()=>{if(D_===me)closeDock()},2600);return}
@@ -1474,7 +1479,7 @@ function fb(ok,title,sub,next=true){if(!ok)buddy('wink','try');const f=$('#fb');
 const praise=()=>['أحسنت!','ممتاز!','رائع!'][Math.random()*3|0];
 /* ---------- parent ---------- */
 function parentView(){if(!parent){openGate();return mapView()}
- const errs=Object.entries(st.err).sort((a,b)=>b[1]-a[1]).slice(0,25);const weakW=Object.keys(st.weak||{});const joinW=Object.keys(st.join||{});
+ const errs=Object.entries(st.err).sort((a,b)=>b[1]-a[1]).slice(0,25);const weakW=Object.keys(st.weak||{});const joinW=Object.keys(st.join||{});const yelW=Object.keys(st.yel||{});
  app.innerHTML=`<div class="top"><button class="back" data-go="#map">→ الخريطة</button><span class="tag">ولي الأمر</span></div><h1>متابعة الطفل</h1>
  <div class="card" style="margin:14px 0"><div class="row" style="justify-content:space-between"><div><b>ملاحظات الدروس ظاهرة الآن</b><p class="note">تظهر بطاقة "قبل وأثناء وبعد" أعلى كل محطة ما دام وضع ولي الأمر مفتوحًا.</p></div>
  <label class="row"><input type="checkbox" id="unlockAll" style="width:22px;min-height:22px" ${st.unlockAll?'checked':''}> فتح كل المحطات للمعاينة</label></div></div>
@@ -1482,7 +1487,7 @@ function parentView(){if(!parent){openGate();return mapView()}
   <p class="note">إذا شغّلت هذا الخيار يحفظ الموقع قراءات طفلك على هذا الجهاز فقط، مع الكلمة المطلوبة وحكم الموقع عليها. ثم ترسلها كلها بضغطة واحدة، فنضبط التصحيح على أصوات الأطفال. لا يُرسل شيء إلا حين تضغط «أرسل».</p>
   <label class="row" style="gap:10px;margin:8px 0"><input type="checkbox" id="recOn" style="width:26px;min-height:26px" ${st.recOn?'checked':''}> <b>احفظ قراءات طفلي</b></label>
   <div class="row" style="gap:10px;flex-wrap:wrap"><button class="pill" id="recSend">أرسل التسجيلات (<span id="recN">…</span>)</button><button class="pill ghost sm" id="recDel">احذف التسجيلات</button></div><p class="note" id="recMsg"></p></div>
-${joinW.length?`<div class="card" style="margin:14px 0"><b>كلمات تحتاج إلى وصل</b><p class="note">قرأ الطفل حروفها صحيحة، لكنه قطّعها ثم أعادها من أولها ثلاث مرات. درّبه على قراءتها مرة واحدة.</p><p style="font-size:26px;font-family:var(--ar,inherit)">${joinW.map(esc).join('، ')}</p></div>`:''}
+${yelW.length?`<div class="card" style="margin:14px 0"><b>حروف متقاربة تحتاج انتباهًا</b><p class="note">قبلها الموقع، لكن حرفًا فيها اقترب من حرف يشبهه (ظهر للطفل بالأصفر). استمع إليه يقرؤها مرة.</p><p style="font-size:26px;font-family:var(--ar,inherit)">${yelW.map(esc).join('، ')}</p></div>`:''}${joinW.length?`<div class="card" style="margin:14px 0"><b>كلمات تحتاج إلى وصل</b><p class="note">قرأ الطفل حروفها صحيحة، لكنه قطّعها ثم أعادها من أولها ثلاث مرات. درّبه على قراءتها مرة واحدة.</p><p style="font-size:26px;font-family:var(--ar,inherit)">${joinW.map(esc).join('، ')}</p></div>`:''}
 ${weakW.length?`<div class="card" style="margin:14px 0"><b>كلمات قبلها الموقع بعد ثلاث محاولات</b><p class="note">لم يتأكد الموقع من سماعها، فقبلها بعد أن أعادها الطفل ثلاث مرات. استمع إلى طفلك وهو يقرؤها.</p><p style="font-size:26px;font-family:var(--ar,inherit)">${weakW.map(esc).join('، ')}</p></div>`:''}
  <div class="card row" style="justify-content:space-between;margin:14px 0"><div><b>اسم الطفل</b><p class="note">${st.kid?esc(st.kid.name||'بلا اسم')+' · '+(st.kid.g==='g'?'بنت':'ولد'):'لم يُختر بعد'}</p></div><button class="pill ghost sm" data-go="#hello">تغيير الاسم</button></div>
  <div class="card row" style="justify-content:space-between;margin:14px 0"><div><b>أصوات بيان</b><p class="note">رفرفة ونغمات قصيرة، ولا تعمل أثناء قراءة الطفل.</p></div><button class="pill ghost sm" data-sfx>${st.sfx===false?'تشغيل الأصوات':'إيقاف الأصوات'}</button></div>

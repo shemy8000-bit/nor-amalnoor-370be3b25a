@@ -76,6 +76,7 @@ const LETTER_MARGIN=2,LETTER_OK=2,MISMATCH=6;
 /* calibrated on Amr's recordings (12-18): the model often hears a correct ع as ء, ح as ه, غ as خ, ن as م. Other letters get a wider margin;
    the pairs Amr wants strict (س/ش، ق/ك، ص ض ط ظ against س د ت ذ) keep the strict margin */
 const LETTER_OK_WIDE=4;
+const YEL_MAX=6,YEL_PAIRS=new Set(['طت','صس','ضد','ظذ','قك','حه','عء','خغ','ثس','ذز','ظز','دت','زس','جش','رل']);
 const SYL_EXTRA={'ل':'م','م':'ل','خ':'ق','ح':'ه','ه':'ح','ء':'ه'};const SYL_T={'خق':7,'حه':0,'هح':1};const STRICT={'ر':'ل','ل':'ر','س':'شص','ش':'س','ق':'ك','ك':'ق','ص':'س','ض':'د','ط':'ت','ظ':'ذز'};
 /* inside a row of words read together, a madd is often a little shorter: only flag it when the model is clearly sure (Amr 12-17: سَمِعَ سَامِعُ سَمَاعُ was never accepted) */
 const MADD_MARGIN_S=4;const SUK_MARGIN=0.3;const SUK_FINAL=-1.5;const SUK_LAMQ=6;const ALT_MARGIN=+(typeof process!=='undefined'&&process.env&&process.env.ALTM||2);
@@ -174,7 +175,9 @@ function judge1(L,text,opts){opts=opts||{};const U=unitsOf(text);const n=U.lengt
  /* 12-22 (Amr): letters the model often mishears in two-letter words; the site accepts such a word after three tries */
  const WEAK={'ه':'حء','ك':'ق','ع':'ء','ف':'ق'};
  const weakL=!ok&&U[n-1].w===0&&U.filter(u=>!u.madd&&!u.wa&&!u.silah).length<=2&&!maddBad.size&&!sukBad.size&&!lamBad.size&&bad.length>0&&bad.every(b=>b.letter&&!b.vowel&&(WEAK[b.want.l]||'').includes(b.heard.l));
- return{ok,weakL,bad:ok?[]:bad,heard:joinU(heard),target,margin:hs-ts,gap,sukD,greedy:greedy(L)}}
+ /* 12-25 (Amr, close-letters guide): a reading refused only because a close letter pair (ط/ت، ص/س …) sounded a little like its neighbour, by a small margin, is a "yellow" reading: not an error, the letter is shown in yellow with a tip. YEL_MAX set from the children's recordings; none of Amr's deliberate errors is letter-only */
+ const yellow=!ok&&bad.length>0&&hs-ts<=YEL_MAX&&bad.every(b=>b.letter&&YEL_PAIRS.has(b.want.l+(b.heard.l||'')));
+ return{ok,weakL,yellow,bad:ok?[]:bad,heard:joinU(heard),target,margin:hs-ts,gap,sukD,greedy:greedy(L)}}
 const api={logMel,run,ctc,greedy,judge,units,unitsOf,clusters,PH};
 if(typeof module!=='undefined')module.exports=api;else root.Noor=api;
 })(this);
