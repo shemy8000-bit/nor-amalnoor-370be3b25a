@@ -1604,10 +1604,15 @@ const plainAr=w=>w.replace(/[ً-ْٰۥۦـٔ]/g,'').replace(/[أإآٱ]/g,'ا').
 function scenePic(line){const ws=line.split(' ').map(plainAr);let who='',what='';
  for(const w of ws){if(!who){const n=SNAME.find(([k])=>w.includes(k));if(n)who=n[1]}if(!what){const m=SPIC.find(([k])=>w.includes(k));if(m)what=m[1]}}
  return (who+what)||'📖'}
-/* the picture of each sentence, in order; consecutive sentences may share one. 0 = none yet: Quran verses wait for Amr's word on the calm scenes (ayat-*) */
+/* the picture of each sentence, in order; consecutive sentences may share one. 0 = none.
+   Quran verses (Amr 12-26): calm scenes without people, ayat-1..12. They must NOT illustrate the verse: 1 closed mushaf, 2 sunrise, 3 stars, 4 sea, 5 palms, 6 orchard, 7 rain, 8 lantern, 9 ornament, 10 mosque, 11 wheat, 12 birds;
+   verses of punishment take only 1, 8 or 9. */
+const AY=(...n)=>n.map(x=>'ayat-'+x);
 const upTo=(id,n)=>Array.from({length:n},(_,i)=>id+'-'+(i+1));
 const SCENES={fat:upTo('fat',18),kas:upTo('kas',22),dam:upTo('rev',12),rev:upTo('rev',23),umar:upTo('umar',6),karam:upTo('karam',6),
- alif:[...upTo('alif',7),0,0,0,0,0,'alif-13','alif-14'],ya:upTo('ya',8),suk:upTo('suk',7),wasl:['wasl-1','wasl-2','wasl-3','suk-2','alif-14','alif-13'],
+ alif:[...upTo('alif',7),...AY(2,1,7,4,8),'alif-13','alif-14'],ya:[...upTo('ya',8),...AY(4,9,3,1)],waw:AY(2,9,8,6,10,3,1,5,11,12,9,4),suk:upTo('suk',7),wasl:['wasl-1','wasl-2','wasl-3','suk-2','alif-14','alif-13',...AY(10,9,6,12,8,1)],
+ squr:AY(2,4,10,3,1,8,7),tan:AY(10,12,5,1,9,2,4,6,3,1,9,8,12,2,5,11,9,8,1,2,4,7,9,3,10),
+ shf:AY(10,2,9,8,1,9,6,12,5,2,3,7,11,10,1,6),sht:AY(2,9,8,1,4,5,10,11,3,9,12,8,5,1,3,9),
  sami:upTo('sami',5),aisha:[...upTo('aisha',5),'aisha-5'],quran:upTo('quran',4),eid:[...upTo('eid',5),'eid-5','eid-5'],
  muslim:[1,2,3,4,5,5,7,8,8].map(n=>'muslim-'+n),usfur:[1,2,3,4,5,6,6,8].map(n=>'usfur-'+n),fallah:[1,2,3,3,5,5,7,7,9,10,10].map(n=>'fallah-'+n),
  adhan:[1,1,3,3,5,5,7].map(n=>'adhan-'+n),azama:[1,2,2,4,5,6,6,8,8].map(n=>'azama-'+n),niam:[1,2,3,4,5,6,6].map(n=>'niam-'+n)};
