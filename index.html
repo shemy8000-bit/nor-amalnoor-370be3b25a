@@ -122,7 +122,7 @@ p{margin:0}
 .doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.door-it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;text-align:center}.door-w{font-size:36px;line-height:1.6}.dr{display:inline-block;padding:0 6px;border-radius:10px;transition:.35s}.dr.open{background:#fff1c4;color:#b8860b}.dr.shut{background:#e9e4f5;color:#b3a9cc;text-decoration:line-through}.door-acts{display:flex;gap:8px;justify-content:center;margin-top:6px}.pill.sm{padding:6px 12px;font-size:15px}.pill.ghost{background:#fff;color:var(--pri);border:2px solid var(--pri)}.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}
 .wq{font-size:40px;text-align:center;margin:14px 0;line-height:1.7}.wq .wa{color:#d32f6b;background:#fff1c4;border-radius:8px;padding:0 4px}
 .tiles.s .g{font-size:28px}
-.tile .pic{font-size:30px;line-height:1}
+.tile .pic{font-size:30px;line-height:1}.tile .pic:has(img){display:block;line-height:0}.tile .pic img{width:min(100%,84px);height:auto;border-radius:14px;background:#fff;pointer-events:none}
 .tile small{color:var(--mute);font-size:13px}
 .tile.ok{border-color:var(--ok);background:var(--okbg)}
 .tile.ok::after{content:"✓";position:absolute;top:6px;inset-inline-end:10px;color:var(--ok);font-weight:700;font-size:14px}
@@ -182,7 +182,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .sb-title{text-align:center;font-family:'Noto Naskh Arabic',serif;font-size:clamp(24px,5vw,32px);color:var(--pri);margin:0 0 10px;font-weight:700}
 .sb-row{display:flex;gap:16px;align-items:flex-start}@media(max-width:560px){.sb-row{flex-direction:column;align-items:center}}
 .sb-pic{flex:0 0 auto;width:clamp(110px,28vw,150px);height:clamp(110px,28vw,150px);border-radius:24px;background:#fff1cc;display:grid;place-items:center;font-size:clamp(40px,10vw,56px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.05)}
-.sb-pic span{animation:picin .5s ease-out;white-space:nowrap;letter-spacing:-.08em}@keyframes picin{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.sb-pic span{animation:picin .5s ease-out;white-space:nowrap;letter-spacing:-.08em}
+.sb-pic.same span{animation:none}
+.sb-pic.real:has(img){width:clamp(220px,40%,340px);height:auto;aspect-ratio:4/3;overflow:hidden;background:#fffdf8;box-shadow:0 4px 14px rgba(42,31,61,.14)}
+.sb-pic.real:has(img) span{display:block;width:100%;height:100%}.sb-pic.real img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes picin{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 .sb-text{flex:1;margin:0;font-family:'Noto Naskh Arabic',serif;font-size:clamp(25px,5.4vw,34px);line-height:2.9;text-align:justify}
 .tl{position:relative;padding:2px 6px;border-radius:12px;transition:background .3s}.tl.cur{background:#f2eafc;box-shadow:inset 0 0 0 2px var(--pri)}
 .lst{display:inline-block;width:0;position:relative;top:-1.05em;font-size:.66em;line-height:1;pointer-events:none;overflow:visible;white-space:nowrap}
@@ -202,7 +206,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:14px}
 .opt{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;min-height:84px;font-family:"Noto Naskh Arabic",serif;font-size:34px;line-height:1.4}
 .opt.pic{font-family:inherit;font-size:44px}
-.opts.two{display:flex;flex-wrap:wrap;justify-content:center}.opts.two .opt{flex:0 1 calc(50% - 6px);padding:5px;border-width:4px;min-height:0;line-height:0}.opts.two img{width:100%;height:auto;border-radius:14px;pointer-events:none}.opts.two .opt.bad img{opacity:.45}@media(max-width:699px){.card:has(+.opts.two){padding:8px}.card:has(+.opts.two) .wordrow{font-size:25px;line-height:1.7}}@media(min-width:700px){.opts.two .opt{flex-basis:calc(33.3% - 8px)}}.wordrow.two-off{opacity:.35}.wordrow.two-on{background:var(--soft);border-radius:14px}
+.opts.two{display:flex;flex-wrap:wrap;justify-content:center}.opts.two .opt{flex:0 1 calc(50% - 6px);padding:5px;border-width:4px;min-height:0;line-height:0}.opts.two .opt:has(img){background:#fff}.opts.two img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:14px;pointer-events:none}.opts.two .opt.bad img{opacity:.45}@media(max-width:699px){.card:has(+.opts.two){padding:8px}.card:has(+.opts.two) .wordrow{font-size:25px;line-height:1.7}}@media(min-width:700px){.opts.two .opt{flex-basis:calc(33.3% - 8px)}}.wordrow.two-off{opacity:.35}.wordrow.two-on{background:var(--soft);border-radius:14px}
 .opt.txt{font-family:"Readex Pro",sans-serif;font-size:18px}
 .opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .opt.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
@@ -220,7 +224,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .match button{min-height:70px;border-radius:18px;border:2px solid var(--line);background:var(--card)}
 .match .w{font-family:"Noto Naskh Arabic",serif;font-size:30px}
-.match .p{font-size:40px}
+.match .p{font-size:40px}.match .p:has(img){padding:4px;background:#fff;line-height:0}.match .p img{width:100%;height:clamp(84px,14vh,130px);object-fit:contain;border-radius:12px;pointer-events:none}
 .match button.sel{border-color:var(--pri);background:var(--soft)}
 .match button.done{border-color:var(--ok);background:var(--okbg);opacity:.7}
 .match button.bad{border-color:var(--bad);background:var(--badbg)}
@@ -421,6 +425,7 @@ body.flow #dock .flowtop{text-align:start}
 @media(max-width:560px){
  .sbook{padding:14px 12px}
  .sb-pic{width:100%;height:clamp(150px,28vh,260px);font-size:clamp(64px,20vw,110px);border-radius:28px}
+ .sb-pic.real:has(img){width:auto;max-width:100%;height:clamp(170px,30vh,270px)}
  .sb-text{font-size:clamp(28px,7.6vw,36px);line-height:2.5;text-align:center}
  body.story #buddy{display:none!important}
  .tb-owl{display:block;width:52px;height:52px;margin-inline-end:auto}
@@ -463,7 +468,7 @@ body.flow #dock .flowtop{text-align:start}
 <p class="note" id="gateErr" style="color:var(--bad);min-height:20px"></p>
 <div class="row"><button class="pill" id="gateOk">دخول</button><button class="pill ghost" id="gateNo">إلغاء</button></div>
 </div></div>
-<footer><div class="wrap">نسخة تجريبية من منهج نور البيان. الصور مؤقتة، والرسوم النهائية لاحقًا. يُحفظ التقدم على هذا الجهاز فقط.</div></footer>
+<footer><div class="wrap">نسخة تجريبية من منهج نور البيان. يُحفظ التقدم على هذا الجهاز فقط.</div></footer>
 <script>/* cross-origin isolation through sw.js, so the model can run on several cores; reload once when it first takes over */
 (()=>{if(window.crossOriginIsolated||!window.isSecureContext||!('serviceWorker' in navigator))return;
  navigator.serviceWorker.register('sw.js').then(reg=>{if(sessionStorage.coiTried)return;const go=()=>{sessionStorage.coiTried=1;location.reload()};
@@ -563,6 +568,32 @@ COMP.waw={w:[['حُوتُ','🐋'],['صُورَةُ','🖼️'],['سُورُ','�
  s:[['شَرِبَ كُوبَهُ','🥤'],['رَسَمَ صُورَتَهُ','🖼️'],['أَكَلَ فُولَهُ','🫘'],['سَبَحَ حُوتُ يُونُسَ','🐋'],['جَلَسُوا عَلَى سُورِ جَارِي','🧱']]};
 COMP.mrev={w:[...COMP.alif.w.slice(0,4),...COMP.ya.w.slice(0,4),...COMP.waw.w.slice(0,4)],s:[...COMP.alif.s.slice(0,2),...COMP.ya.s.slice(0,2),...COMP.waw.s.slice(0,2)]};
 COMP.rev=COMP.dam;
+/* Real pictures (Amr 12-26): pics/<id>.webp, the ids of the picture list. w-, l- = one object on white (360x360); the rest = scenes (640x479).
+   Anything without an id here, or whose file fails to load, keeps its emoji. */
+const PIC={
+'قَلَم':'w-qalam','جَمَل':'w-jamal','وَلَد':'w-walad','قَمَر':'w-qamar','شَجَر':'w-shajar','سَمَك':'w-samak','أَسَد':'w-asad','جَبَل':'w-jabal','مَطَر':'w-matar','بَقَر':'w-baqar','عَلَم':'w-alam','لَبَن':'w-laban',
+'عِنَب':'w-inab','كَتِف':'w-katif','ضَحِكَ':'kas-13','لَعِبَ':'act-lab','شَرِبَ':'w-shariba','سَمِعَ':'w-samia','تَعِبَ':'kas-8','رَكِبَ':'w-rakiba',
+'أُذُن':'w-udhun','كُتُب':'w-kutub','سُفُن':'w-sufun','عُنُق':'w-unuq','قُطِفَ':'w-qutifa','كُتِبَ':'w-kutiba','غُسِلَ':'w-ghusila','فُتِحَ':'w-futiha',
+'نَارُ':'w-nar','بَابُ':'w-bab','تَاجُ':'w-taj','كِتَابُ':'w-kitab','حِصَانُ':'w-hisan','قِطَارُ':'w-qitar','جَامِعُ':'w-jami','سَاعَةُ':'w-saa','غَزَالُ':'w-ghazal','جِبَالُ':'w-jabal',
+'دِيكُ':'w-dik','فِيلُ':'w-fil','رِيشَةُ':'w-risha','سَفِينَةُ':'w-safina','حَقِيبَةُ':'w-haqiba','حَلِيبُ':'w-laban','سَرِيرُ':'w-sarir','رِيحُ':'w-rih',
+'حُوتُ':'w-hut','صُورَةُ':'w-sura','سُورُ':'w-sur','فُولُ':'w-ful','دُودَةُ':'w-duda','كُوبُ':'w-kub','بُيُوتُ':'w-buyut','نُورُ':'w-nur',
+'كَلْبُ':'w-kalb','شَمْسُ':'w-shams','بَحْرُ':'w-bahr','قَلْبُ':'w-qalb','نَجْمُ':'w-najm','وَرْدُ':'w-ward','قِرْدُ':'w-qird','خُبْزُ':'w-khubz','فَأْرُ':'w-far','بَيْتُ':'w-bayt','مَوْزُ':'w-mawz','ثَوْبُ':'w-thawb',
+'ٱلْقَمَرُ':'w-qamar','ٱلْبَيْتُ':'w-bayt','ٱلْكَلْبُ':'w-kalb','ٱلْبَحْرُ':'w-bahr','ٱلْوَرْدُ':'w-ward','ٱلْمَوْزُ':'w-mawz','ٱلْحِصَانُ':'w-hisan','ٱلْكِتَابُ':'w-kitab','ٱلْجَمَلُ':'w-jamal','ٱلْعَيْنُ':'w-ayn','ٱلْقَلَمُ':'w-qalam','ٱلْفِيلُ':'w-fil',
+'زَرَعَ وَحَصَدَ':'fat-5','دَخَلَ وَجَلَسَ':'fat-2','قَفَزَ فَوَقَعَ':'fat-13','غَرَسَ فَنَبَتَ':'fat-9','طَحَنَ وَنَخَلَ فَعَجَنَ':'fat-18',
+'عَطَسَ فَحَمِدَ':'kas-1','فَرِحَ فَضَحِكَ':'kas-13','مَرِضَ فَصَبَرَ':'kas-9','رَكَضَ فَتَعِبَ':'kas-8','طَعِمَ فَشَبِعَ':'kas-12',
+'شَرِبَ عُمَرُ لَبَنَهُ':'rev-23','قُطِفَ عِنَبُكَ فَأُكِلَ':'rev-22','كَتَبَ وَرَقَهُ بِقَلَمِهِ':'karam-1','رَكِبَ جَمَلَهُ':'umar-6','نَظُفَ جَسَدُكَ':'rev-19',
+'قَرَأَ كِتَابَهُ':'alif-14','رَكِبَ حِصَانَهُ':'suk-2','فَتَحَ بَابَهُ':'wasl-3','أَكَلَ طَعَامَهُ':'kas-12','رَكِبَ قِطَارَهُ':'act-qitar','نَامَ عُمَرُ':'alif-13',
+'نَامَ عَلَى سَرِيرِهِ':'alif-13','شَرِبَ حَلِيبَهُ':'rev-23','رَكِبَ سَفِينَتَهُ':'act-safina','حَمَلَ حَقِيبَتَهُ':'act-haqiba','صَاحَ دِيكُ جَارِي':'act-dik',
+'شَرِبَ كُوبَهُ':'w-shariba','رَسَمَ صُورَتَهُ':'act-rasm','أَكَلَ فُولَهُ':'act-ful','سَبَحَ حُوتُ يُونُسَ':'w-hut','جَلَسُوا عَلَى سُورِ جَارِي':'act-sur',
+'أَحْمَدُ يَلْعَبُ':'act-lab','مَرْيَمُ تَكْتُبُ':'act-maryam','أَكَلْتُ خُبْزِي':'suk-4','غَسَلْتُ يَدِي':'act-yad','أَطْعَمَ أَحْمَدُ كَلْبَهُ':'act-itam','رَكِبْتُ حِصَانِي':'suk-2',
+'طَلَعَ ٱلْقَمَرُ':'wasl-1','جَاءَ ٱلْمَطَرُ':'wasl-2','فَتَحَ ٱلْبَابَ':'wasl-3','رَكِبَ ٱلْحِصَانَ':'suk-2','قَرَأَ ٱلْكِتَابَ':'alif-14','نَامَ ٱلْوَلَدُ':'alif-13'};
+/* letter pictures, p3-5; waiting: أ (الأقصى) and ك (الكعبة); د stays a drawn circle */
+const LPIC={'ب':'w-bayt','ت':'l-tamr','ث':'l-thallaja','ج':'w-jamal','ح':'l-hamama','خ':'l-kharuf','ذ':'l-dhayl','ر':'w-khubz','ز':'l-zarafa','س':'w-samak','ش':'l-shama','ص':'l-sarukh','ض':'l-dabit','ط':'l-taira','ظ':'l-zarf','ع':'w-alam','غ':'l-ghassala','ف':'l-farasha','ق':'w-qalam','ل':'l-laymun','م':'w-mawz','ن':'l-nakhla','ه':'l-haram','و':'w-ward','ي':'l-yad'};
+const picSrc=id=>`pics/${id}.webp`;
+const picHTML=(id,emo,lazy)=>{if(!id)return emo;const ob=/^[wl]-/.test(id);return `<img class="ph" src="${picSrc(id)}" alt="" width="${ob?360:640}" height="${ob?360:479}"${lazy?' loading="lazy"':''} data-emo="${emo}" onerror="this.replaceWith(this.dataset.emo)">`};
+/* two pictures of the same act (a boy drinking) are never offered together */
+const PIC_TWINS=[['شَرِبَ كُوبَهُ','شَرِبَ حَلِيبَهُ']];
+const picTwin=(a,b)=>(PIC[a]&&PIC[a]===PIC[b])||PIC_TWINS.some(t=>t.includes(a)&&t.includes(b));
 /* sections and stations */
 const SECS=[{id:'huruf',t:'حروف الهجاء',ex:'أ ب',h:null},{id:'fat',t:'حركة الفتح',ex:'بَ',h:F},{id:'kas',t:'حركة الكسر',ex:'بِ',h:K},{id:'dam',t:'حركة الضم',ex:'بُ',h:D},{id:'rev',t:'مراجعة الحركات',ex:'بَ بِ بُ',h:null},{id:'alif',t:'المد بالألف',ex:'بَا',h:F},{id:'ya',t:'المد بالياء',ex:'بِي',h:K},{id:'waw',t:'المد بالواو',ex:'بُو',h:D},{id:'mrev',t:'مراجعة المدود',ex:'بَا بِي بُو',h:null},{id:'suk',t:'السكون',ex:'أَبْ',h:null},{id:'wasl',t:'ألف الوصل واللام القمرية',ex:'ٱلْ',h:null},{id:'squr',t:'أمثلة قرآنية على السكون',ex:'وَأَوْفُوا۟',h:null},{id:'simla',t:'السكون في الرسم الإملائي',ex:'الْ',h:null},{id:'tan',t:'التنوين',ex:'بًا بٍ بٌ',h:null},{id:'trev',t:'مراجعة التنوين',ex:'قَلَمٌ',h:null},{id:'shf',t:'الشدة مع الفتح',ex:'بَّ',h:null},{id:'shk',t:'الشدة مع الكسر',ex:'بِّ',h:null},{id:'shd',t:'الشدة مع الضم',ex:'بُّ',h:null},{id:'sht',t:'الشدة مع التنوين',ex:'حَقًّا',h:null}];
 /* units = reader ranks (Amr 12-16); flight stage is the small subtitle */
@@ -1227,7 +1258,7 @@ const DOOR=[['ٱلْقَمَرُ','وَٱلْقَمَرُ'],['ٱلْكَرِيم
 function doorBlock(){return `<div class="blk doorblk"><h2>🚪 لعبة الباب <small>همزة الوصل باب</small></h2><p class="lead" style="margin:4px 0 10px">إذا <b>بدأنا</b> بالكلمة فتحنا الباب ونطقنا «أَ». وإذا <b>وصلناها</b> بكلمة قبلها أغلقنا الباب وعبرنا، فلا ننطقها.</p><div class="doors">${DOOR.map(([a,b2],k)=>`<div class="door-it" data-door="${k}"><div class="door-w"><span class="dr open">أَ</span>${lamHL(a.slice(1))}</div><div class="door-acts"><button class="pill sm" data-dstart="${k}">ابدأ بها 🚪</button><button class="pill sm ghost" data-dlink="${k}">صِلها 🔗</button></div></div>`).join('')}</div></div>`}
 function blockHTML(b,s,bi){
  if(b.k==='letters')return `<div class="blk"><h2>حروف الهجاء <small>للتعرف فقط (ص2)</small></h2><div class="tiles">${LET.map(([c,n])=>`<button class="tile" data-say="${n}"><span class="g">${c}</span><small>${n}</small></button>`).join('')}</div></div>`;
- if(b.k==='pics')return `<div class="blk"><h2>الحرف وصورته <small>اضغط لتسمع التهجي الكامل (ص3 إلى 5)</small></h2><div class="tiles w">${PICS.map(([c,w,p])=>`<button class="tile${okCls(c+F)}" data-read="${c+F}" data-full="1" data-also="${w}"><span class="pic">${p}</span><span class="g">${c+F}</span><small class="ar" style="font-size:18px">${w}</small></button>`).join('')}</div></div>`;
+ if(b.k==='pics')return `<div class="blk"><h2>الحرف وصورته <small>اضغط لتسمع التهجي الكامل (ص3 إلى 5)</small></h2><div class="tiles w">${PICS.map(([c,w,p])=>`<button class="tile${okCls(c+F)}" data-read="${c+F}" data-full="1" data-also="${w}"><span class="pic">${picHTML(LPIC[c],p,1)}</span><span class="g">${c+F}</span><small class="ar" style="font-size:18px">${w}</small></button>`).join('')}</div></div>`;
  if(b.k==='forms')return `<div class="blk"><h2>مواضع الحروف <small>أول الكلمة ووسطها وآخرها (ص6)</small></h2><div class="tiles w">${LET.map(([c])=>{const nj='أدذرزو'.includes(c);const f=[c+F,c+F+(nj?'':ZW),ZW+c+F+(nj?'':ZW),ZW+c+F];return `<button class="tile" data-say="${c+F}"><span class="g" style="font-size:28px">${f.map(esc).join(' ')}</span></button>`}).join('')}</div></div>`;
  if(b.k==='pairs'){const h=b.h||F;return `<div class="blk"><h2>الحروف المتشابهة <small>اضغط لتسمع الفرق (ص7)</small></h2><h3 style="margin-top:10px">متشابهة كتابةً</h3><div class="tiles">${PAIRS_W.map(([a,c])=>`<button class="tile" data-say="${a+h} ${c+h}"><span class="g">${a+h} - ${c+h}</span></button>`).join('')}</div><h3 style="margin-top:14px">متشابهة نطقًا</h3><div class="tiles">${PAIRS_S.map(([a,c])=>`<button class="tile" data-say="${a+h} ${c+h}"><span class="g">${a+h} - ${c+h}</span></button>`).join('')}</div></div>`}
  if(b.k==='drill')return `<div class="blk"><h2>${b.h2}</h2><div class="tiles">${[['أ'],...LET.slice(1)].map(([c])=>{const g=(c==='أ'&&b.h===K?'إ':c)+b.h;return `<button class="tile${okCls(g)}" data-read="${g}"><span class="g">${g}</span></button>`}).join('')}</div></div>`;
@@ -1450,9 +1481,9 @@ function race(){stopSpeech();if(G.i>=G.items.length){const secs=(performance.now
 /* comprehension */
 function comp(){if(G.phase==='m'){const pics=G.pics||(G.pics=shuf(G.mw));
   app.innerHTML=gameShell(G.title,`<p class="q">اقرأ الكلمة، ثم اضغط على صورتها</p><div class="match"><div style="display:grid;gap:10px">${G.mw.map((m,k)=>`<button class="w ${G.done.includes(m[0])?'done':G.sel===k?'sel':''}" data-mw="${k}" ${G.done.includes(m[0])?'disabled':''}>${m[0]}</button>`).join('')}</div>
-  <div style="display:grid;gap:10px">${pics.map((m,k)=>`<button class="p ${G.done.includes(m[0])?'done':''}" data-mp="${k}" ${G.done.includes(m[0])?'disabled':''} aria-label="صورة">${m[1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`,100*G.done.length/G.tot);return}
- const j=G.done.length-G.mw.length;if(j>=G.ss.length)return finishGame(G.score/G.tot);const s=G.ss[j];const C=COMP[G.sec==='rev'?'dam':G.sec]||COMP.dam;const opts=shuf([s,...pick(C.s.filter(x=>x!==s),2)]);G.cur={s,opts};
- app.innerHTML=gameShell(G.title,`<p class="q">اقرأ الجملة، ثم اختر الصورة التي تدل عليها</p><div class="card"><div class="wordrow">${s[0]}</div></div><div class="opts">${opts.map((o,k)=>`<button class="opt pic" data-cs="${k}" aria-label="صورة">${o[1]}</button>`).join('')}</div><div class="fb" id="fb"></div>`,100*G.done.length/G.tot)}
+  <div style="display:grid;gap:10px">${pics.map((m,k)=>`<button class="p ${G.done.includes(m[0])?'done':''}" data-mp="${k}" ${G.done.includes(m[0])?'disabled':''} aria-label="صورة ${AR(k+1)}">${picHTML(PIC[m[0]],m[1])}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`,100*G.done.length/G.tot);return}
+ const j=G.done.length-G.mw.length;if(j>=G.ss.length)return finishGame(G.score/G.tot);const s=G.ss[j];const C=COMP[G.sec==='rev'?'dam':G.sec]||COMP.dam;const opts=shuf([s,...pick(C.s.filter(x=>x!==s&&!picTwin(x[0],s[0])),2)]);G.cur={s,opts};
+ app.innerHTML=gameShell(G.title,`<p class="q">اقرأ الجملة، ثم اختر الصورة التي تدل عليها</p><div class="card"><div class="wordrow">${s[0]}</div></div><div class="opts${opts.some(o=>PIC[o[0]])?' two':''}">${opts.map((o,k)=>`<button class="opt pic" data-cs="${k}" aria-label="صورة ${AR(k+1)}">${picHTML(PIC[o[0]],o[1])}</button>`).join('')}</div><div class="fb" id="fb"></div>`,100*G.done.length/G.tot)}
 /* reading comprehension for the hero test (Amr 12-23): two linked sentences from outside the book, using only skills taught up to the shadda.
    Pictures: pics/q-<id>-1.webp fits the meaning of both sentences; -2 and -3 share only a part of it. */
 const twoImg=(q,n)=>`pics/q-${q.id}-${n}.webp`;
@@ -1550,7 +1581,7 @@ function go(h){if(location.hash===h)route();else location.hash=h}
 const TEXTS=[{id:'fat',t:'جمل الفتحة',pg:'ص12',lines:W.p12},{id:'kas',t:'جمل الكسرة',pg:'ص17',lines:W.p17},{id:'dam',t:'جمل الضمة',pg:'ص22',lines:W.p22.slice(0,12)},{id:'rev',t:'جمل المراجعة كاملة',pg:'ص22',lines:W.p22},{id:'umar',t:'قصة عُمَر',pg:'ص23',lines:W.umar},{id:'karam',t:'قصة كَرَم',pg:'ص23',lines:W.karam},{id:'alif',t:'جمل المد بالألف',pg:'ص26 و27',lines:[...W.a26s,'هُنَالِكَ دَعَا','كَذَٰلِكَ قَالَ','تَابَ وَءَامَنَ','قَالَ لَا تَخَافَا','إِذَا تَلَىٰهَا','نَامَ عُمَرُ وَقَامَ','قَرَأَ كِتَابَهُ']},{id:'ya',t:'جمل المد بالياء',pg:'ص30 و31',lines:[...W.y30s,'هَٰذِهِۦ نَاقَةُ','خَٰلِدِينَ فِيهَا','كَذَٰلِكَ يُرِيهِمُ','وَكُتُبِهِۦ وَرُسُلِهِۦ']},{id:'waw',t:'جمل المد بالواو',pg:'ص35',lines:W.w35s},{id:'suk',t:'خَرَجَ أَحْمَدُ',pg:'السكون',lines:W.stext},{id:'wasl',t:'طَلَعَ ٱلْقَمَرُ',pg:'ص42',lines:[...W.wsent.slice(0,6),...W.l42s]},{id:'sami',t:'سَامِي وَيُوسُفُ صَدِيقَانِ',pg:'ص38',lines:W.sami},{id:'aisha',t:'عَائِشَةُ وَخَدِيجَةُ جَارَتَانِ',pg:'ص38',lines:W.aisha}];
 TEXTS.push({id:'squr',t:'آيات من القرآن',pg:'ص44',lines:W.xsqur},{id:'quran',t:'الْقُرْآنُ',pg:'ص49',lines:W.xquran},{id:'eid',t:'يَوْمُ الْعِيدِ',pg:'ص49',lines:W.xeid},{id:'tan',t:'آيات التنوين',pg:'ص51 و54 و57',lines:W.xtan},{id:'muslim',t:'الْمُسْلِمُ',pg:'ص61',lines:W.xmuslim},{id:'usfur',t:'الْعُصْفُورُ',pg:'ص61',lines:W.xusfur},{id:'shf',t:'آيات الشدة مع الفتح',pg:'ص65',lines:W.xshf},{id:'fallah',t:'الْفَلَّاحُ',pg:'ص69',lines:W.xfallah},{id:'adhan',t:'الْأَذَانُ',pg:'ص69',lines:W.xadhan},{id:'azama',t:'عَظَمَةُ اللَّهِ',pg:'ص74',lines:W.xazama},{id:'niam',t:'نِعَمُ اللَّهِ',pg:'ص74',lines:W.xniam},{id:'sht',t:'آيات الشدة مع التنوين',pg:'ص76',lines:W.xsht});
 /* read-only handle for automated checks */
-window.__noor=()=>({ST,W,TEXTS,SEC_POOL,BUILD,COMP});
+window.__noor=()=>({ST,W,TEXTS,SEC_POOL,BUILD,COMP,PIC,PICS,LPIC,SCENES});
 let TX=null;
 function textList(){app.innerHTML=`<div class="top"><button class="back" data-go="#map">→ الخريطة</button><span class="tag">اختيارية</span></div><h1>القراءة المتصلة</h1>
  <p class="lead">نص كامل يظهر باهتًا، وكلما قرأت كلمة صحيحة ظهرت واضحة. اقرأ سطرًا سطرًا بالميكروفون.</p>
@@ -1565,7 +1596,7 @@ function textRender(bad){const X=TX.X;
  <p class="note" id="liveHeard"></p></div>`;
  const c=$('.tl.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}
 /* Amr 12-17: connected texts as an illustrated story book. Pages of up to 4 sentences, a picture per sentence
-   (temporary emoji scenes until Amr's pictures), and a gold/silver/bronze star above each sentence */
+   (Amr's picture list; emoji scenes where there is none yet), and a gold/silver/bronze star above each sentence */
 const SPG=4;
 const SNAME=[['سامي','👦'],['يوسف','🧒'],['عائشة','👧'],['خديجة','👧'],['عمر','👦'],['كرم','👦'],['شادي','🧒']];
 const SPIC=[['كتاب','📖'],['كتب','📚'],['قرا','📖'],['دروس','📝'],['ذاكر','📝'],['صلا','🕌'],['صيام','🌙'],['صام','🌙'],['مرض','🤒'],['برئ','💪'],['حمد','🤲'],['خالق','🤲'],['طاعة','🤲'],['دين','🕌'],['جمل','🐪'],['حصان','🐴'],['شرب','🥛'],['لبن','🥛'],['حليب','🥛'],['ظما','💧'],['اكل','🍽️'],['طعام','🍽️'],['نام','😴'],['فرش','🛏️'],['سرر','🛏️'],['زرع','🌾'],['حصد','🌾'],['غرس','🌱'],['نبت','🌱'],['شجر','🌳'],['قلم','✏️'],['كتب','✍️'],['مطر','🌧️'],['سمك','🐟'],['جار','🏘️'],['جيران','🏘️'],['صديق','🤝'],['يساعد','🤝'],['اقارب','👨‍👩‍👧'],['رحم','👨‍👩‍👧'],['والدت','👩'],['اباه','👨'],['ابي','👨'],['خال','🧔'],['سعاد','😊'],['فرح','😄'],['ضحك','😄'],['عطس','🤧'],['تعب','😓'],['ركض','🏃'],['قفز','🤸'],['ذهب','🚶'],['خرج','🚶'],['دخل','🚪'],['باب','🚪'],['غرف','🚪'],['جلس','🪑'],['قعد','🪑'],['لعب','⚽'],['عنب','🍇'],['سافر','🧳'],['قطار','🚆'],['سفن','⛵'],['نور','💡'],['زار','🏠'],['يزور','🏠'],['امن','🤲'],['تاب','🤲'],['هاجر','🧳'],['جاهد','🛡️'],['دعا','🤲'],['ركب','🐪']];
@@ -1573,11 +1604,20 @@ const plainAr=w=>w.replace(/[ً-ْٰۥۦـٔ]/g,'').replace(/[أإآٱ]/g,'ا').
 function scenePic(line){const ws=line.split(' ').map(plainAr);let who='',what='';
  for(const w of ws){if(!who){const n=SNAME.find(([k])=>w.includes(k));if(n)who=n[1]}if(!what){const m=SPIC.find(([k])=>w.includes(k));if(m)what=m[1]}}
  return (who+what)||'📖'}
+/* the picture of each sentence, in order; consecutive sentences may share one. 0 = none yet: Quran verses wait for Amr's word on the calm scenes (ayat-*) */
+const upTo=(id,n)=>Array.from({length:n},(_,i)=>id+'-'+(i+1));
+const SCENES={fat:upTo('fat',18),kas:upTo('kas',22),dam:upTo('rev',12),rev:upTo('rev',23),umar:upTo('umar',6),karam:upTo('karam',6),
+ alif:[...upTo('alif',7),0,0,0,0,0,'alif-13','alif-14'],ya:upTo('ya',8),suk:upTo('suk',7),wasl:['wasl-1','wasl-2','wasl-3','suk-2','alif-14','alif-13'],
+ sami:upTo('sami',5),aisha:[...upTo('aisha',5),'aisha-5'],quran:upTo('quran',4),eid:[...upTo('eid',5),'eid-5','eid-5'],
+ muslim:[1,2,3,4,5,5,7,8,8].map(n=>'muslim-'+n),usfur:[1,2,3,4,5,6,6,8].map(n=>'usfur-'+n),fallah:[1,2,3,3,5,5,7,7,9,10,10].map(n=>'fallah-'+n),
+ adhan:[1,1,3,3,5,5,7].map(n=>'adhan-'+n),azama:[1,2,2,4,5,6,6,8,8].map(n=>'azama-'+n),niam:[1,2,3,4,5,6,6].map(n=>'niam-'+n)};
+const sceneId=(X,i)=>(SCENES[X.id]||[])[i]||'';
 const medal=n=>n>=3?'g':n===2?'sv':'br';
 function storyHTML(X,bad){const done=TX.line>=X.lines.length;const np=Math.ceil(X.lines.length/SPG),per=Math.ceil(X.lines.length/np),pg=Math.floor((done?X.lines.length-1:TX.line)/per);
  const flip=TX.lastPg!=null&&TX.lastPg!==pg;TX.lastPg=pg;const from=pg*per,to=Math.min(X.lines.length,from+per);
  const cur=done?to-1:TX.line;
- let h=`<div class="card sbook${flip?' flip':''}"><p class="sb-title">${esc(X.t)}</p><div class="sb-row"><div class="sb-pic" aria-hidden="true"><span>${scenePic(X.lines[cur])}</span></div><p class="sb-text">`;
+ const sid=sceneId(X,cur),nid=sceneId(X,cur+1),same=TX.lastPic===X.id+(sid||cur);TX.lastPic=X.id+(sid||cur);if(nid)new Image().src=picSrc(nid);
+ let h=`<div class="card sbook${flip?' flip':''}"><p class="sb-title">${esc(X.t)}</p><div class="sb-row"><div class="sb-pic${sid?' real':''}${same?' same':''}" aria-hidden="true"><span>${picHTML(sid,scenePic(X.lines[cur]))}</span></div><p class="sb-text">`;
  for(let li=from;li<to;li++){const ln=X.lines[li];const n=TX.ls[li]||0;
   h+=`<span class="tl${li===TX.line?' cur':''}${li>TX.line?' later':''}" data-tl="${li}"><span class="lst ${n?medal(n):'no'}">${n?'★':'☆'}</span>${ln.split(' ').map((w,wi)=>{const k=li+'-'+wi;const b=li===TX.line&&bad&&bad.find(x=>x.w===wi);
    return `<span class="tw${TX.read[k]?' on':''}${b?' bad':''}" data-tw="${k}">${b?wordHTML(w,[{w:0,l:b.l}]):esc(w)}</span>`}).join(' ')}</span> `}
