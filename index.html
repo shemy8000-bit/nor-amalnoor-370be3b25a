@@ -588,8 +588,8 @@ const PIC={
 'شَرِبَ كُوبَهُ':'w-shariba','رَسَمَ صُورَتَهُ':'act-rasm','أَكَلَ فُولَهُ':'act-ful','سَبَحَ حُوتُ يُونُسَ':'w-hut','جَلَسُوا عَلَى سُورِ جَارِي':'act-sur',
 'أَحْمَدُ يَلْعَبُ':'act-lab','مَرْيَمُ تَكْتُبُ':'act-maryam','أَكَلْتُ خُبْزِي':'suk-4','غَسَلْتُ يَدِي':'act-yad','أَطْعَمَ أَحْمَدُ كَلْبَهُ':'act-itam','رَكِبْتُ حِصَانِي':'suk-2',
 'طَلَعَ ٱلْقَمَرُ':'wasl-1','جَاءَ ٱلْمَطَرُ':'wasl-2','فَتَحَ ٱلْبَابَ':'wasl-3','رَكِبَ ٱلْحِصَانَ':'suk-2','قَرَأَ ٱلْكِتَابَ':'alif-14','نَامَ ٱلْوَلَدُ':'alif-13'};
-/* letter pictures, p3-5; waiting: أ (الأقصى) and ك (الكعبة); د stays a drawn circle */
-const LPIC={'ب':'w-bayt','ت':'l-tamr','ث':'l-thallaja','ج':'w-jamal','ح':'l-hamama','خ':'l-kharuf','ذ':'l-dhayl','ر':'w-khubz','ز':'l-zarafa','س':'w-samak','ش':'l-shama','ص':'l-sarukh','ض':'l-dabit','ط':'l-taira','ظ':'l-zarf','ع':'w-alam','غ':'l-ghassala','ف':'l-farasha','ق':'w-qalam','ل':'l-laymun','م':'w-mawz','ن':'l-nakhla','ه':'l-haram','و':'w-ward','ي':'l-yad'};
+/* letter pictures, p3-5; د stays a drawn circle */
+const LPIC={'أ':'l-aqsa','ك':'l-kaaba','ب':'w-bayt','ت':'l-tamr','ث':'l-thallaja','ج':'w-jamal','ح':'l-hamama','خ':'l-kharuf','ذ':'l-dhayl','ر':'w-khubz','ز':'l-zarafa','س':'w-samak','ش':'l-shama','ص':'l-sarukh','ض':'l-dabit','ط':'l-taira','ظ':'l-zarf','ع':'w-alam','غ':'l-ghassala','ف':'l-farasha','ق':'w-qalam','ل':'l-laymun','م':'w-mawz','ن':'l-nakhla','ه':'l-haram','و':'w-ward','ي':'l-yad'};
 const picSrc=id=>`pics/${id}.webp`;
 const picHTML=(id,emo,lazy)=>{if(!id)return emo;const ob=/^[wl]-/.test(id);return `<img class="ph" src="${picSrc(id)}" alt="" width="${ob?360:640}" height="${ob?360:479}"${lazy?' loading="lazy"':''} data-emo="${emo}" onerror="this.replaceWith(this.dataset.emo)">`};
 /* two pictures of the same act (a boy drinking) are never offered together */
