@@ -79,7 +79,7 @@ const LETTER_OK_WIDE=4;
 const YEL_MAX=6,YEL_PAIRS=new Set(['طت','صس','ضد','ظذ','قك','حه','عء','خغ','ثس','ذز','ظز','دت','زس','جش','رل']);
 const SYL_EXTRA={'ل':'م','م':'ل','خ':'ق','ح':'ه','ه':'ح','ء':'ه'};const SYL_T={'خق':7,'حه':0,'هح':1};const STRICT={'ر':'ل','ل':'ر','س':'شص','ش':'س','ق':'ك','ك':'ق','ص':'س','ض':'د','ط':'ت','ظ':'ذز'};
 /* inside a row of words read together, a madd is often a little shorter: only flag it when the model is clearly sure (Amr 12-17: سَمِعَ سَامِعُ سَمَاعُ was never accepted) */
-const MADD_MARGIN_S=4;const SUK_MARGIN=0.3;const SUK_FINAL=-1.5;const SUK_LAMQ=6;const ALT_MARGIN=+(typeof process!=='undefined'&&process.env&&process.env.ALTM||2);
+const MADD_MARGIN_S=4;/* 12-29: with the children's model a vowel put on a mid-word sukun letter scores closer to the sukun reading (Amr's «نَلَعَبُ» passed), so the line moved from 0.3 to -1.8, checked on every recording set */const SUK_MARGIN=-1.8;const SUK_FINAL=-1.5;const SUK_LAMQ=6;const ALT_MARGIN=+(typeof process!=='undefined'&&process.env&&process.env.ALTM||2);
 const MARK=/[ً-ْٰ]/;
 function clusters(w){const o=[];for(const c of w){if(MARK.test(c)&&o.length)o[o.length-1]+=c;else o.push(c)}return o}
 const BASE={'أ':'ء','إ':'ء','ؤ':'ء','ئ':'ء','ء':'ء','ة':'ت','ى':'ا','ٱ':''};
