@@ -71,7 +71,7 @@ function greedy(L){const{lp,T,C}=L;let out='',prev=0;for(let t=0;t<T;t++){let bi
 const V=['َ','ُ','ِ'];
 const SIM={'ب':'تنث','ت':'طثب','ث':'تسف','ج':'حخش','ح':'هخج','خ':'حغ','د':'ضذ','ذ':'زدظ','ر':'زل','ز':'ذرس','س':'صشثز','ش':'سج','ص':'سض','ض':'دص','ط':'تظ','ظ':'ذضز','ع':'ءغ','غ':'خع','ف':'ثق','ق':'كغ','ك':'ق','ل':'ر','م':'ن','ن':'م','ه':'حء','ء':'عه'};
 /* letters we forgive because the model (or laptop mics) confuse them: target -> accepted */
-const FORGIVE={'ث':'فست','ذ':'زد'};
+/* 12-29: the benchmark child (Amr: made no mistakes) was refused for a final ح heard as ع/ي and ه heard as ح; forgiving these changed nothing on the other children or on Amr's deliberate errors */const FORGIVE={'ث':'فست','ذ':'زد','ح':'عي','ه':'ح'};
 const LETTER_MARGIN=2,LETTER_OK=2,MISMATCH=6;
 /* calibrated on Amr's recordings (12-18): the model often hears a correct ع as ء, ح as ه, غ as خ, ن as م. Other letters get a wider margin;
    the pairs Amr wants strict (س/ش، ق/ك، ص ض ط ظ against س د ت ذ) keep the strict margin */
