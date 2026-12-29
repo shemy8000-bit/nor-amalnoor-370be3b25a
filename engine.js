@@ -71,12 +71,12 @@ function greedy(L){const{lp,T,C}=L;let out='',prev=0;for(let t=0;t<T;t++){let bi
 const V=['َ','ُ','ِ'];
 const SIM={'ب':'تنث','ت':'طثب','ث':'تسف','ج':'حخش','ح':'هخج','خ':'حغ','د':'ضذ','ذ':'زدظ','ر':'زل','ز':'ذرس','س':'صشثز','ش':'سج','ص':'سض','ض':'دص','ط':'تظ','ظ':'ذضز','ع':'ءغ','غ':'خع','ف':'ثق','ق':'كغ','ك':'ق','ل':'ر','م':'ن','ن':'م','ه':'حء','ء':'عه'};
 /* letters we forgive because the model (or laptop mics) confuse them: target -> accepted */
-/* 12-29: ح heard as ي forgiven (benchmark child). ح/ع and ه/ح are now strict and ص/س left the yellow zone: Amr's deliberate swaps ذُبِعَ، حُدِيَ، سَبَرَ had passed */const FORGIVE={'ث':'فست','ذ':'زد','ح':'ي'};
+/* 12-29: ح heard as ي forgiven (benchmark child). ح/ع and ه/ح are now strict and ص/س left the yellow zone: Amr's deliberate swaps ذُبِعَ، حُدِيَ، سَبَرَ had passed. Later the same day: ق/ك and ظ/ذ left the yellow zone (كُتِلَ، ذُلِمَ passed yellow) and ث/س is no longer forgiven */const FORGIVE={'ث':'فت','ذ':'زد','ح':'ي'};
 const LETTER_MARGIN=2,LETTER_OK=2,MISMATCH=6;
 /* calibrated on Amr's recordings (12-18): the model often hears a correct ع as ء, ح as ه, غ as خ, ن as م. Other letters get a wider margin;
    the pairs Amr wants strict (س/ش، ق/ك، ص ض ط ظ against س د ت ذ) keep the strict margin */
 const LETTER_OK_WIDE=4;
-const YEL_MAX=6,YEL_PAIRS=new Set(['طت','ضد','ظذ','قك','عء','خغ','ثس','ذز','ظز','دت','زس','جش','رل']);
+const YEL_MAX=6,YEL_PAIRS=new Set(['طت','ضد','عء','خغ','ثس','ذز','ظز','دت','زس','جش','رل']);
 const SYL_EXTRA={'ل':'م','م':'ل','خ':'ق','ح':'ه','ه':'ح','ء':'ه'};const SYL_T={'خق':7,'حه':0,'هح':1};const STRICT={'ر':'ل','ل':'ر','س':'شص','ش':'س','ق':'ك','ك':'ق','ص':'س','ض':'د','ط':'ت','ظ':'ذز','ه':'ح','ح':'ع'};
 /* inside a row of words read together, a madd is often a little shorter: only flag it when the model is clearly sure (Amr 12-17: سَمِعَ سَامِعُ سَمَاعُ was never accepted) */
 const MADD_MARGIN_S=4;/* 12-29: with the children's model a vowel put on a mid-word sukun letter scores closer to the sukun reading (Amr's «نَلَعَبُ» passed), so the line moved from 0.3 to -1.8, checked on every recording set */const SUK_MARGIN=-1.8;const SUK_FINAL=-1.5;const SUK_LAMQ=6;const ALT_MARGIN=+(typeof process!=='undefined'&&process.env&&process.env.ALTM||2);
