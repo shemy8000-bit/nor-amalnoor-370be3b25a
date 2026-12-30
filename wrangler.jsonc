@@ -1,0 +1,8 @@
+// Cloudflare hosting settings (static files only, no server code). GitHub Pages ignores this file.
+{
+  "name": "noor-bayan",
+  "compatibility_date": "2026-12-01",
+  // No preview addresses: only the one main address exists, and Access locks it.
+  "preview_urls": false,
+  "assets": { "directory": "./", "not_found_handling": "none" }
+}
