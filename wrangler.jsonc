@@ -1,0 +1,10 @@
+// Cloudflare hosting settings. GitHub Pages does not use this file.
+{
+  "name": "noor-bayan",
+  "main": "gate.js",
+  "compatibility_date": "2026-12-01",
+  // No preview addresses: only the one main address exists.
+  "preview_urls": false,
+  // run_worker_first: every file goes through the lock in gate.js, not the first page only.
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "none" }
+}
