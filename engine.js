@@ -75,8 +75,8 @@ const SIM={'ب':'تنث','ت':'طثب','ث':'تسف','ج':'حخش','ح':'هخج'
 const LETTER_MARGIN=2,LETTER_OK=2,MISMATCH=6;
 /* calibrated on Amr's recordings (12-18): the model often hears a correct ع as ء, ح as ه, غ as خ, ن as م. Other letters get a wider margin;
    the pairs Amr wants strict (س/ش، ق/ك، ص ض ط ظ against س د ت ذ) keep the strict margin */
-const LETTER_OK_WIDE=4;
-const YEL_MAX=6,YEL_PAIRS=new Set(['طت','ضد','عء','خغ','ثس','ذز','ظز','دت','زس','جش','رل']);
+/* 2027-01-02 (Amr: clear letter mistakes were accepted): the children's model r3 no longer needs the wider margin (4) or the yellow zone (6). On children's recordings judged against a changed letter, passes fell from 100 to 28 of 810, for one or two correct readings lost out of 56 accepted */const LETTER_OK_WIDE=2;
+const YEL_MAX=0,YEL_PAIRS=new Set(['طت','ضد','عء','خغ','ثس','ذز','ظز','دت','زس','جش','رل']);
 const SYL_EXTRA={'ل':'م','م':'ل','خ':'ق','ح':'ه','ه':'ح','ء':'ه'};const SYL_T={'خق':7,'حه':0,'هح':1};const STRICT={'ر':'ل','ل':'ر','س':'شص','ش':'س','ق':'ك','ك':'ق','ص':'س','ض':'د','ط':'ت','ظ':'ذز','ه':'ح','ح':'ع'};
 /* inside a row of words read together, a madd is often a little shorter: only flag it when the model is clearly sure (Amr 12-17: سَمِعَ سَامِعُ سَمَاعُ was never accepted) */
 const MADD_MARGIN_S=4;/* 12-29: with the children's model a vowel put on a mid-word sukun letter scores closer to the sukun reading (Amr's «نَلَعَبُ» passed), so the line moved from 0.3 to -1.8, checked on every recording set */const SUK_MARGIN=-1.8;const SUK_FINAL=-1.5;const SUK_LAMQ=6;const ALT_MARGIN=+(typeof process!=='undefined'&&process.env&&process.env.ALTM||2);
