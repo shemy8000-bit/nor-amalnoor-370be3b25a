@@ -442,6 +442,28 @@ body.flow #dock .flowtop{text-align:start}
 .tl.cur .tw:not(.on){color:#5b2a9e}
 .tl.cur{background:#f2eafc}
 .tline{color:#2a1f3d}.tline.cur{background:#faf7ff}
+/* 2027-01-02 (Amr): on a laptop or desktop everything is shown larger, the size he had from Edge's 150% zoom. Only the page parts are enlarged, not fixed layers that JS places in screen pixels (Bayan, stars, drag copies). Phones and tablets are untouched */
+:root{--z:1}
+@media screen and (hover:hover) and (pointer:fine){
+ @media (min-width:1200px) and (min-height:560px){:root{--z:1.25}}
+ @media (min-width:1340px) and (min-height:600px){:root{--z:1.35}}
+ @media (min-width:1480px) and (min-height:680px){:root{--z:1.5}}
+ @media (min-width:1850px) and (min-height:800px){:root{--z:1.7}}
+ @media (min-width:1200px) and (min-height:560px){
+  body>header,body:not(.full) #app,#tabs,#dock .in,#uwel .card,#micHelp .card,.modal>*,body>footer{zoom:var(--z)}
+  .hm-say img{width:112px}.hm-bub{margin-bottom:18px}#buddy .bub{font-size:20px;max-width:300px}
+  /* connected reading: picture, text and microphone bar fit one screen, and Bayan sits in the bar (as on phones) so he never covers a button or the title */
+  body.story #buddy{display:none!important}
+  body.story .tb-owl{display:block;width:58px;height:58px;margin:-4px 0;margin-inline-end:auto}
+  body.story .tbar{padding:6px 18px;margin-top:10px}body.story .tbar #liveHeard:empty{display:none}
+  body.story .tbar::after{content:"";width:58px;margin-inline-start:auto}
+  body.story .top{padding:10px 0 2px}body.story .sbook{padding:10px 20px}body.story .sb-title{margin:0 0 4px;font-size:28px;line-height:1.5}
+  body.story .sb-pic.real:has(img){width:auto;height:clamp(150px,calc(100vh / var(--z) - 300px),255px)}
+  body.story .sb-text{line-height:2.3}
+  body.story .sb-pages{margin-top:4px}
+  body:not(.flow) #dock .in{max-width:690px}
+ }
+}
 </style>
 </head>
 <body>
@@ -1214,18 +1236,29 @@ const DRAG=()=>{const g=isG();return['وييي! أنا أطير!','إلى أين
  'هذا الغصن مريح!',g?'انتبهي، أنا أسقط… لا، أنا أطير!':'انتبه، أنا أسقط… لا، أنا أطير!',g?'أنتِ أفضل طيّارة عرفتها!':'أنت أفضل طيّار عرفته!',
  g?'ضعيني قرب الكلمة، وسأساعدكِ.':'ضعني قرب الكلمة، وسأساعدك.']};
 function dragLine(){const L=DRAG();st.recentDrag=(st.recentDrag||[]).filter(i=>i<L.length);const pool=L.map((_,i)=>i).filter(i=>!st.recentDrag.includes(i));const i=pool[Math.random()*pool.length|0];st.recentDrag=[...st.recentDrag,i].slice(-6);return L[i]}
+const dockBox=()=>{const d=$('#dock');return d&&d.classList.contains('open')?d.querySelector('.in').getBoundingClientRect():null};
 function owlPlace(x,y){const b=$('#buddy');if(!b)return;const f=b.querySelector('.face');const w=f.offsetWidth||150,h=f.offsetHeight||150;
- let dockTop=innerHeight;const d=$('#dock');if(d&&d.classList.contains('open'))dockTop=d.getBoundingClientRect().top;
+ let dockTop=innerHeight;const d=dockBox();/* beside the word box when there is room, otherwise above it */if(d&&x<d.right&&x+w>d.left)dockTop=d.top;
  x=Math.max(0,Math.min(innerWidth-w,x));y=Math.max(0,Math.min(dockTop-h,y));b.classList.add('moved');b.style.bottom='auto';
  const flip=x+w/2>innerWidth/2;b.classList.toggle('flipx',flip);const bub=b.querySelector('.bub');if(bub)bub.style.maxWidth=Math.max(110,Math.min(240,(flip?x:innerWidth-x-w)-14))+'px';b.style.left=(flip?x-(b.offsetWidth-w):x)+'px';b.style.top=(y-(b.offsetHeight-h))+'px'}
+/* the laptop enlargement (--z in the CSS) */
+const pageZ=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;
+/* a place the child chose on one page can cover a button or the title of another: Bayan then stands at the nearest clear spot (once per page, so he does not wander while scrolling) */
+let owlClearK='',owlClearP=null;
+function owlClear(x,y){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return owlClearP={x,y};const db=dockBox();const k=[curView,innerWidth,innerHeight,x,y,(document.querySelector('.top')||{}).textContent,db&&Math.round(db.top/20)].join();if(k===owlClearK)return owlClearP;const f=$('#buddy .face');const w=f.offsetWidth||150,h=f.offsetHeight||150;
+ const rc=q=>[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.bottom>0&&r.top<innerHeight);const R=rc('header button,#mstat,.top>*,#app h1,.sb-title'+(db?'':',#app h2,#app .lead,.tbar,.fb-go,.fb-go *')),R2=db?[]:rc('#app button');
+ if(db)R.push(db,db,db);const cov=(L,a,b)=>L.reduce((s,r)=>s+Math.max(0,Math.min(a+w,r.right+6)-Math.max(a,r.left-6))*Math.max(0,Math.min(b+h,r.bottom+6)-Math.max(b,r.top-6)),0),hit=(a,b)=>cov(R,a,b)+cov(R2,a,b)/1e3;
+ const mx=Math.max(0,innerWidth-w),my=Math.max(0,innerHeight-h);x=Math.min(mx,Math.max(0,x));y=Math.min(my,Math.max(0,y));let best={x,y},bs=hit(x,y)*1e3;
+ if(bs)for(let a=0;a<=mx;a+=16)for(let b=0;b<=my;b+=16){const s=hit(a,b)*1e3+Math.hypot(a-x,b-y);if(s<bs){bs=s;best={x:a,y:b}}}
+ owlClearK=k;return owlClearP=best}
 let owlDrag=null,owlDragged=false;
 document.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('#buddy .face');if(!f)return;const r=f.getBoundingClientRect();owlDrag={dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY,on:false};try{f.setPointerCapture(e.pointerId)}catch(_){}});
 document.addEventListener('pointermove',e=>{if(!owlDrag)return;if(!owlDrag.on&&Math.hypot(e.clientX-owlDrag.x0,e.clientY-owlDrag.y0)<10)return;e.preventDefault();
  const b=$('#buddy');if(!owlDrag.on){owlDrag.on=true;b.classList.remove('fly','jump','peek','sleep');owlAsleep=false;b.classList.add('drag');b.querySelector('.bub').classList.remove('on');clearInterval(owlTalkT);clearInterval(owlFlapT);let k=0;owlFlapT=setInterval(()=>{const i=owlImg();if(i)i.src='owl2/'+['fly1','fly2','fly3','fly2'][k++%4]+'.webp'},110);sfx('flap')}
  owlPlace(e.clientX-owlDrag.dx,e.clientY-owlDrag.dy)},{passive:false});
 document.addEventListener('pointerup',e=>{if(!owlDrag)return;const was=owlDrag.on;owlDrag=null;if(!was)return;owlDragged=true;setTimeout(()=>owlDragged=false,60);
- const b=$('#buddy'),f=b.querySelector('.face'),r=f.getBoundingClientRect();b.classList.remove('drag');clearInterval(owlFlapT);st.owlPos={x:r.left,y:r.top};save();sayLine(dragLine())});
-addEventListener('resize',()=>{if(st.owlPos)owlPlace(st.owlPos.x,st.owlPos.y)});
+ const b=$('#buddy'),f=b.querySelector('.face'),r=f.getBoundingClientRect();b.classList.remove('drag');clearInterval(owlFlapT);st.owlPos={x:r.left,y:r.top};save();owlClear(r.left,r.top);sayLine(dragLine())});
+addEventListener('resize',()=>{if(st.owlPos){const q=owlClear(st.owlPos.x,st.owlPos.y);owlPlace(q.x,q.y)}});
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(owlAsleep)owlWake();owlIdle()},true));
 /* Bayan welcomes each unit: a big card the first time a rank opens, a short fly-in on return, and a rank badge when one is finished */
 function uwShow(u,title,text,img){const a=UNITS.indexOf(u);const d=document.createElement('div');d.id='uwel';d.className='a'+a;
@@ -1244,7 +1277,7 @@ function buddy(mood,key){const b=$('#buddy');if(!BUDDY_ON||!b)return;owlFrame(ke
  if(mood==='joy'){b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump')}
  if(key==='ok')sfx('ok');else if(key==='try'||key==='help')sfx('try');else if(key==='done')sfx('done');else if(key==='poke')sfx('hoot');
  const bub=b.querySelector('.bub');if(key&&SAY[key]){const L=SAY[key]();bub.textContent=L[Math.random()*L.length|0];bub.classList.add('on');owlTalk(Math.min(2600,600+bub.textContent.length*70));clearTimeout(buddyT);buddyT=setTimeout(()=>{bub.classList.remove('on');owlFrame('stand')},3200)}}
-function buddyPos(){const b=$('#buddy');if(!b)return;b.style.display=BUDDY_ON&&curView!=='hello'&&curView!=='cert'&&curView!=='welcome'&&!document.getElementById('uwel')&&!document.body.classList.contains('hastabs')?'flex':'none';if(st.owlPos){owlPlace(st.owlPos.x,st.owlPos.y);return}const d=$('#dock');const tb=document.body.classList.contains('hastabs')?($('#tabs').offsetHeight||0):0;b.style.bottom=(d&&d.classList.contains('open')?d.offsetHeight+8:8+tb)+'px'}
+function buddyPos(){const b=$('#buddy');if(!b)return;b.style.display=BUDDY_ON&&curView!=='hello'&&curView!=='cert'&&curView!=='welcome'&&!document.getElementById('uwel')&&!document.body.classList.contains('hastabs')?'flex':'none';if(st.owlPos){if(!owlDrag&&scrollY<40){owlClear(st.owlPos.x,st.owlPos.y)}const q=owlClearP||st.owlPos;if(!owlDrag)owlPlace(q.x,q.y);return}const d=$('#dock');const tb=document.body.classList.contains('hastabs')?($('#tabs').offsetHeight||0):0;const db=dockBox(),fw=(b.querySelector('.face')||{}).offsetWidth||150;b.style.bottom=(db&&db.left<fw+12?d.offsetHeight+8:8+tb)+'px'}
 setInterval(buddyPos,300);
 /* Amr 12-22 (option B): first open = Bayan's welcome, then name */
 function welcomeView(){app.innerHTML=`<div class="wel"><div class="wel-sky" aria-hidden="true"><i style="top:9%;right:14%"></i><i style="top:15%;left:16%" class="g"></i><i style="top:27%;right:32%"></i><i style="top:7%;left:46%"></i><i style="top:33%;left:8%" class="g"></i><b style="top:19%;right:-8%"></b><b style="top:37%;left:-10%;width:150px"></b></div>
@@ -1484,9 +1517,9 @@ function buildCheck(){const c=G.cur;const wrong=c.slots.map((x,j)=>x===j?-1:j).f
 /* drag and drop that works with touch and mouse (pointer events) */
 let drag=null;
 document.addEventListener('pointerdown',e=>{const ch=e.target.closest('[data-chip]');if(!ch||!G||G.kind!=='build'||G.cur.phase!=='arrange')return;e.preventDefault();
- const r=ch.getBoundingClientRect();const gh=ch.cloneNode(true);gh.classList.add('ghost');gh.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;pointer-events:none;z-index:50`;document.body.appendChild(gh);
+ const r=ch.getBoundingClientRect();const gh=ch.cloneNode(true);gh.classList.add('ghost');const z=pageZ();gh.style.cssText=`position:fixed;zoom:${z};left:${r.left/z}px;top:${r.top/z}px;width:${r.width/z}px;pointer-events:none;z-index:50`;document.body.appendChild(gh);
  drag={i:+ch.dataset.chip,gh,dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY,moved:false,el:ch};ch.style.opacity=.35;try{ch.setPointerCapture(e.pointerId)}catch(_){}});
-document.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)>6)drag.moved=true;drag.gh.style.left=(e.clientX-drag.dx)+'px';drag.gh.style.top=(e.clientY-drag.dy)+'px';
+document.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)>6)drag.moved=true;const z=pageZ();drag.gh.style.left=(e.clientX-drag.dx)/z+'px';drag.gh.style.top=(e.clientY-drag.dy)/z+'px';
  $$('[data-slot]').forEach(s=>s.classList.remove('over'));const u=document.elementFromPoint(e.clientX,e.clientY);const sl=u&&u.closest('[data-slot]');if(sl)sl.classList.add('over')});
 document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.gh.remove();d.el.style.opacity='';
  const u=document.elementFromPoint(e.clientX,e.clientY);const sl=u&&u.closest('[data-slot]');const inPool=u&&u.closest('#bPool');const c=G.cur;
