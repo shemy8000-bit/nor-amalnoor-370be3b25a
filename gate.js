@@ -60,7 +60,7 @@ export default {
     const res = await env.ASSETS.fetch(req);
     const out = new Response(res.body, res);
     // Bayan's pictures change several times a second, so they must come from the device, not from the server each time.
-    out.headers.set('Cache-Control', /^\/(audio|owl|owl2|pics|ort|model)\//.test(url.pathname) && res.status < 400 ? 'private, max-age=3600' : 'private, no-cache');
+    out.headers.set('Cache-Control', /^\/(audio|owl|owl2|pics|ort|model|rawda\/p|rawda\/img)\//.test(url.pathname) && res.status < 400 ? 'private, max-age=3600' : 'private, no-cache');
     out.headers.set('Accept-Ranges', 'bytes');
     return piece(req, out);
   }

@@ -404,6 +404,8 @@ body.hastabs .tabs{display:grid;grid-template-columns:repeat(3,1fr);position:fix
 body.hastabs footer{padding-bottom:90px}
 @media(min-width:761px){.hm-hero{margin:10px 0 0;border-radius:36px}}
 
+.hm-kg{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:12px 16px;border:0;border-radius:24px;background:#dff0d6;color:#2a1f3d;font:inherit;text-align:start;text-decoration:none;box-shadow:0 5px 0 #a9cf97;box-sizing:border-box}.hm-kg:active{transform:translateY(3px);box-shadow:0 2px 0 #a9cf97}.hm-kg svg{width:60px;height:60px;flex:none}.hm-kg span{display:flex;flex-direction:column}.hm-kg b{font-size:19px;line-height:1.4}.hm-kg small{font-size:14px}
+.wel-card .hm-kg{width:min(100%,420px);margin-top:4px}
 /* one-card reading */
 .flowbar{margin:6px 0 16px;display:flex;flex-direction:column;gap:12px}
 .fb-row{display:flex;align-items:center;gap:10px}.fb-row b{white-space:nowrap;color:var(--ok);font-size:15px}
@@ -1087,7 +1089,7 @@ function mapView(){const nextI=nextIdx();const S=ST[nextI],U=unitOf(S.sec),start
  const ud=UNITS.filter(uDone).length;
  app.innerHTML=`<section class="hm-hero"><div class="hm-say"><img src="owl2/party.webp" alt="بيان فرحان"><p class="hm-bub">${hi}</p></div>
  <button class="hm-go" data-go="#st-${S.id}"><span class="hm-play">${PLAY_SVG}</span><span class="hm-gt"><b>${started?'تابِع':'ابدأ'}: ${funName(S)}</b><small>${U.rank} · ${SECS.find(x=>x.id===S.sec).t}</small></span></button>
- <div class="hm-chips"><button class="hm-chip" data-go="#stars">🏆 ${AR(unitPts())} نقطة</button>${daily?`<button class="hm-chip sun" data-go="#warmup">☀️ تمرين اليوم</button>`:`<span class="hm-chip">🔥 ${AR(st.streak||0)} أيام</span>`}</div></section>
+ <div class="hm-chips"><button class="hm-chip" data-go="#stars">🏆 ${AR(unitPts())} نقطة</button>${daily?`<button class="hm-chip sun" data-go="#warmup">☀️ تمرين اليوم</button>`:`<span class="hm-chip">🔥 ${AR(st.streak||0)} أيام</span>`}</div></section>${KG_DOOR}
  <div class="hm-h"><h2>رحلة بيان</h2><span class="note">${AR(ud)} من ${AR(UNITS.length)} رتب</span></div>
  <div class="hm-grid">${UNITS.map(u=>{const live=u.secs.length>0;const sts=ST.filter(x=>u.secs.includes(x.sec));const nd=sts.filter(x=>st.done[x.id]).length;const done=uDone(u);const cur=u===U;
   const cls=done?'done':cur?'cur':live?'':'soon';
@@ -1280,10 +1282,12 @@ function buddy(mood,key){const b=$('#buddy');if(!BUDDY_ON||!b)return;owlFrame(ke
 function buddyPos(){const b=$('#buddy');if(!b)return;b.style.display=BUDDY_ON&&curView!=='hello'&&curView!=='cert'&&curView!=='welcome'&&!document.getElementById('uwel')&&!document.body.classList.contains('hastabs')?'flex':'none';if(st.owlPos){if(!owlDrag&&scrollY<40){owlClear(st.owlPos.x,st.owlPos.y)}const q=owlClearP||st.owlPos;if(!owlDrag)owlPlace(q.x,q.y);return}const d=$('#dock');const tb=document.body.classList.contains('hastabs')?($('#tabs').offsetHeight||0):0;const db=dockBox(),fw=(b.querySelector('.face')||{}).offsetWidth||150;b.style.bottom=(db&&db.left<fw+12?d.offsetHeight+8:8+tb)+'px'}
 setInterval(buddyPos,300);
 /* Amr 12-22 (option B): first open = Bayan's welcome, then name */
+// Amr 2027-01-02: the kindergarten opens from the private Cloudflare address only, not from the open GitHub one
+const KG_DOOR=/github\.io$/.test(location.hostname)?'':'<a class="hm-kg" href="rawda/"><img src="rawda/img/s-tree.webp" alt="" width="60" height="60" style="object-fit:contain;flex:none"><span><b>روضة بيان</b><small>للأطفال من 4 إلى 6 سنوات</small></span></a>';
 function welcomeView(){app.innerHTML=`<div class="wel"><div class="wel-sky" aria-hidden="true"><i style="top:9%;right:14%"></i><i style="top:15%;left:16%" class="g"></i><i style="top:27%;right:32%"></i><i style="top:7%;left:46%"></i><i style="top:33%;left:8%" class="g"></i><b style="top:19%;right:-8%"></b><b style="top:37%;left:-10%;width:150px"></b></div>
  <div class="wel-owl"><img src="owl2/fly2.webp" alt="بيان يلوّح لك"></div>
  <div class="wel-card"><h1>أهلًا! أنا بيان</h1><p>سأطير معك من الحرف الأول حتى تقرأ القصص وحدك. أسمعك وأنت تقرأ، وأفرح بكل كلمة صحيحة.</p>
- <button class="wel-go" id="welGo">هيا نبدأ</button><button class="wel-parent" id="welParent">لولي الأمر: كيف يعمل الموقع؟</button></div></div>`;
+ <button class="wel-go" id="welGo">هيا نبدأ</button>${KG_DOOR}<button class="wel-parent" id="welParent">لولي الأمر: كيف يعمل الموقع؟</button></div></div>`;
  $('#welGo').onclick=()=>{st.welcomed=1;save();try{sfx('hoot')}catch(e){}go('#hello')};
  $('#welParent').onclick=()=>{const d=document.createElement('div');d.className='modal open';d.id='welHow';d.style.zIndex=30;d.innerHTML=`<div class="card"><h3>كيف يعمل الموقع</h3><p class="note" style="text-align:start;line-height:1.9">يتبع الموقع ترتيب كتاب نور البيان درسًا درسًا. يضغط الطفل الميكروفون ويقرأ، فيسمعه «المعلّم الصوتي» داخل الجهاز نفسه (لا يُرسل صوته إلى أي مكان)، ويلوّن الحرف الذي أخطأ فيه. وفي قسم ولي الأمر (الأيقونة أعلى الصفحة) ملاحظات كل درس وتقدم الطفل.</p><div class="row" style="justify-content:center;margin-top:12px"><button class="pill" id="welHowX">فهمت</button></div></div>`;document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.id==='welHowX')d.remove()})}}
 function helloView(){const k=st.kid||{g:'',name:''};
